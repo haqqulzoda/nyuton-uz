@@ -529,6 +529,7 @@ window.MathJax = {
 };
 </script>
 <script src="/vendor/mathjax/tex-svg.js" async onerror="var x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';x.async=true;document.head.appendChild(x)"></script>
+<script src="/i18n/ru.js"></script>
 <script>/* ==== core.js ==== */
 /* Mexanika — umumiy yadro: til, mavzu ranglari, raqam formati, virtual laboratoriya konteksti (LabCtx) */
 (function () {
@@ -538,12 +539,25 @@ window.MathJax = {
   APP.T = function (o) {
     if (o == null) return "";
     if (typeof o === "string" || typeof o === "number") return String(o);
+    if (APP.lang === "ru") {
+      if (o.ru != null) return o.ru;
+      const r = APP.ru(o.en);
+      if (r != null) return r;
+      return o.uz != null ? o.uz : (o.en || "");
+    }
     return o[APP.lang] != null ? o[APP.lang] : (o.uz != null ? o.uz : o.en || "");
+  };
+  /* ruscha tarjima: inglizcha matn bo'yicha lug'atdan (i18n/ru.js); topilmasa null */
+  APP.ru = function (en) {
+    const D = window.RU_DICT || {};
+    if (typeof en === "string") return D[en] != null ? D[en] : null;
+    if (Array.isArray(en)) { const r = en.map((x) => (typeof x === "string" && D[x] != null ? D[x] : null)); return r.every((x) => x != null) ? r : null; }
+    return null;
   };
   APP.onLang = function (fn) { APP.langListeners.push(fn); return () => { const i = APP.langListeners.indexOf(fn); if (i >= 0) APP.langListeners.splice(i, 1); }; };
   APP.setLang = function (l) {
     APP.lang = l;
-    document.documentElement.lang = l === "uz" ? "uz-Latn" : "en";
+    document.documentElement.lang = l === "uz" ? "uz-Latn" : l;
     APP.langListeners.slice().forEach((f) => { try { f(l); } catch (e) { console.error(e); } });
   };
 
@@ -552,7 +566,7 @@ window.MathJax = {
   APP.fmt = function (v, d) {
     if (v == null || !isFinite(v)) return "—";
     const s = Number(v).toFixed(d == null ? 2 : d);
-    return APP.lang === "uz" ? s.replace(".", ",") : s;
+    return APP.lang !== "en" ? s.replace(".", ",") : s;
   };
   APP.fmtE = function (v, sig) {
     if (v == null || !isFinite(v)) return "—";
@@ -20466,7 +20480,7 @@ window.SIMS["L02"] = function (ctx) {
       if (k !== "x") out.push([{ uz: nm + ": jadval qiymati / nisbiy xatolik", en: nm + ": table value / relative error" }, ctx.fmt(MATS[k].rho, 0) + " kg/m³  ·  " + ctx.fmt(Math.abs(m - MATS[k].rho) / MATS[k].rho * 100, 1) + " %"]);
       else {
         const near = REF.reduce((q, r) => Math.abs(r[2] - m) < Math.abs(q[2] - m) ? r : q, REF[0]);
-        out.push([{ uz: nm + ": eng yaqin jadval materiali", en: nm + ": closest material in the table" }, (ctx.lang === "uz" ? near[0] : near[1]) + " ≈ " + ctx.fmt(near[2], 0) + " kg/m³"]);
+        out.push([{ uz: nm + ": eng yaqin jadval materiali", en: nm + ": closest material in the table" }, (ctx.lang === "uz" ? near[0] : ctx.lang === "ru" ? (APP.ru(near[1]) || near[1]) : near[1]) + " ≈ " + ctx.fmt(near[2], 0) + " kg/m³"]);
       }
     });
     if (!out.length) return [[{ uz: "Natija", en: "Result" }, { uz: "P₁ va P₂ ni o‘lchang", en: "measure P₁ and P₂" }]];
@@ -21969,7 +21983,7 @@ window.SIMS["L09"] = function (ctx) {
     ];
     const f = chart.fit;
     if (f && rows.length >= 3) out.push([{ uz: "M₂(M₁) qiyaligi (nazariya 1)", en: "Slope of M₂(M₁) (theory 1)" }, ctx.fmt(f.k, 3) + "  (R² = " + ctx.fmt(f.r2, 4) + ")"]);
-    out.push([{ uz: "Dinamometr bo‘lim qiymati / yelka o‘lchash aniqligi", en: "Dynamometer division / arm reading accuracy" }, "0,02 N / 1 mm".replace(",", ctx.lang === "uz" ? "," : ".")]);
+    out.push([{ uz: "Dinamometr bo‘lim qiymati / yelka o‘lchash aniqligi", en: "Dynamometer division / arm reading accuracy" }, "0,02 N / 1 mm".replace(",", ctx.lang !== "en" ? "," : ".")]);
     out.push([{ uz: "Xulosa", en: "Conclusion" }, Math.abs(qm - 1) < 0.03 ? { uz: "F₁l₁ = F₂l₂ sharti tajriba aniqligida bajariladi", en: "F₁l₁ = F₂l₂ holds within the experimental accuracy" } : { uz: "farq katta — richagni aniqroq muvozanatlang", en: "difference is large — balance the lever more precisely" }]);
     return out;
   });
@@ -23002,7 +23016,7 @@ window.SIMS["L14"] = function (ctx) {
       out.push([{ uz: "2-usul (tezlanish): G₂ = a′b²d/(4m₁L)", en: "Method 2 (acceleration): G₂ = a′b²d/(4m₁L)" }, ctx.fmtE(m2, 3) + " m³/(kg·s²)", true]);
       out.push([{ uz: "2-usul nisbiy xatoligi", en: "Method 2 relative error" }, ctx.fmt(Math.abs(m2 - 6.674e-11) / 6.674e-11 * 100, 1) + " % " + ctx.T({ uz: "(parabola yaqinlashuvi G ni kamaytiradi)", en: "(the parabolic approximation underestimates G)" })]);
     }
-    out.push([{ uz: "Jadval qiymati", en: "Reference value" }, "6,674·10⁻¹¹ m³/(kg·s²)".replace(/,/g, ctx.lang === "uz" ? "," : ".")]);
+    out.push([{ uz: "Jadval qiymati", en: "Reference value" }, "6,674·10⁻¹¹ m³/(kg·s²)".replace(/,/g, ctx.lang !== "en" ? "," : ".")]);
     return out;
   });
 
@@ -23175,7 +23189,7 @@ window.SIMS["L14"] = function (ctx) {
     g.save(); g.fillStyle = C.signal; g.globalAlpha = .3; g.beginPath(); g.ellipse(SCX + 2, sy, 7, 11, 0, 0, Math.PI * 2); g.fill();
     g.globalAlpha = 1; g.beginPath(); g.ellipse(SCX + 2, sy, 3, 6, 0, 0, Math.PI * 2); g.fill(); g.restore();
     D.text(g, ctx.fmt(Sm, 1) + " mm", SCX - 8, sy - 12, { size: 12, color: C.signal, align: "right", weight: 600, fam: "mono", bg: C.surface });
-    D.text(g, "L = 0,7 m".replace(",", ctx.lang === "uz" ? "," : "."), (O.x + SCX) / 2, SY0 - 30, { size: 12, color: C.muted, align: "center" });
+    D.text(g, "L = 0,7 m".replace(",", ctx.lang !== "en" ? "," : "."), (O.x + SCX) / 2, SY0 - 30, { size: 12, color: C.muted, align: "center" });
 
     // soat va holat
     D.rrect(g, 20, 18, 168, 50, 8); g.fillStyle = C.ink; g.fill();
@@ -23186,7 +23200,7 @@ window.SIMS["L14"] = function (ctx) {
     D.text(g, ctx.T({ uz: "yuqoridan ko‘rinish, burilish kattalashtirilgan", en: "top view, rotation exaggerated" }), 210, 58, { size: 11, color: C.muted });
     // parametrlar va formula
     const fx = 20; let fy = 384;
-    D.text(g, "m₁ = 1,5 kg   b = 47 mm   d = 50 mm".replace(/,/g, ctx.lang === "uz" ? "," : "."), fx, fy, { size: 12, fam: "mono", color: C.ink }); fy += 20;
+    D.text(g, "m₁ = 1,5 kg   b = 47 mm   d = 50 mm".replace(/,/g, ctx.lang !== "en" ? "," : "."), fx, fy, { size: 12, fam: "mono", color: C.ink }); fy += 20;
     D.text(g, "G = π²b²d(S₁ − S₂) / (T²m₁L)", fx, fy, { size: 13, fam: "mono", color: C.accent }); fy += 20;
     D.text(g, "G = a′b²d / (4m₁L)", fx, fy, { size: 13, fam: "mono", color: C.accent });
   }
@@ -23463,7 +23477,7 @@ window.SIMS["L15"] = function (ctx) {
     navGloss: { uz: "Glossariy", en: "Glossary" },
     eyebrow: { uz: "Umumiy fizika · 60530500 – Fizika", en: "General physics · 60530500 – Physics" },
     heroH: { uz: "Mexanika fani", en: "Mechanics" },
-    heroP: { uz: "30 ta ma’ruza ovozli slaydlar ko‘rinishida, Chertov masalalar to‘plami asosidagi 15 ta amaliy mashg‘ulot va Fizpraktikumning 15 ta laboratoriya ishi brauzerda ishlaydigan virtual qurilmalarda. Hammasi o‘zbek va ingliz tillarida.", en: "30 lectures as narrated slides, 15 practical sessions based on Chertov’s problem book, and all 15 practicum experiments as virtual apparatus that runs in the browser. Everything in Uzbek and English." },
+    heroP: { uz: "30 ta ma’ruza ovozli slaydlar ko‘rinishida, Chertov masalalar to‘plami asosidagi 15 ta amaliy mashg‘ulot va Fizpraktikumning 15 ta laboratoriya ishi brauzerda ishlaydigan virtual qurilmalarda. Hammasi o‘zbek, rus va ingliz tillarida.", en: "30 lectures as narrated slides, 15 practical sessions based on Chertov’s problem book, and all 15 practicum experiments as virtual apparatus that runs in the browser. Everything in Uzbek, Russian and English." },
     startLec: { uz: "1-ma’ruzani boshlash", en: "Start lecture 1" },
     openLabs: { uz: "Laboratoriyalar ro‘yxati", en: "Lab list" },
     stLec: { uz: "ma’ruza", en: "lectures" }, stSl: { uz: "ovozli slayd", en: "narrated slides" }, stLab: { uz: "virtual laboratoriya", en: "virtual labs" }, stAm: { uz: "amaliy mashg‘ulot", en: "practical sessions" }, stLang: { uz: "til", en: "languages" },
@@ -23490,7 +23504,7 @@ window.SIMS["L15"] = function (ctx) {
     amSrcFmt: { uz: "Chertov, Vorobyov (1997), {sec}-§, {fr}–{to}-masalalar, {p1}–{p2}-betlar. Javoblar: {a1}–{a2}-betlar.", en: "Chertov, Vorobyov (Uzbek ed., 1997), §{sec}, problems {fr}–{to}, pp. {p1}–{p2}. Answers: pp. {a1}–{a2}." },
     exN: { uz: "-masala", en: "" }, exPre: { uz: "", en: "Problem " }, sol: { uz: "Yechish", en: "Solution" }, ans: { uz: "Javob", en: "Answer" },
     tableCount: { uz: "ta", en: "problems" },
-    glH: { uz: "Glossariy", en: "Glossary" }, glP: { uz: "Asosiy atamalar ikki tilda.", en: "Key terms in both languages." },
+    glH: { uz: "Glossariy", en: "Glossary" }, glP: { uz: "Asosiy atamalar uch tilda.", en: "Key terms in three languages." },
     glSearch: { uz: "Atamani qidiring…", en: "Search a term…" },
     close: { uz: "Yopish", en: "Close" },
     prev: { uz: "Oldingi", en: "Previous" }, next: { uz: "Keyingi", en: "Next" },
@@ -23514,7 +23528,7 @@ window.SIMS["L15"] = function (ctx) {
     related: { uz: "Bog‘liq laboratoriyalar", en: "Related labs" },
     author: { uz: "Muallif: Erkinova Dinora — Qarshi davlat universiteti Umumiy fizika kafedrasi asistent-o‘qituvchisi", en: "Author: Dinora Erkinova — Assistant Lecturer, Department of General Physics, Karshi State University" },
     aboutH: { uz: "Platforma haqida", en: "About the platform" },
-    aboutP: { uz: "Nyuton (nyuton.uz) — Erkinova Dinora tomonidan fizika fanlarini bakalavr talabalariga o‘qitish uchun yaratilgan elektron ta’lim platformasi. Uning birinchi bo‘limi — «Mexanika» fani 60530500 – Fizika ta’lim yo‘nalishi bakalavrlari uchun: 30 ta ovozli ma’ruza, 15 ta amaliy mashg‘ulot va 15 ta virtual laboratoriya ishi o‘zbek va ingliz tillarida.", en: "Nyuton (nyuton.uz) is an e-learning platform created by Dinora Erkinova for teaching physics courses to bachelor students. Its first section is the Mechanics course for the degree programme 60530500 – Physics: 30 narrated lectures, 15 practical sessions and 15 virtual laboratory exercises in Uzbek and English." },
+    aboutP: { uz: "Nyuton (nyuton.uz) — Erkinova Dinora tomonidan fizika fanlarini bakalavr talabalariga o‘qitish uchun yaratilgan elektron ta’lim platformasi. Uning birinchi bo‘limi — «Mexanika» fani 60530500 – Fizika ta’lim yo‘nalishi bakalavrlari uchun: 30 ta ovozli ma’ruza, 15 ta amaliy mashg‘ulot va 15 ta virtual laboratoriya ishi o‘zbek, rus va ingliz tillarida.", en: "Nyuton (nyuton.uz) is an e-learning platform created by Dinora Erkinova for teaching physics courses to bachelor students. Its first section is the Mechanics course for the degree programme 60530500 – Physics: 30 narrated lectures, 15 practical sessions and 15 virtual laboratory exercises in Uzbek, Russian and English." },
     copyright: { uz: "© 2026 Erkinova Dinora · nyuton.uz. Barcha huquqlar himoyalangan.", en: "© 2026 Dinora Erkinova · nyuton.uz. All rights reserved." },
     footer: { uz: "Asos: Qarshi davlat universiteti, Umumiy fizika kafedrasi. «Mexanika» va «Fizpraktikum (Mexanika)» o‘quv-uslubiy majmualari, 2026.", en: "Based on: Karshi State University, Department of General Physics. “Mechanics” and “Physics Practicum (Mechanics)” course packs, 2026." },
     loading: { uz: "Yuklanmoqda…", en: "Loading…" },
@@ -23615,7 +23629,7 @@ window.SIMS["L15"] = function (ctx) {
   function tools() {
     const wrap = h("div", { class: "tools" });
     const seg = h("div", { class: "seg", role: "group", "aria-label": "Til / Language" });
-    [["uz", "UZ"], ["en", "EN"]].forEach(([l, n]) => seg.appendChild(h("button", { type: "button", "aria-pressed": APP.lang === l ? "true" : "false", onclick: () => setLang(l), text: n })));
+    [["uz", "UZ"], ["ru", "RU"], ["en", "EN"]].forEach(([l, n]) => seg.appendChild(h("button", { type: "button", "aria-pressed": APP.lang === l ? "true" : "false", onclick: () => setLang(l), text: n })));
     wrap.appendChild(seg);
     const dark = APP.isDark();
     const tb = h("button", { class: "iconbtn", type: "button", title: dark ? "Light" : "Dark", "aria-label": dark ? "Kunduzgi rejim" : "Tungi rejim", onclick: () => setTheme(APP.isDark() ? "light" : "dark") });
@@ -23710,7 +23724,7 @@ window.SIMS["L15"] = function (ctx) {
         h("div", null, h("b", { text: String(slideTotal() || "—") }), h("span", { text: T(S.stSl) })),
         h("div", null, h("b", { text: "15" }), h("span", { text: T(S.stAm) })),
         h("div", null, h("b", { text: "15" }), h("span", { text: T(S.stLab) })),
-        h("div", null, h("b", { text: "2" }), h("span", { text: T(S.stLang) }))),
+        h("div", null, h("b", { text: "3" }), h("span", { text: T(S.stLang) }))),
       h("p", { class: "hero-author", text: T(S.author) }));
     const fig = h("figure", { class: "hero-fig", style: "margin:0" });
     const cv = h("canvas", { "aria-label": T(S.heroCap) }); fig.appendChild(cv); fig.appendChild(h("figcaption", { text: T(S.heroCap) }));
@@ -23767,7 +23781,20 @@ window.SIMS["L15"] = function (ctx) {
     m.appendChild(ul);
   }
   /* ---------------- amaliy mashg'ulotlar ---------------- */
-  const AMD = () => (APP.lang === "en" ? window.AMALIY_EN : window.AMALIY_UZ) || window.AMALIY_UZ || {};
+  let AMRU = null;
+  const ruDeep = (en, uz) => {
+    if (typeof en === "string") { const r = APP.ru(en); return r != null ? r : (uz != null ? uz : en); }
+    if (Array.isArray(en)) return en.map((x, i) => ruDeep(x, Array.isArray(uz) ? uz[i] : undefined));
+    if (en && typeof en === "object") { const o = {}; for (const k in en) o[k] = ["chertov", "lectures", "extra"].indexOf(k) >= 0 ? en[k] : ruDeep(en[k], uz ? uz[k] : undefined); return o; }
+    return en;
+  };
+  const AMD = () => {
+    if (APP.lang === "ru") {
+      if (!AMRU) { AMRU = {}; const E = window.AMALIY_EN || {}, U = window.AMALIY_UZ || {}; for (const k in E) AMRU[k] = ruDeep(E[k], U[k]); }
+      return AMRU;
+    }
+    return (APP.lang === "en" ? window.AMALIY_EN : window.AMALIY_UZ) || window.AMALIY_UZ || {};
+  };
   const AMKEYS = () => Object.keys(window.AMALIY_UZ || {}).sort();
   const CH = () => window.CHERTOV || { problems: {}, answers: {} };
   const pnum = (n) => n.split(".").map(Number);
@@ -23832,7 +23859,7 @@ window.SIMS["L15"] = function (ctx) {
         const tb = h("table", { class: "dt" }); const hd = h("tr");
         [S.amColN, S.amColP, S.amColT].forEach((x) => hd.appendChild(h("th", { text: T(x) })));
         tb.appendChild(h("thead", null, hd)); const bd = h("tbody");
-        list.forEach((x) => { const pr = C.problems[x] || {}; const tp = APP.lang === "en" ? (pr.topic_en || pr.topic) : pr.topic; const fg = pr.fig ? (APP.lang === "en" ? " (Fig. " + pr.fig.replace(/\s*-?\s*rasm/, "") + ")" : " (" + pr.fig + ")") : "";
+        list.forEach((x) => { const pr = C.problems[x] || {}; const tp = APP.lang === "en" ? (pr.topic_en || pr.topic) : APP.lang === "ru" ? (APP.ru(pr.topic_en) || pr.topic) : pr.topic; const fg = pr.fig ? (APP.lang !== "uz" ? " (Fig. " + pr.fig.replace(/\s*-?\s*rasm/, "") + ")" : " (" + pr.fig + ")") : "";
           bd.appendChild(h("tr", null, h("td", null, h("b", { text: x })), h("td", { text: String(pr.page || "") }), h("td", { class: "topic", text: (tp || "") + fg }))); });
         tb.appendChild(bd); card.appendChild(h("div", { class: "tbl-wrap", style: "max-height:none" }, tb)); return card;
       };
@@ -23854,9 +23881,10 @@ window.SIMS["L15"] = function (ctx) {
     const dl = h("dl", { class: "gloss" }); m.appendChild(dl);
     const draw = () => {
       const q = inp.value.trim().toLowerCase(); dl.innerHTML = "";
-      GLOSS.filter((r) => !q || r.join(" ").toLowerCase().indexOf(q) >= 0).forEach(([uz, en, du, de]) => {
-        const main = APP.lang === "uz" ? uz : en, other = APP.lang === "uz" ? en : uz;
-        dl.appendChild(h("div", { class: "gloss-item" }, h("dt", null, main + " ", h("span", { text: "· " + other })), h("dd", { text: APP.lang === "uz" ? du : de })));
+      GLOSS.filter((r) => !q || (r.join(" ") + " " + (APP.ru(r[1]) || "") + " " + (APP.ru(r[3]) || "")).toLowerCase().indexOf(q) >= 0).forEach(([uz, en, du, de]) => {
+        const ru = APP.ru(en) || en, dr = APP.ru(de) || de;
+        const main = APP.lang === "uz" ? uz : APP.lang === "ru" ? ru : en, other = APP.lang === "uz" ? en : uz;
+        dl.appendChild(h("div", { class: "gloss-item" }, h("dt", null, main + " ", h("span", { text: "· " + other })), h("dd", { text: APP.lang === "uz" ? du : APP.lang === "ru" ? dr : de })));
       });
     };
     inp.addEventListener("input", draw); draw();
@@ -23929,6 +23957,7 @@ window.SIMS["L15"] = function (ctx) {
         const nat = uz.find((v) => /natural|online|neural/i.test(v.name) && /madina/i.test(v.name)) || uz.find((v) => /natural|online|neural/i.test(v.name));
         return nat || uz[0] || by("tr") || by("kk") || by("en") || vs[0] || null;
       }
+      if (lang === "ru") return vs.find((v) => L(v).startsWith("ru") && /natural|online|neural/i.test(v.name)) || by("ru") || vs[0] || null;
       return by("en-gb") || by("en-us") || by("en") || vs[0] || null;
     },
   };
@@ -23938,7 +23967,7 @@ window.SIMS["L15"] = function (ctx) {
 
   function glossFor(text, max) {
     const t = (text || "").toLowerCase(), out = [];
-    GLOSS.forEach((r) => { const key = (APP.lang === "en" ? r[1] : r[0]).toLowerCase(); if (out.length < max && key.length > 3 && t.indexOf(key.slice(0, Math.max(4, key.length - 2))) >= 0) out.push(r); });
+    GLOSS.forEach((r) => { const key = (APP.lang === "en" ? r[1] : APP.lang === "ru" ? (APP.ru(r[1]) || r[1]) : r[0]).toLowerCase(); if (out.length < max && key.length > 3 && t.indexOf(key.slice(0, Math.max(4, key.length - 2))) >= 0) out.push(r); });
     return out;
   }
   function openLecture(n) {
@@ -23971,7 +24000,7 @@ window.SIMS["L15"] = function (ctx) {
       const s = L.slides[P.i];
       stext.innerHTML = "";
       stext.appendChild(h("div", { class: "slide-count", text: pad(P.i + 1) + " / " + pad(L.slides.length) }));
-      if (P.i === 0) stext.appendChild(h("div", { class: "slide-topic" }, h("span", { text: APP.lang === "en" ? "Topic:" : "Mavzu:" }), T(L.title)));
+      if (P.i === 0) stext.appendChild(h("div", { class: "slide-topic" }, h("span", { text: APP.lang === "en" ? "Topic:" : APP.lang === "ru" ? "Тема:" : "Mavzu:" }), T(L.title)));
       stext.appendChild(h("h2", { text: T(s.title) }));
       const ul = h("ul"); (T(s.points) || []).forEach((p) => ul.appendChild(h("li", { text: p }))); stext.appendChild(ul);
       if (s.formula) { const f = h("div", { class: "formula" }); stext.appendChild(f); tex(f, s.formula, true); }
@@ -23997,7 +24026,7 @@ window.SIMS["L15"] = function (ctx) {
       capSide.innerHTML = "";
       capSide.appendChild(h("div", { class: "side-h", text: T(S.theory) }));
       const gl = glossFor(T(s.narration) + " " + (T(s.points) || []).join(" "), 2);
-      if (gl.length) { const dl = h("dl", { class: "side-defs" }); gl.forEach((r) => { dl.appendChild(h("dt", { text: APP.lang === "en" ? r[1] : r[0] })); dl.appendChild(h("dd", { text: APP.lang === "en" ? r[3] : r[2] })); }); capSide.appendChild(dl); }
+      if (gl.length) { const dl = h("dl", { class: "side-defs" }); gl.forEach((r) => { dl.appendChild(h("dt", { text: APP.lang === "en" ? r[1] : APP.lang === "ru" ? (APP.ru(r[1]) || r[1]) : r[0] })); dl.appendChild(h("dd", { text: APP.lang === "en" ? r[3] : APP.lang === "ru" ? (APP.ru(r[3]) || r[3]) : r[2] })); }); capSide.appendChild(dl); }
     }
     function renderCaption() {
       capMain.innerHTML = "";
@@ -24031,7 +24060,7 @@ window.SIMS["L15"] = function (ctx) {
         }
         if (TTS.ok && TTS.voices.length) {
           const cur = useAuthor() && authorAvail ? null : TTS.pick(APP.lang);
-          const rel = TTS.voices.filter((v) => { const l = (v.lang || "").toLowerCase(); return APP.lang === "uz" ? /^(uz|tr|kk|ru|en)/.test(l) : /^en/.test(l); });
+          const rel = TTS.voices.filter((v) => { const l = (v.lang || "").toLowerCase(); return APP.lang === "uz" ? /^(uz|tr|kk|ru|en)/.test(l) : APP.lang === "ru" ? /^ru/.test(l) : /^en/.test(l); });
           (rel.length ? rel : TTS.voices).forEach((v) => { const o = h("option", { value: v.name, text: v.name + " (" + v.lang + ")" }); if (cur && v.name === cur.name) o.selected = true; vs.appendChild(o); });
         }
         if (vs.options.length) {
@@ -24080,7 +24109,7 @@ window.SIMS["L15"] = function (ctx) {
       const text = P.sent[k].trim();
       if (!TTS.ok || !text) { P.timer = setTimeout(() => { if (tok === P.token) speakFrom(k + 1); }, Math.max(1200, text.split(/\s+/).length * 400 / P.rate)); return; }
       const u = new SpeechSynthesisUtterance(APP.lang === "uz" ? uzSpeech(text) : text);
-      const v = TTS.pick(APP.lang); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = APP.lang === "uz" ? "uz-UZ" : "en-GB";
+      const v = TTS.pick(APP.lang); if (v) { u.voice = v; u.lang = v.lang; } else u.lang = APP.lang === "uz" ? "uz-UZ" : APP.lang === "ru" ? "ru-RU" : "en-GB";
       u.rate = P.rate; u.pitch = 1;
       u.onend = () => { if (tok === P.token) speakFrom(k + 1); };
       u.onerror = (e) => { if (tok === P.token && e.error !== "interrupted" && e.error !== "canceled") P.timer = setTimeout(() => { if (tok === P.token) speakFrom(k + 1); }, 1500); };
@@ -24155,7 +24184,7 @@ window.SIMS["L15"] = function (ctx) {
   /* ---------------- ishga tushirish ---------------- */
   function boot() {
     const th = store.get("theme"); if (th === "light" || th === "dark") document.documentElement.setAttribute("data-theme", th);
-    const lg = store.get("lang"); APP.lang = lg === "en" ? "en" : "uz"; document.documentElement.lang = APP.lang === "uz" ? "uz-Latn" : "en";
+    const lg = store.get("lang"); APP.lang = lg === "en" || lg === "ru" ? lg : "uz"; document.documentElement.lang = APP.lang === "uz" ? "uz-Latn" : APP.lang;
     APP.onLang(() => { renderTop(); renderPage(); });
     if (window.matchMedia) { try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderTop); } catch (e) { } }
     const hs = (location.hash || "").replace("#", "");
