@@ -530,6 +530,7 @@ window.MathJax = {
 </script>
 <script src="/vendor/mathjax/tex-svg.js" async onerror="var x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';x.async=true;document.head.appendChild(x)"></script>
 <script src="/i18n/ru.js"></script>
+<script src="/i18n/ru_tpl.js"></script>
 <script>/* ==== core.js ==== */
 /* Mexanika — umumiy yadro: til, mavzu ranglari, raqam formati, virtual laboratoriya konteksti (LabCtx) */
 (function () {
@@ -550,7 +551,23 @@ window.MathJax = {
   /* ruscha tarjima: inglizcha matn bo'yicha lug'atdan (i18n/ru.js); topilmasa null */
   APP.ru = function (en) {
     const D = window.RU_DICT || {};
-    if (typeof en === "string") return D[en] != null ? D[en] : null;
+    if (typeof en === "string") {
+      if (D[en] != null) return D[en];
+      /* dinamik (qo'shib yasalgan) matnlar uchun shablonlar: i18n/ru_tpl.js */
+      const TP = window.RU_TPL || [], W = window.RU_WORDS || {};
+      for (let i = 0; i < TP.length; i++) {
+        let re = TP[i]._re;
+        if (!re) { try { re = TP[i]._re = new RegExp(TP[i][0]); } catch (e) { continue; } }
+        const m = en.match(re);
+        if (!m) continue;
+        return TP[i][1].map((p) => {
+          if (typeof p === "string") return p;
+          const g = m[p] || "";
+          return D[g] != null ? D[g] : (W[g] != null ? W[g] : g);
+        }).join("");
+      }
+      return null;
+    }
     if (Array.isArray(en)) { const r = en.map((x) => (typeof x === "string" && D[x] != null ? D[x] : null)); return r.every((x) => x != null) ? r : null; }
     return null;
   };

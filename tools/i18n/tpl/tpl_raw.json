@@ -1,0 +1,672 @@
+[
+[
+[
+"L",
+"Zero point e₀ (n = "
+],
+[
+"V",
+"A.n0"
+],
+[
+"L",
+")"
+]
+],
+[
+[
+"V",
+"k"
+],
+[
+"L",
+": apparent mass p"
+],
+[
+"V",
+"(m.bracket ? \" (interpolation)\" : \"\")"
+]
+],
+[
+[
+"V",
+"k"
+],
+[
+"L",
+": air-buoyancy correction P − p"
+]
+],
+[
+[
+"V",
+"k"
+],
+[
+"L",
+": true mass P = p(1 + λ(1/D − 1/d))"
+]
+],
+[
+[
+"V",
+"k"
+],
+[
+"L",
+": certified value (reference)"
+]
+],
+[
+[
+"V",
+"k"
+],
+[
+"L",
+": difference ΔP / relative error"
+]
+],
+[
+[
+"L",
+"P₁ = "
+],
+[
+"V",
+"ctx.fmt(read, 2)"
+],
+[
+"L",
+" N recorded. Now press «Immerse in water» and measure P₂."
+]
+],
+[
+[
+"L",
+"Result recorded: ρ = "
+],
+[
+"V",
+"ctx.fmt(rho, 0)"
+],
+[
+"L",
+" kg/m³. Repeat or choose another «Material»."
+]
+],
+[
+[
+"V",
+"nm"
+],
+[
+"L",
+": table value / relative error"
+]
+],
+[
+[
+"V",
+"nm"
+],
+[
+"L",
+": closest material in the table"
+]
+],
+[
+[
+"L",
+"measured (α = "
+],
+[
+"V",
+"ctx.fmt(st.alpha, 1)"
+],
+[
+"L",
+"°)"
+]
+],
+[
+[
+"L",
+"mean a (α = "
+],
+[
+"V",
+"ctx.fmt(st.alpha, 1)"
+],
+[
+"L",
+"°, n = "
+],
+[
+"V",
+"rows.length"
+],
+[
+"L",
+")"
+]
+],
+[
+[
+"L",
+"Recorded: t = "
+],
+[
+"V",
+"ctx.fmt(t, 2)"
+],
+[
+"L",
+" s. Change the «Stopper distance» and repeat 3–4 times, then change the angle."
+]
+],
+[
+[
+"L",
+"setting "
+],
+[
+"V",
+"k"
+],
+[
+"L",
+" (v₀ ≈ "
+],
+[
+"V",
+"V0[k]"
+],
+[
+"L",
+" m/s)"
+]
+],
+[
+[
+"L",
+"Setting "
+],
+[
+"V",
+"k"
+],
+[
+"L",
+": v₀ from s(α) (least squares)"
+]
+],
+[
+[
+"L",
+"Setting "
+],
+[
+"V",
+"k"
+],
+[
+"L",
+": v₀ from h(α) / light gate"
+]
+],
+[
+[
+"L",
+"Setting "
+],
+[
+"V",
+"k"
+],
+[
+"L",
+": difference (fit vs gate) / s_max"
+]
+],
+[
+[
+"L",
+"Mark #"
+],
+[
+"V",
+"st.marks.length"
+],
+[
+"L",
+": s = "
+],
+[
+"V",
+"ctx.fmt(sM, 3)"
+],
+[
+"L",
+" m, h = "
+],
+[
+"V",
+"ctx.fmt(hM, 3)"
+],
+[
+"L",
+" m. Change the angle and repeat."
+]
+],
+[
+[
+"L",
+"mean ā = "
+],
+[
+"V",
+"ctx.fmt(am, 2)"
+]
+],
+[
+[
+"L",
+"g (from s–t), "
+],
+[
+"V",
+"nm.en"
+],
+[
+"L",
+", n = "
+],
+[
+"V",
+"rs.length"
+]
+],
+[
+[
+"L",
+"g (from v–t), "
+],
+[
+"V",
+"nm.en"
+]
+],
+[
+[
+"L",
+"Relative deviation from 9.81, "
+],
+[
+"V",
+"nm.en"
+]
+],
+[
+[
+"L",
+"s = A + Bt + Ct²: C = "
+],
+[
+"V",
+"ctx.fmt(q.C, 3)"
+],
+[
+"L",
+" m/s² → g = 2C = "
+],
+[
+"V",
+"ctx.fmt(2 * q.C, 3)"
+],
+[
+"L",
+" m/s². Look at the v(t) and a(t) tabs, then drop again (at least 5 times)."
+]
+],
+[
+[
+"V",
+"st.data.pts.length"
+],
+[
+"L",
+" frames recorded. Note that s(t) is a parabola and press «Fit parabola»."
+]
+],
+[
+[
+"L",
+"Row for h = "
+],
+[
+"V",
+"ctx.fmt(p.h * 100, 0)"
+],
+[
+"L",
+" cm recorded. Increase «Height h» by 5 cm and repeat."
+]
+],
+[
+[
+"L",
+"Load weight F1 = "
+],
+[
+"V",
+"ctx.fmt(st.F1meas, 2)"
+],
+[
+"L",
+" N. Now bring the lever horizontal with «Dynamometer force F2»."
+]
+],
+[
+[
+"L",
+"The lever is not horizontal yet (tilt "
+],
+[
+"V",
+"ctx.fmt(deg, 1)"
+],
+[
+"L",
+"°). "
+],
+[
+"V",
+"(deg > 0 ? \"Increase\" : \"Decrease\")"
+],
+[
+"L",
+" F2 and wait for it to settle."
+]
+],
+[
+[
+"L",
+"from series with r = "
+],
+[
+"V",
+"ctx.fmt(st.r, 2)"
+],
+[
+"L",
+" m"
+]
+],
+[
+[
+"L",
+"from series with m = "
+],
+[
+"V",
+"Math.round(st.m * 1000)"
+],
+[
+"L",
+" g"
+]
+],
+[
+[
+"L",
+"t₁ = "
+],
+[
+"V",
+"ctx.fmt(p.t * 1000, 4)"
+],
+[
+"L",
+" ms (s = "
+],
+[
+"V",
+"ctx.fmt(p.s, 2)"
+],
+[
+"L",
+" m) recorded. Without changing the temperature move the microphone by at least 10 cm and press «Send pulse» again."
+]
+],
+[
+[
+"L",
+"The temperature changed ("
+],
+[
+"V",
+"ctx.fmt(q.T, 1)"
+],
+[
+"L",
+" → "
+],
+[
+"V",
+"ctx.fmt(p.T, 1)"
+],
+[
+"L",
+" °C). This pulse is taken as the first position — move the microphone and repeat."
+]
+],
+[
+[
+"L",
+"v = Δs/Δt = "
+],
+[
+"V",
+"ctx.fmt(ds / dt, 1)"
+],
+[
+"L",
+" m/s recorded. Raise «Temperature T» by 5–10 °C and repeat the two-position measurement."
+]
+],
+[
+[
+"L",
+"measured ("
+],
+[
+"V",
+"M.name.en"
+],
+[
+"L",
+", l = "
+],
+[
+"V",
+"st.l.toFixed(2)"
+],
+[
+"L",
+" m)"
+]
+],
+[
+[
+"L",
+"mean E ("
+],
+[
+"V",
+"M.name.en"
+],
+[
+"L",
+", m ≥ 0.3 kg)"
+]
+],
+[
+[
+"V",
+"MAT[best.k].name.en"
+],
+[
+"L",
+" (E ≈ "
+],
+[
+"V",
+"(MAT[best.k].Eref / 1e9).toFixed(0)"
+],
+[
+"L",
+" GPa)"
+]
+],
+[
+[
+"L",
+"λ = "
+],
+[
+"V",
+"lam.toFixed(3)"
+],
+[
+"L",
+" mm recorded. Change the load and repeat; λ(F) should be a straight line (Hooke's law)."
+]
+],
+[
+[
+"L",
+"deflection magnified ×"
+],
+[
+"V",
+"Math.round(DEF / PX * 1000)"
+]
+],
+[
+[
+"L",
+"measured (first "
+],
+[
+"V",
+"FIT_WIN"
+],
+[
+"L",
+" s)"
+]
+],
+[
+[
+"L",
+"parabola: a′ = 2A = "
+],
+[
+"V",
+"ctx.fmtE(2 * q.C / 1000, 3)"
+],
+[
+"L",
+" m/s²"
+]
+],
+[
+[
+"L",
+"The large spheres are already in position "
+],
+[
+"V",
+"p"
+],
+[
+"L",
+"."
+]
+],
+[
+[
+"L",
+"The bracket swings to position "
+],
+[
+"V",
+"p"
+],
+[
+"L",
+". The pendulum oscillates about a new equilibrium; turning points are logged automatically (at least 5)."
+]
+],
+[
+[
+"L",
+"Change recorded: T = "
+],
+[
+"V",
+"r.T.toFixed(0)"
+],
+[
+"L",
+" s, S = "
+],
+[
+"V",
+"r.Seq.toFixed(1)"
+],
+[
+"L",
+" mm. Now move the spheres back and repeat."
+]
+],
+[
+[
+"L",
+"Equilibrium found (S = "
+],
+[
+"V",
+"r.Seq.toFixed(1)"
+],
+[
+"L",
+" mm). Now move the spheres back — the next change will be recorded."
+]
+],
+[
+[
+"L",
+"Large spheres: position "
+],
+[
+"V",
+"st.pos"
+]
+],
+[
+[
+"L",
+"minimum a = l/√12 = "
+],
+[
+"V",
+"amin.toFixed(3)"
+],
+[
+"L",
+" m"
+]
+]
+]
