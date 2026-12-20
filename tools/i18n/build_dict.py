@@ -1,13 +1,26 @@
 """Build i18n/ru.js (English text -> Russian) from the translated groups."""
 import json, glob, os, re
 D = {}
+def ru_decimals(t, raw_math=False):
+    # Russian decimal comma: 1.5 -> 1,5 in text and 1{,}5 inside TeX math
+    if raw_math or ('\\(' not in t and '\\' in t and not re.search(r'[А-Яа-я]', t)):
+        return re.sub(r'(\d)\.(\d)', r'\1{,}\2', t)
+    parts = re.split(r'(\\\(.*?\\\))', t)
+    out = []
+    for p in parts:
+        if p.startswith('\\('): out.append(re.sub(r'(\d)\.(\d)', r'\1{,}\2', p))
+        else: out.append(re.sub(r'(\d)\.(\d)', r'\1,\2', p))
+    return ''.join(out)
 en = json.load(open('/home/claude/ru/en_strings.json'))
 def load(group, files):
     ru = []
     for f in files: ru += json.load(open(f))
     src = en[group]
-    assert len(src) == len(ru), (group, len(src), len(ru))
+    assert len(ru) <= len(src), (group, len(src), len(ru))
+    if len(ru) < len(src): print('partial', group, len(ru), '/', len(src))
     for a, b in zip(src, ru):
+        if b is None: b = a  # formula: same as English
+        if group == 'amaliy' or group.startswith('lec_'): b = ru_decimals(b, raw_math=(b == a))
         D[a] = b
 load('ui', ['/home/claude/ru/ru_ui.json'])
 load('gloss', ['/home/claude/ru/ru_gloss.json'])

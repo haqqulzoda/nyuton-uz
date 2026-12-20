@@ -23819,7 +23819,7 @@ window.SIMS["L15"] = function (ctx) {
       const A = AMD()[k] || window.AMALIY_UZ[k]; const c = A.chertov;
       ul.appendChild(h("li", null, h("button", { class: "row", type: "button", onclick: () => openAmaliy(i + 1) },
         h("span", { class: "row-num", text: pad(i + 1) }),
-        h("span", { class: "row-title" }, A.title, h("span", { class: "row-sub", text: "Chertov " + c.from + "–" + c.to + " · " + T(S.amLec) + ": " + (A.lectures || []).join(", ") })),
+        h("span", { class: "row-title" }, A.title, h("span", { class: "row-sub", text: (APP.lang === "ru" ? "Чертов " : "Chertov ") + c.from + "–" + c.to + " · " + T(S.amLec) + ": " + (A.lectures || []).join(", ") })),
         h("span", { class: "row-tag" }, h("span", { class: "chip", style: "background:var(--accent-soft);color:var(--accent)", text: T(S.amCls).split(" (")[0] }), h("span", { class: "chip lab", text: T(S.amHom).split(" (")[0] })))));
     });
     m.appendChild(ul);
