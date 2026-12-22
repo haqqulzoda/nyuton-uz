@@ -24091,14 +24091,15 @@ window.SIMS["L15"] = function (ctx) {
       stext.appendChild(h("div", { class: "slide-count", text: pad(P.i + 1) + " / " + pad(L.slides.length) }));
       if (P.i === 0) stext.appendChild(h("div", { class: "slide-topic" }, h("span", { text: APP.lang === "en" ? "Topic:" : APP.lang === "ru" ? "Тема:" : "Mavzu:" }), T(L.title)));
       stext.appendChild(h("h2", { text: T(s.title) }));
-      const ul = h("ul"); (T(s.points) || []).forEach((p) => ul.appendChild(h("li", { text: p }))); stext.appendChild(ul);
+      const subify = (el, str) => { const re = /([A-Za-zА-Яа-яΑ-Ωα-ωμ\)⟩])_(?:\{([^}]+)\}|([A-Za-zА-Яа-яα-ω0-9]+))/g; let i = 0, m; while ((m = re.exec(str))) { el.appendChild(document.createTextNode(str.slice(i, m.index + 1))); const sb = document.createElement("sub"); sb.textContent = m[2] || m[3]; el.appendChild(sb); i = re.lastIndex; } el.appendChild(document.createTextNode(str.slice(i))); return el; };
+      const ul = h("ul"); (T(s.points) || []).forEach((p) => ul.appendChild(subify(h("li"), p))); stext.appendChild(ul);
       if (s.defs && s.defs.length) {
         const KL = { def: { uz: "Ta’rif", en: "Definition", ru: "Определение" }, law: { uz: "Qonun", en: "Law", ru: "Закон" }, rule: { uz: "Qoida", en: "Rule", ru: "Правило" }, note: { uz: "Eslatma", en: "Note", ru: "Примечание" }, th: { uz: "Teorema", en: "Theorem", ru: "Теорема" } };
-        s.defs.forEach((d) => stext.appendChild(h("div", { class: "defbox k-" + d.k }, h("b", { text: T(KL[d.k] || KL.note) + ". " }), h("span", { text: T(d.t) }))));
+        s.defs.forEach((d) => stext.appendChild(h("div", { class: "defbox k-" + d.k }, h("b", { text: T(KL[d.k] || KL.note) + ". " }), subify(h("span"), T(d.t)))));
       }
       if (s.eqs && s.eqs.length) {
         const box = h("ol", { class: "eqs" }); stext.appendChild(box);
-        s.eqs.forEach((q) => { const li = h("li"); const f = h("div", { class: "formula" }); li.appendChild(f); tex(f, q.tex, true); if (q.note) li.appendChild(h("div", { class: "eq-note", text: T(q.note) })); box.appendChild(li); });
+        s.eqs.forEach((q) => { const li = h("li"); const f = h("div", { class: "formula" }); li.appendChild(f); tex(f, q.tex, true); if (q.note) li.appendChild(subify(h("div", { class: "eq-note" }), T(q.note))); box.appendChild(li); });
       } else if (s.formula) { const f = h("div", { class: "formula" }); stext.appendChild(f); tex(f, s.formula, true); }
       if (P.stopAnim) { P.stopAnim(); P.stopAnim = null; }
       sfig.innerHTML = "";
