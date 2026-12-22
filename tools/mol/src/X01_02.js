@@ -69,7 +69,7 @@
     panel(g, C);
     const s = [["H₂", 2, 22.4], ["H₂O", 18, 18], ["C", 12, 5.3], ["Fe", 56, 7.1]];
     s.forEach(([n, Mm, v], i) => { const x = 80 + i * 125, h = 40 + Mm * 3; g.fillStyle = C.accent; g.globalAlpha = 0.25 + 0.15 * i; g.fillRect(x - 40, 300 - h, 80, h); g.globalAlpha = 1; g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(x - 40, 300 - h, 80, h); tx(g, n, x, 300 - h - 10, { size: 16, align: "center", weight: 700 }); tx(g, Mm + " g", x, 322, { size: 14, align: "center", fam: "mono" }); });
-    tx(g, "1 mol = N_A = 6,022·10²³", 280, 370, { size: 18, weight: 700, fam: "mono", align: "center", color: C.accent });
+    tx(g, "1 mol = Nₐ = 6,022·10²³", 280, 370, { size: 18, weight: 700, fam: "mono", align: "center", color: C.accent });
     const k = Math.floor(t * 4) % 4, x = 80 + k * 125; g.strokeStyle = C.signal; g.lineWidth = 3; g.strokeRect(x - 46, 60, 92, 270);
   };
 
@@ -94,7 +94,7 @@
       if (kind === 2) for (let k = 0; k < 10; k++) { const [x, y] = gasPos(k, t, x0 + 8, 118, 134, 154, 90); g.fillStyle = C.accent; g.beginPath(); g.arc(x, y, 8, 0, TAU); g.fill(); }
     };
     [[{ uz: "qattiq", en: "solid", ru: "твёрдое" }, 30], [{ uz: "suyuq", en: "liquid", ru: "жидкое" }, 205], [{ uz: "gaz", en: "gas", ru: "газ" }, 380]].forEach(([n, x], i) => { box(x, i); tx(g, L(n), x + 75, 310, { size: 15, align: "center", weight: 700 }); });
-    tx(g, "E_p ≫ kT   |   E_p ~ kT   |   E_p ≪ kT", 280, 370, { size: 15, weight: 700, fam: "mono", align: "center", color: C.accent });
+    tx(g, "Eₚ ≫ kT   |   Eₚ ~ kT   |   Eₚ ≪ kT", 280, 370, { size: 15, weight: 700, fam: "mono", align: "center", color: C.accent });
   };
 
   M.deep("L01", [

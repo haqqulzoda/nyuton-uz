@@ -13,7 +13,7 @@
     for (let k = 0; k < 3; k++) { const x = 200 + ((t * 30 + k * 14) % 40); arr(g, x, 250 + k * 10, x + 14, 250 + k * 10, C.signal, 1.6); }
     tx(g, "Q", 220, 300, { size: 16, weight: 700, color: C.signal, align: "center" });
     tx(g, "A ~ C, B ~ C ⇒ A ~ B", 460, 150, { size: 14, weight: 700, fam: "mono", align: "center", color: C.accent });
-    tx(g, "T_A = T_B", 460, 180, { size: 16, weight: 700, fam: "mono", align: "center" });
+    tx(g, "T(A) = T(B)", 460, 180, { size: 16, weight: 700, fam: "mono", align: "center" });
   };
 
   /* termometrik kattaliklar */
@@ -59,7 +59,7 @@
     });
     pts.forEach(([K, n]) => tx(g, L(n), 470, Y(K) + 4, { size: 12, color: C.muted }));
     const K = 200 + 180 * (0.5 + 0.5 * Math.sin(t * 0.5)); line(g, [[100, Y(K)], [400, Y(K)]], C.signal, 1.5, [5, 4]);
-    tx(g, "T = t + 273,15", 180, 390, { size: 14, fam: "mono", weight: 700, color: C.accent }); tx(g, "t_F = 1,8t + 32", 380, 390, { size: 14, fam: "mono", weight: 700, color: C.accent });
+    tx(g, "T = t + 273,15", 180, 390, { size: 14, fam: "mono", weight: 700, color: C.accent }); tx(g, "t°F = 1,8t + 32", 380, 390, { size: 14, fam: "mono", weight: 700, color: C.accent });
   };
 
   /* izobara va izoxora grafiklari */
@@ -77,7 +77,7 @@
     panel(g, C);
     const gs = [["H₂", 4, "#9aa2b4"], ["O₂", 7, "#d9433b"], ["CO₂", 9, "#444"]];
     gs.forEach(([n, r, c], i) => { const x0 = 40 + i * 170; g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(x0, 90, 140, 180); for (let k = 0; k < 16; k++) { const [x, y] = gasPos(k + i * 30, t, x0 + r + 4, 94 + r, 132 - 2 * r - 4, 172 - 2 * r, 70 / Math.sqrt(r)); g.fillStyle = c; g.beginPath(); g.arc(x, y, r, 0, TAU); g.fill(); } tx(g, n, x0 + 70, 300, { size: 16, align: "center", weight: 700 }); tx(g, "N = 16", x0 + 70, 324, { size: 13, align: "center", fam: "mono" }); });
-    tx(g, "p, V, T = const ⇒ N = const;   V_m = 22,4 L/mol", 280, 375, { size: 14, weight: 700, fam: "mono", align: "center", color: C.accent });
+    tx(g, "p, V, T = const ⇒ N = const;   Vₘ = 22,4 L/mol", 280, 375, { size: 14, weight: 700, fam: "mono", align: "center", color: C.accent });
   };
 
   /* Dalton qonuni: parsial bosimlar */
@@ -107,7 +107,7 @@
     panel(g, C);
     const T = 300, gs = [["H₂", 0.002], ["He", 0.004], ["N₂", 0.028], ["O₂", 0.032], ["CO₂", 0.044]];
     gs.forEach(([n, Mm], i) => { const v = Math.sqrt(3 * 8.314 * T / Mm), y = 80 + i * 56, w = v / 2000 * 340 * Math.min(1, t / 2 + 0.1); tx(g, n, 50, y + 22, { size: 15, weight: 700 }); g.fillStyle = i === 3 ? C.signal : C.accent; g.fillRect(110, y + 4, w, 28); tx(g, Math.round(v) + " m/s", 118 + w, y + 24, { size: 13, fam: "mono", weight: 700 }); });
-    tx(g, "v_kv = √(3RT/M),  T = 300 K", 280, 385, { size: 16, weight: 700, fam: "mono", align: "center", color: C.accent });
+    tx(g, "vₖᵥ = √(3RT/M),  T = 300 K", 280, 385, { size: 16, weight: 700, fam: "mono", align: "center", color: C.accent });
   };
 
   M.deep("L03", [

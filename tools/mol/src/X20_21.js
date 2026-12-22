@@ -45,7 +45,7 @@
     const pa = []; for (let V = V1; V <= V2 + 0.01; V += 0.05) pa.push([P.X(V), P.Y(p1 - (p1 - p2) * (V - V1) / (V2 - V1) + 0.6 * Math.sin(PI * (V - V1) / (V2 - V1)))]); line(g, pa, C.signal, 2.6, [7, 4]);
     [[V1, p1, "1"], [V2, p2, "2"]].forEach(([V, p, n]) => { g.fillStyle = C.bad; g.beginPath(); g.arc(P.X(V), P.Y(p), 7, 0, TAU); g.fill(); tx(g, n, P.X(V) + 10, P.Y(p) - 8, { size: 16, weight: 700 }); });
     const s = (t * 0.25) % 1, k = Math.floor(s * pa.length); if (pa[k]) { g.fillStyle = C.signal; g.beginPath(); g.arc(pa[k][0], pa[k][1], 5, 0, TAU); g.fill(); }
-    tx(g, "ΔS = νC_V ln(T₂/T₁) + νR ln(V₂/V₁)", 290, 60, { size: 14, align: "center", fam: "mono", weight: 700, color: C.accent });
+    tx(g, "ΔS = νCᵥ ln(T₂/T₁) + νR ln(V₂/V₁)", 290, 60, { size: 14, align: "center", fam: "mono", weight: 700, color: C.accent });
     tx(g, L({ uz: "yo‘lga bog‘liq emas", en: "path-independent", ru: "не зависит от пути" }), 380, 90, { size: 13, align: "center", weight: 700, color: C.signal });
   };
 

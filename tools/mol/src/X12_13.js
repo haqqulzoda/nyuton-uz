@@ -10,7 +10,7 @@
     const vessel = (x0, top, piston) => { g.fillStyle = C.dark ? "#22385e" : "#e3eefb"; g.fillRect(x0, top, 160, 300 - top); g.strokeStyle = C.ink; g.lineWidth = 3; g.beginPath(); g.moveTo(x0, piston ? 60 : top); g.lineTo(x0, 300); g.lineTo(x0 + 160, 300); g.lineTo(x0 + 160, piston ? 60 : top); if (!piston) g.lineTo(x0, top); g.stroke(); if (piston) { g.fillStyle = C.metal; g.fillRect(x0 + 2, top - 14, 156, 14); } for (let k = 0; k < 16; k++) { const [x, y] = gasPos(k + x0, t, x0 + 6, top + 4, 148, 292 - top, 60 + 60 * s); g.fillStyle = C.accent; g.beginPath(); g.arc(x, y, 3.2, 0, TAU); g.fill(); } g.fillStyle = "#e8743b"; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(x0 + 15 + k * 28, 340); g.lineTo(x0 + 25 + k * 28, 312 - 6 * Math.sin(t * 9 + k)); g.lineTo(x0 + 35 + k * 28, 340); g.fill(); } };
     vessel(50, 140, false); vessel(320, 160 - rise, true);
     tx(g, "V = const: Q = ΔU", 130, 375, { size: 14, align: "center", fam: "mono", weight: 700 }); tx(g, "p = const: Q = ΔU + A", 400, 375, { size: 14, align: "center", fam: "mono", weight: 700 });
-    tx(g, "C_V", 130, 120, { size: 18, align: "center", weight: 700, color: C.accent }); tx(g, "C_p > C_V", 400, 40, { size: 18, align: "center", weight: 700, color: C.signal });
+    tx(g, "Cᵥ", 130, 120, { size: 18, align: "center", weight: 700, color: C.accent }); tx(g, "Cₚ > Cᵥ", 400, 40, { size: 18, align: "center", weight: 700, color: C.signal });
   };
 
   /* adiabata ko‘rsatkichi: turli gazlar uchun γ */
@@ -20,7 +20,7 @@
     tx(g, "i", 200, 60, { size: 15, align: "center", weight: 700 }); tx(g, "γ = (i+2)/i", 320, 60, { size: 15, align: "center", weight: 700 }); tx(g, L({ uz: "tajriba", en: "experiment", ru: "опыт" }), 450, 60, { size: 15, align: "center", weight: 700 });
     gs.forEach(([n, i, th, ex], k) => { const y = 110 + k * 60; tx(g, n, 50, y, { size: 15, weight: 700 }); tx(g, String(i), 200, y, { size: 15, align: "center", fam: "mono" }); tx(g, th.toFixed(2), 320, y, { size: 15, align: "center", fam: "mono" }); tx(g, ex.toFixed(2), 450, y, { size: 15, align: "center", fam: "mono", color: Math.abs(th - ex) > 0.015 ? C.bad : C.good, weight: 700 }); line(g, [[40, y + 18], [520, y + 18]], C.grid, 1); });
     const k = Math.floor(t) % 4; g.strokeStyle = C.signal; g.lineWidth = 2; g.strokeRect(36, 86 + k * 60, 488, 36);
-    tx(g, "C_V = iR/2,  C_p = (i+2)R/2", 280, 370, { size: 15, align: "center", fam: "mono", weight: 700, color: C.accent });
+    tx(g, "Cᵥ = iR/2,  Cₚ = (i+2)R/2", 280, 370, { size: 15, align: "center", fam: "mono", weight: 700, color: C.accent });
   };
 
   /* izoterma: ish — giperbola ostidagi yuza */

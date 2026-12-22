@@ -56,12 +56,12 @@
   A.mol_vspace = (g, t, C) => {
     panel(g, C);
     const cx = 200, cy = 210, sc = 55;
-    line(g, [[cx - 160, cy], [cx + 160, cy]], C.ink, 1.2); line(g, [[cx, cy - 160], [cx, cy + 160]], C.ink, 1.2); tx(g, "vₓ", cx + 160, cy + 18, { weight: 700 }); tx(g, "v_y", cx + 8, cy - 150, { weight: 700 });
+    line(g, [[cx - 160, cy], [cx + 160, cy]], C.ink, 1.2); line(g, [[cx, cy - 160], [cx, cy + 160]], C.ink, 1.2); tx(g, "vx", cx + 160, cy + 18, { weight: 700 }); tx(g, "vy", cx + 8, cy - 150, { weight: 700 });
     for (let k = 0; k < 300; k++) { const u1 = rnd(k) || 0.5, u2 = rnd(k + 999); const r = Math.min(2.7, Math.sqrt(-2 * Math.log(u1 + 1e-6))), a = TAU * u2 + 0.02 * t; g.fillStyle = C.accent; g.globalAlpha = 0.6; g.fillRect(cx + r * Math.cos(a) * sc - 1.5, cy + r * Math.sin(a) * sc - 1.5, 3, 3); g.globalAlpha = 1; }
     const v = 1.2 + 0.4 * Math.sin(t * 0.8); g.strokeStyle = C.signal; g.lineWidth = 2; g.beginPath(); g.arc(cx, cy, v * sc, 0, TAU); g.stroke(); g.beginPath(); g.arc(cx, cy, (v + 0.15) * sc, 0, TAU); g.stroke();
     tx(g, "dN = N f(v) dv", 450, 120, { size: 15, align: "center", fam: "mono", weight: 700, color: C.signal });
     tx(g, "4πv²dv", 450, 150, { size: 15, align: "center", fam: "mono" });
-    tx(g, "f(v) = φ(vₓ)φ(v_y)φ(v_z)·4πv²", 450, 300, { size: 13, align: "center", fam: "mono", weight: 700 });
+    tx(g, "f(v) = φ(vx)φ(vy)φ(vz)·4πv²", 450, 300, { size: 13, align: "center", fam: "mono", weight: 700 });
   };
 
   /* bir proyeksiya bo‘yicha Gauss taqsimoti */
@@ -79,7 +79,7 @@
     const ox = 70, oy = 330, gw = 430, gh = 240; axes(g, C, ox, oy, gw, gh, "ε/kT", "f(ε)");
     const f = (e) => 2 / Math.sqrt(PI) * Math.sqrt(e) * Math.exp(-e);
     const pts = []; for (let i = 0; i <= 200; i++) { const e = i / 200 * 6; pts.push([ox + e / 6 * gw, oy - f(e) / 0.5 * gh]); } line(g, pts, C.accent, 2.5);
-    [[0.5, "ε_eh = kT/2"], [1.5, "⟨ε⟩ = 3kT/2"]].forEach(([e, n], i) => { const x = ox + e / 6 * gw; line(g, [[x, oy], [x, oy - f(e) / 0.5 * gh]], i ? C.signal : C.bad, 1.5, [5, 4]); tx(g, n, x + 6, oy - f(e) / 0.5 * gh - 10 - i * 16, { size: 13, weight: 700, color: i ? C.signal : C.bad }); });
+    [[0.5, "εₑₕ = kT/2"], [1.5, "⟨ε⟩ = 3kT/2"]].forEach(([e, n], i) => { const x = ox + e / 6 * gw; line(g, [[x, oy], [x, oy - f(e) / 0.5 * gh]], i ? C.signal : C.bad, 1.5, [5, 4]); tx(g, n, x + 6, oy - f(e) / 0.5 * gh - 10 - i * 16, { size: 13, weight: 700, color: i ? C.signal : C.bad }); });
     for (let k = 1; k <= 5; k++) tx(g, String(k), ox + k / 6 * gw, oy + 18, { size: 11, align: "center", fam: "mono" });
     tx(g, "f(ε) = 2/√π · (kT)^(−3/2) · √ε · e^(−ε/kT)", 290, 70, { size: 13, align: "center", fam: "mono", weight: 700 });
   };

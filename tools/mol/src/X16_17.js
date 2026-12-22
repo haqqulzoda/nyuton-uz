@@ -11,7 +11,7 @@
     tx(g, "T₁", 70, 60, { size: 16, align: "center", weight: 700, color: "#c0392b" }); tx(g, "T₂ < T₁", 490, 60, { size: 16, align: "center", weight: 700, color: "#2348d0" });
     for (let k = 0; k < 36; k++) { const [x, y] = gasPos(k, t, 86, 86, 388, 208, 50 + 60 * (1 - (rnd(k) ))); const hot = 1 - (x - 86) / 388; g.fillStyle = `rgb(${Math.round(60 + 170 * hot)},${Math.round(100)},${Math.round(220 - 170 * hot)})`; g.beginPath(); g.arc(x, y, 4, 0, TAU); g.fill(); }
     arr(g, 200, 330, 360, 330, "#e06a1b", 4); tx(g, "q", 370, 336, { size: 16, weight: 700, color: "#e06a1b" });
-    tx(g, "q = −κ dT/dx,  κ = ⅓ρ⟨v⟩λc_V", 280, 380, { size: 15, align: "center", fam: "mono", weight: 700, color: C.accent });
+    tx(g, "q = −κ dT/dx,  κ = ⅓ρ⟨v⟩λcᵥ", 280, 380, { size: 15, align: "center", fam: "mono", weight: 700, color: C.accent });
   };
 
   /* qovushqoqlik: qatlamlar orasidagi impuls ko‘chishi, chiziqli tezlik profili */
@@ -43,9 +43,9 @@
   /* ko‘chish koeffitsiyentlari jadvali */
   A.mol_coeffs = (g, t, C) => {
     panel(g, C);
-    const rows = [[{ uz: "diffuziya", en: "diffusion", ru: "диффузия" }, "j = −D dn/dx", "D = ⅓⟨v⟩λ", { uz: "massa", en: "mass", ru: "масса" }], [{ uz: "issiqlik o‘tk.", en: "heat cond.", ru: "теплопров." }, "q = −κ dT/dx", "κ = ⅓ρ⟨v⟩λc_V", { uz: "energiya", en: "energy", ru: "энергия" }], [{ uz: "qovushqoqlik", en: "viscosity", ru: "вязкость" }, "τ = −η du/dz", "η = ⅓ρ⟨v⟩λ", { uz: "impuls", en: "momentum", ru: "импульс" }]];
+    const rows = [[{ uz: "diffuziya", en: "diffusion", ru: "диффузия" }, "j = −D dn/dx", "D = ⅓⟨v⟩λ", { uz: "massa", en: "mass", ru: "масса" }], [{ uz: "issiqlik o‘tk.", en: "heat cond.", ru: "теплопров." }, "q = −κ dT/dx", "κ = ⅓ρ⟨v⟩λcᵥ", { uz: "energiya", en: "energy", ru: "энергия" }], [{ uz: "qovushqoqlik", en: "viscosity", ru: "вязкость" }, "τ = −η du/dz", "η = ⅓ρ⟨v⟩λ", { uz: "impuls", en: "momentum", ru: "импульс" }]];
     rows.forEach(([n, law, k, q], i) => { const y = 90 + i * 80, on = Math.floor(t * 0.7) % 3 === i; g.fillStyle = on ? (C.dark ? "#22385e" : "#e3eefb") : "transparent"; g.fillRect(30, y - 30, 500, 66); tx(g, L(n), 40, y, { size: 14, weight: 700 }); tx(g, L(q), 40, y + 22, { size: 12, color: C.muted }); tx(g, law, 200, y + 10, { size: 14, fam: "mono" }); tx(g, k, 380, y + 10, { size: 14, fam: "mono", weight: 700, color: C.accent }); });
-    tx(g, "η = ρD,   κ = ηc_V", 280, 345, { size: 18, align: "center", fam: "mono", weight: 700, color: C.signal });
+    tx(g, "η = ρD,   κ = ηcᵥ", 280, 345, { size: 18, align: "center", fam: "mono", weight: 700, color: C.signal });
     tx(g, "λ = 3η / (ρ⟨v⟩)", 280, 378, { size: 15, align: "center", fam: "mono" });
   };
 

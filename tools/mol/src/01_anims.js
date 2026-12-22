@@ -82,7 +82,7 @@
     for (let v = 0; v <= vmax; v += 400) tx(g, String(v), ox + v / vmax * gw, oy + 18, { size: 11, align: "center", fam: "mono", color: C.muted });
     tx(g, "N₂: T₁ = 300 K", 320, 70, { size: 14, weight: 700, color: C.accent });
     tx(g, "T₂ = " + Math.round(T2) + " K", 320, 94, { size: 14, weight: 700, color: C.bad });
-    tx(g, "v_eh : ⟨v⟩ : v_kv = 1 : 1,13 : 1,22", 260, 124, { size: 13, fam: "mono", color: C.muted });
+    tx(g, "vₑₕ : ⟨v⟩ : vₖᵥ = 1 : 1,13 : 1,22", 260, 124, { size: 13, fam: "mono", color: C.muted });
   };
 
   /* Shtern tajribasi */
@@ -139,7 +139,7 @@
   A.mol_cv = (g, t, C) => {
     panel(g, C);
     const ox = 70, oy = 350, gw = 440, gh = 260;
-    axes(g, C, ox, oy, gw, gh, "lg T", "C_V/R");
+    axes(g, C, ox, oy, gw, gh, "lg T", "Cᵥ/R");
     const X = (lt) => ox + (lt - 1) / 3 * gw, Y = (c) => oy - c / 4 * gh;
     const s = (x, x0, w) => 1 / (1 + Math.exp(-(x - x0) / w));
     const cv = (lt) => 1.5 + s(lt, Math.log10(85), 0.12) + s(lt, Math.log10(6000), 0.12);
@@ -195,7 +195,7 @@
       for (let k = 0; k < 4; k++) { const xx = 50 + ((t * 60 + k * 65) % 240); arr(g, xx, y + 30, xx + 20, y + 30, col, 2); }
       tx(g, nm, 320, y + 18, { size: 15, weight: 700, color: col }); tx(g, f, 320, y + 42, { size: 15, weight: 700, fam: "mono" }); tx(g, L(lab), 320, y + 64, { size: 12.5, color: C.muted });
     });
-    tx(g, "D = ⅓⟨v⟩λ,  κ = ⅓ρ⟨v⟩λc_V,  η = ⅓ρ⟨v⟩λ", 40, 400, { size: 13.5, weight: 700, fam: "mono" });
+    tx(g, "D = ⅓⟨v⟩λ,  κ = ⅓ρ⟨v⟩λcᵥ,  η = ⅓ρ⟨v⟩λ", 40, 400, { size: 13.5, weight: 700, fam: "mono" });
   };
 
   /* Karno sikli */
@@ -237,7 +237,7 @@
     panel(g, C);
     const ox = 60, oy = 200, gw = 450, gh = 150;
     arr(g, ox, oy, ox + gw + 10, oy, C.ink, 1.4); arr(g, ox, 380, ox, 40, C.ink, 1.4);
-    tx(g, "r", ox + gw + 4, oy + 20, { weight: 700 }); tx(g, "E_p(r)", ox + 8, 50, { weight: 700 });
+    tx(g, "r", ox + gw + 4, oy + 20, { weight: 700 }); tx(g, "Eₚ(r)", ox + 8, 50, { weight: 700 });
     const r0 = 1, U = (r) => 4 * (Math.pow(r0 / r, 12) - Math.pow(r0 / r, 6));
     const X = (r) => ox + (r - 0.8) / 2.2 * gw, Y = (u) => oy - u * gh;
     const pts = []; for (let i = 0; i <= 200; i++) { const r = 0.9 + 2.1 * i / 200; pts.push([X(r), Y(Math.max(-1.2, Math.min(1.2, U(r))))]); } line(g, pts, C.accent, 2.6);
