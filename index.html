@@ -23599,22 +23599,34 @@ window.SIMS["L15"] = function (ctx) {
   ];
 
   /* ---------------- bo'limlar (fanlar) ---------------- */
-  const BIO = () => window.BIO || {};
+  /* qo‘shimcha bo‘limlar: ma’lumotlari alohida faylda (window.BIO, window.MOL, …) */
+  const GEN = [
+    { key: "bio", slug: "biofizika", pre: "bio-", g: "BIO", heroAnim: "bioHero" },
+    { key: "mol", slug: "molekulyar", pre: "mol-", g: "MOL", heroAnim: "molHero" },
+  ];
   const SECS = {
     mex: { key: "mex", slug: "mexanika", pre: "", title: () => S.secMex, mods: () => MODULES, lec: () => window.LECTURES || {}, lab: () => window.LABINFO || {}, sims: () => window.SIMS || {}, gloss: () => GLOSS, audio: true, heroAnim: "projectile", n: [30, 15, 15] },
-    bio: { key: "bio", slug: "biofizika", pre: "bio-", title: () => (BIO().S || {}).secTitle, mods: () => BIO().MODULES || [], lec: () => BIO().LECTURES || {}, lab: () => BIO().LABINFO || {}, sims: () => BIO().SIMS || {}, gloss: () => BIO().GLOSS || [], audio: false, heroAnim: "bioHero" },
   };
+  GEN.forEach((d) => {
+    const D = () => window[d.g] || {};
+    SECS[d.key] = { key: d.key, slug: d.slug, pre: d.pre, D, heroAnim: d.heroAnim, audio: false, title: () => (D().S || {}).secTitle,
+      mods: () => D().MODULES || [], lec: () => D().LECTURES || {}, lab: () => D().LABINFO || {}, sims: () => D().SIMS || {}, gloss: () => D().GLOSS || [] };
+  });
+  const LIVE = () => GEN.filter((d) => (window[d.g] || {}).S).map((d) => SECS[d.key]);
   let SEC = SECS.mex;
-  /* bo'limga xos matn: biofizikada BIO.S dan, aks holda umumiy S dan */
-  const ST = (k) => (SEC.key !== "mex" && BIO().S && BIO().S[k]) ? BIO().S[k] : S[k];
+  const SD = () => (SEC.D ? SEC.D() : {});
+  /* bo‘limga xos matn: qo‘shimcha bo‘limda uning S obyektidan, aks holda umumiy S dan */
+  const ST = (k) => (SD().S && SD().S[k]) ? SD().S[k] : S[k];
   const counts = () => SEC.n || [Object.keys(LEC()).length, AMKEYS().length, Object.keys(LAB()).length];
   const hp = (t) => SEC.pre + t;
   const hashOf = (v) => v === "platforma" ? "bolimlar" : v === "kurs" ? SEC.slug : SEC.pre + v;
-  /* xeshdan bo'lim va ichki marshrutni ajratish */
+  /* xeshdan bo‘lim va ichki marshrutni ajratish */
   function parseHash(raw) {
     let hs = (raw || "").replace("#", ""), key = "mex";
-    if (hs === "biofizika") { key = "bio"; hs = "biofizika"; }
-    else if (hs.indexOf("bio-") === 0) { key = "bio"; hs = hs.slice(4); }
+    for (const d of GEN) {
+      if (hs === d.slug) { key = d.key; break; }
+      if (hs.indexOf(d.pre) === 0) { key = d.key; hs = hs.slice(d.pre.length); break; }
+    }
     return { key, hs };
   }
   const glRu = (r) => r[4] || APP.ru(r[1]) || r[1];
@@ -23655,7 +23667,7 @@ window.SIMS["L15"] = function (ctx) {
     const nav = h("nav", { class: "nav", "aria-label": "Asosiy" });
     nav.appendChild(h("button", { type: "button", "aria-current": st.view === "platforma" ? "page" : false, onclick: () => go("platforma"), text: T(S.navSections) }));
     nav.appendChild(h("button", { type: "button", "aria-current": inSection && SEC.key === "mex" ? "page" : false, onclick: () => goSec("mex"), text: T(S.secMex) }));
-    if (BIO().S) nav.appendChild(h("button", { type: "button", "aria-current": inSection && SEC.key === "bio" ? "page" : false, onclick: () => goSec("bio"), text: T(BIO().S.secTitle) }));
+    LIVE().forEach((X) => nav.appendChild(h("button", { type: "button", "aria-current": inSection && SEC.key === X.key ? "page" : false, onclick: () => goSec(X.key), text: T(X.title()) })));
     inner.appendChild(nav);
     inner.appendChild(tools());
     top.appendChild(inner);
@@ -23700,7 +23712,7 @@ window.SIMS["L15"] = function (ctx) {
       const secChanged = SEC.key !== ph.key; SEC = SECS[ph.key];
       let v = "platforma";
       if (SECTION_VIEWS.indexOf(hs) >= 0) v = hs;
-      else if (hs === "mexanika" || hs === "biofizika") v = "kurs";
+      else if (hs === "mexanika" || GEN.some((d) => d.slug === hs)) v = "kurs";
       else if (/^(maruza|lab)-\d\d$/.test(hs)) v = st.view === "platforma" ? "kurs" : st.view;
       else if (/^amaliy-\d\d$/.test(hs)) v = "amaliy";
       if (v !== st.view || secChanged) { st.view = v; renderTop(); renderPage(); window.scrollTo(0, 0); }
@@ -23731,7 +23743,7 @@ window.SIMS["L15"] = function (ctx) {
       h("div", { class: "eyebrow", text: T(S.pfEyebrow) }),
       h("h1", { class: "pf-name" }, "Nyuton", h("span", { class: "pf-domain", text: "nyuton.uz" })),
       h("p", { text: T(S.pfLead) }),
-      h("div", { class: "btnrow", style: "margin-bottom:6px" }, h("button", { class: "pbtn primary", type: "button", onclick: () => goSec("mex"), text: T(S.secMex) + " →" }), BIO().S ? h("button", { class: "pbtn", type: "button", onclick: () => goSec("bio"), text: T(BIO().S.secTitle) + " →" }) : null),
+      h("div", { class: "btnrow", style: "margin-bottom:6px" }, h("button", { class: "pbtn primary", type: "button", onclick: () => goSec("mex"), text: T(S.secMex) + " →" }), ...LIVE().map((X) => h("button", { class: "pbtn", type: "button", onclick: () => goSec(X.key), text: T(X.title()) + " →" }))),
       h("p", { class: "hero-author", text: T(S.author) }));
     const fig = h("figure", { class: "hero-fig", style: "margin:0" });
     const cv = h("canvas", { "aria-label": T(S.pfFig) }); fig.appendChild(cv); fig.appendChild(h("figcaption", { text: T(S.pfFig) }));
@@ -23746,17 +23758,18 @@ window.SIMS["L15"] = function (ctx) {
       h("span", { class: "sec-stats" }, h("span", { text: "30 " + T(S.stLec) }), h("span", { text: "15 " + T(S.stAm) }), h("span", { text: "15 " + T(S.stLab) })),
       h("span", { class: "sec-go", text: T(S.pfEnter) + " →" }));
     grid.appendChild(mex);
-    if (BIO().S) {
-      const B = BIO().S, bn = [Object.keys(BIO().LECTURES || {}).length, Object.keys((BIO().AMALIY || {}).uz || {}).length, Object.keys(BIO().LABINFO || {}).length];
-      grid.appendChild(h("button", { class: "sec-card live", type: "button", onclick: () => goSec("bio") },
-        h("span", { class: "sec-k", text: "02" }),
+    LIVE().forEach((X, xi) => {
+      const D = X.D(), B = D.S, bn = [Object.keys(D.LECTURES || {}).length, Object.keys((D.AMALIY || {}).uz || {}).length, Object.keys(D.LABINFO || {}).length];
+      grid.appendChild(h("button", { class: "sec-card live", type: "button", onclick: () => goSec(X.key) },
+        h("span", { class: "sec-k", text: pad(xi + 2) }),
         h("span", { class: "sec-t", text: T(B.secTitle) }),
         h("span", { class: "sec-d", text: T(B.secP) }),
         h("span", { class: "sec-stats" }, h("span", { text: bn[0] + " " + T(S.stLec) }), h("span", { text: bn[1] + " " + T(S.stAm) }), h("span", { text: bn[2] + " " + T(S.stLab) })),
         h("span", { class: "sec-go", text: T(S.pfEnter) + " →" })));
-    }
-    const plan = h("ol", { class: "sec-plan", start: BIO().S ? "3" : "2" });
-    [S.secMol, S.secEl, S.secOpt, S.secAt].forEach((t) => plan.appendChild(h("li", { text: T(t) })));
+    });
+    const planned = [["mol", S.secMol], ["el", S.secEl], ["opt", S.secOpt], ["at", S.secAt]].filter(([k]) => !LIVE().some((X) => X.key === k));
+    const plan = h("ol", { class: "sec-plan", start: String(LIVE().length + 2) });
+    planned.forEach(([, t]) => plan.appendChild(h("li", { text: T(t) })));
     grid.appendChild(h("div", { class: "sec-card soon" },
       h("span", { class: "sec-t", text: T(S.pfNext) }), h("span", { class: "sec-d", text: T(S.pfNextP) }), plan, h("span", { class: "chip", text: T(S.pfSoon) })));
     m.appendChild(grid);
@@ -23843,14 +23856,14 @@ window.SIMS["L15"] = function (ctx) {
     return en;
   };
   const AMD = () => {
-    if (SEC.key !== "mex") { const A = BIO().AMALIY || {}; return A[APP.lang] || A.uz || {}; }
+    if (SEC.key !== "mex") { const A = SD().AMALIY || {}; return A[APP.lang] || A.uz || {}; }
     if (APP.lang === "ru") {
       if (!AMRU) { AMRU = {}; const E = window.AMALIY_EN || {}, U = window.AMALIY_UZ || {}; for (const k in E) AMRU[k] = ruDeep(E[k], U[k]); }
       return AMRU;
     }
     return (APP.lang === "en" ? window.AMALIY_EN : window.AMALIY_UZ) || window.AMALIY_UZ || {};
   };
-  const AMKEYS = () => Object.keys(SEC.key !== "mex" ? ((BIO().AMALIY || {}).uz || {}) : (window.AMALIY_UZ || {})).sort();
+  const AMKEYS = () => Object.keys(SEC.key !== "mex" ? ((SD().AMALIY || {}).uz || {}) : (window.AMALIY_UZ || {})).sort();
   const CH = () => window.CHERTOV || { problems: {}, answers: {} };
   const pnum = (n) => n.split(".").map(Number);
   function chRange(c) { const [s1, a] = pnum(c.from), b = pnum(c.to)[1]; const r = []; for (let i = a; i <= b; i++) r.push(s1 + "." + i); return r; }
@@ -24253,7 +24266,7 @@ window.SIMS["L15"] = function (ctx) {
     if (window.matchMedia) { try { window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", renderTop); } catch (e) { } }
     const ph = parseHash(location.hash), hs = ph.hs; SEC = SECS[ph.key];
     if (SECTION_VIEWS.indexOf(hs) >= 0) st.view = hs;
-    if (hs === "mexanika" || hs === "biofizika") st.view = "kurs";
+    if (hs === "mexanika" || GEN.some((d) => d.slug === hs)) st.view = "kurs";
     if (/^(maruza|lab)-\d\d$/.test(hs)) st.view = "kurs";
     let ma = hs.match(/^amaliy-(\d\d)$/); if (ma) { st.view = "amaliy"; }
     renderTop(); renderPage();
@@ -24266,5 +24279,6 @@ window.SIMS["L15"] = function (ctx) {
 })();
 </script>
 <script src="/bio/bio.js"></script>
+<script src="/mol/mol.js"></script>
 
 </html>
