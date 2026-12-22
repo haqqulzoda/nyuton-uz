@@ -1872,3 +1872,505 @@ window.MOL = window.MOL || {};
   ]);
 })(window.MOL);
 
+/* ==== P01_08.js ==== */
+/* Molekulyar fizika — amaliy mashg'ulotlar 1–8 */
+(function (M) {
+  const L3 = M.L3;
+  const h2 = L3(["2 soat", "2 hours", "2 часа"]);
+  const lec = (...n) => n.map((k) => L3([k + "-ma’ruza", "Lecture " + k, "Лекция " + k]));
+  const src = L3(["NUU MOLB1061 dasturi. Masalalar Chertov A.G., Vorobyov A.A. va Sedrik M.S. to‘plamlari uslubida.", "NUU syllabus MOLB1061. Problems in the style of the Chertov–Vorobyov and Sedrik problem books.", "Программа НУУз MOLB1061. Задачи в стиле задачников Чертова А.Г., Воробьёва А.А. и Седрика М.С."]);
+  M.amH = h2; M.amLec = lec; M.amSrc = src;
+  const t = (a) => L3(a);
+
+  M.am("A01", {
+    title: t(["Modda miqdori. Molekulalar massasi va o‘lchami", "Amount of substance. Mass and size of molecules", "Количество вещества. Масса и размеры молекул"]),
+    kind: h2, lectures: lec(1, 2), source: src,
+    aim: t(["Modda miqdori, molyar massa, Avogadro soni va konsentratsiya bilan hisoblashni o‘rganish; molekulalar o‘lchamini baholash.", "Learn to calculate with amount of substance, molar mass, Avogadro's number and concentration; estimate molecular size.", "Научиться вычислениям с количеством вещества, молярной массой, числом Авогадро и концентрацией; оценивать размеры молекул."]),
+    theory: [
+      t(["Modda miqdori ν = m/M = N/N_A. Molyar massa M = M_r·10⁻³ kg/mol, bitta molekula massasi m₀ = M/N_A. Konsentratsiya n = N/V; ideal gaz uchun n = p/(kT).", "Amount of substance ν = m/M = N/N_A. Molar mass M = M_r·10⁻³ kg/mol, mass of one molecule m₀ = M/N_A. Concentration n = N/V; for an ideal gas n = p/(kT).", "Количество вещества ν = m/M = N/N_A. Молярная масса M = M_r·10⁻³ кг/моль, масса одной молекулы m₀ = M/N_A. Концентрация n = N/V; для идеального газа n = p/(kT)."]),
+      t(["Suyuqlik va qattiq jismda molekulalar zich joylashgan deb hisoblasak, bitta molekulaga V₀ = M/(ρN_A) hajm to‘g‘ri keladi va uning o‘lchami d ≈ V₀^(1/3). Gazda molekulalar orasidagi o‘rtacha masofa ⟨l⟩ ≈ n^(−1/3).", "Treating molecules in a liquid or solid as closely packed, each occupies V₀ = M/(ρN_A) and its size is d ≈ V₀^(1/3). In a gas the mean distance between molecules is ⟨l⟩ ≈ n^(−1/3).", "Считая молекулы в жидкости и твёрдом теле плотно упакованными, на одну молекулу приходится V₀ = M/(ρN_A), её размер d ≈ V₀^(1/3). В газе среднее расстояние между молекулами ⟨l⟩ ≈ n^(−1/3)."]),
+    ],
+    formulas: [
+      { f: "\\nu=\\dfrac{m}{M}=\\dfrac{N}{N_A},\\qquad m_0=\\dfrac{M}{N_A}", note: t(["modda miqdori va molekula massasi", "amount of substance and molecular mass", "количество вещества и масса молекулы"]) },
+      { f: "n=\\dfrac{N}{V}=\\dfrac{\\rho N_A}{M}=\\dfrac{p}{kT}", note: t(["konsentratsiya", "concentration", "концентрация"]) },
+      { f: "d\\approx\\sqrt[3]{\\dfrac{M}{\\rho N_A}},\\qquad \\langle l\\rangle\\approx n^{-1/3}", note: t(["molekula o‘lchami va molekulalararo masofa", "molecular size and intermolecular distance", "размер молекулы и межмолекулярное расстояние"]) },
+    ],
+    examples: [
+      { q: t(["1 g suvda nechta molekula bor?", "How many molecules are there in 1 g of water?", "Сколько молекул в 1 г воды?"]),
+        sol: [t(["ν = m/M = 1/18 = 0,0556 mol.", "ν = m/M = 1/18 = 0.0556 mol.", "ν = m/M = 1/18 = 0,0556 моль."]), t(["N = νN_A = 0,0556 · 6,022·10²³ = 3,35·10²².", "N = νN_A = 0.0556 · 6.022·10²³ = 3.35·10²².", "N = νN_A = 0,0556 · 6,022·10²³ = 3,35·10²²."])],
+        ans: t(["3,35·10²²", "3.35·10²²", "3,35·10²²"]) },
+      { q: t(["CO₂ molekulasining massasini toping.", "Find the mass of a CO₂ molecule.", "Найдите массу молекулы CO₂."]),
+        sol: [t(["M = 0,044 kg/mol; m₀ = 0,044/6,022·10²³ = 7,31·10⁻²⁶ kg.", "M = 0.044 kg/mol; m₀ = 0.044/6.022·10²³ = 7.31·10⁻²⁶ kg.", "M = 0,044 кг/моль; m₀ = 0,044/6,022·10²³ = 7,31·10⁻²⁶ кг."])],
+        ans: t(["7,3·10⁻²⁶ kg", "7.3·10⁻²⁶ kg", "7,3·10⁻²⁶ кг"]) },
+      { q: t(["Normal sharoitda (101,3 kPa, 273 K) havo molekulalari konsentratsiyasi va ular orasidagi o‘rtacha masofa qancha?", "What are the concentration of air molecules and the mean distance between them at standard conditions (101.3 kPa, 273 K)?", "Какова концентрация молекул воздуха и среднее расстояние между ними при нормальных условиях (101,3 кПа, 273 К)?"]),
+        sol: [t(["n = p/(kT) = 101 325/(1,38·10⁻²³ · 273) = 2,69·10²⁵ m⁻³.", "n = p/(kT) = 101 325/(1.38·10⁻²³ · 273) = 2.69·10²⁵ m⁻³.", "n = p/(kT) = 101 325/(1,38·10⁻²³ · 273) = 2,69·10²⁵ м⁻³."]), t(["⟨l⟩ = n^(−1/3) = 3,3·10⁻⁹ m — molekula diametridan ≈ 10 marta katta.", "⟨l⟩ = n^(−1/3) = 3.3·10⁻⁹ m, about 10 times the molecular diameter.", "⟨l⟩ = n^(−1/3) = 3,3·10⁻⁹ м — примерно в 10 раз больше диаметра молекулы."])],
+        ans: t(["2,7·10²⁵ m⁻³; 3,3 nm", "2.7·10²⁵ m⁻³; 3.3 nm", "2,7·10²⁵ м⁻³; 3,3 нм"]) },
+    ],
+    tips: [t(["Molyar massani doim kg/mol da oling: suv uchun 0,018, 18 emas.", "Always take molar mass in kg/mol: 0.018 for water, not 18.", "Молярную массу всегда берите в кг/моль: для воды 0,018, а не 18."]), t(["Konsentratsiyani m⁻³ da hisoblang; cm⁻³ ga o‘tish uchun 10⁶ ga bo‘ling.", "Work out concentration in m⁻³; divide by 10⁶ to get cm⁻³.", "Концентрацию считайте в м⁻³; для перехода к см⁻³ делите на 10⁶."])],
+    tasks: [
+      { q: t(["1 kg misda (M = 63,5 g/mol) necha mol modda bor?", "How many moles are there in 1 kg of copper (M = 63.5 g/mol)?", "Сколько молей в 1 кг меди (M = 63,5 г/моль)?"]), ans: t(["≈ 15,7 mol", "≈ 15.7 mol", "≈ 15,7 моль"]) },
+      { q: t(["1 cm³ temirda (ρ = 7800 kg/m³, M = 56 g/mol) nechta atom bor?", "How many atoms are there in 1 cm³ of iron (ρ = 7800 kg/m³, M = 56 g/mol)?", "Сколько атомов в 1 см³ железа (ρ = 7800 кг/м³, M = 56 г/моль)?"]), ans: t(["≈ 8,4·10²²", "≈ 8.4·10²²", "≈ 8,4·10²²"]) },
+      { q: t(["Suv molekulasi o‘lchamini baholang.", "Estimate the size of a water molecule.", "Оцените размер молекулы воды."]), ans: t(["≈ 3,1·10⁻¹⁰ m", "≈ 3.1·10⁻¹⁰ m", "≈ 3,1·10⁻¹⁰ м"]) },
+      { q: t(["Normal sharoitda 1 L havoning massasi (M = 29 g/mol)?", "What is the mass of 1 L of air at standard conditions (M = 29 g/mol)?", "Какова масса 1 л воздуха при нормальных условиях (M = 29 г/моль)?"]), ans: t(["≈ 1,29 g", "≈ 1.29 g", "≈ 1,29 г"]) },
+    ],
+  });
+
+  M.am("A02", {
+    title: t(["Ideal gaz holat tenglamasi", "The ideal-gas equation of state", "Уравнение состояния идеального газа"]),
+    kind: h2, lectures: lec(4), source: src,
+    aim: t(["Klapeyron–Mendeleyev tenglamasi yordamida gaz massasi, zichligi, molyar massasi va parametrlarini topishni o‘rganish.", "Learn to find a gas's mass, density, molar mass and state parameters with the Clapeyron–Mendeleev equation.", "Научиться находить массу, плотность, молярную массу и параметры газа по уравнению Клапейрона–Менделеева."]),
+    theory: [
+      t(["Ideal gaz uchun pV = (m/M)RT, R = 8,31 J/(mol·K). Undan zichlik ρ = pM/(RT) va molekulyar ko‘rinish p = nkT kelib chiqadi.", "For an ideal gas pV = (m/M)RT with R = 8.31 J/(mol·K). It gives density ρ = pM/(RT) and the molecular form p = nkT.", "Для идеального газа pV = (m/M)RT, R = 8,31 Дж/(моль·К). Отсюда плотность ρ = pM/(RT) и молекулярная форма p = nkT."]),
+      t(["Massa o‘zgarmas bo‘lsa, birlashgan gaz qonuni p₁V₁/T₁ = p₂V₂/T₂ qulay. Haroratni doim kelvinda, bosimni paskalda, hajmni m³ da oling.", "If the mass is fixed, the combined gas law p₁V₁/T₁ = p₂V₂/T₂ is convenient. Always use kelvins, pascals and cubic metres.", "Если масса постоянна, удобен объединённый газовый закон p₁V₁/T₁ = p₂V₂/T₂. Температуру всегда берите в кельвинах, давление в паскалях, объём в м³."]),
+    ],
+    formulas: [
+      { f: "pV=\\dfrac{m}{M}RT", note: t(["Klapeyron–Mendeleyev tenglamasi", "Clapeyron–Mendeleev equation", "уравнение Клапейрона–Менделеева"]) },
+      { f: "\\rho=\\dfrac{pM}{RT},\\qquad p=nkT", note: t(["zichlik va molekulyar ko‘rinish", "density and molecular form", "плотность и молекулярная форма"]) },
+      { f: "\\dfrac{p_1V_1}{T_1}=\\dfrac{p_2V_2}{T_2}", note: t(["birlashgan gaz qonuni (m = const)", "combined gas law (m = const)", "объединённый газовый закон (m = const)"]) },
+    ],
+    examples: [
+      { q: t(["Hajmi 40 L kislorod ballonida bosim 15 MPa, harorat 20 °C. Kislorod massasi?", "An oxygen cylinder of 40 L is at 15 MPa and 20 °C. What is the mass of oxygen?", "В кислородном баллоне объёмом 40 л давление 15 МПа, температура 20 °C. Какова масса кислорода?"]),
+        sol: [t(["m = pVM/(RT) = 15·10⁶ · 0,04 · 0,032/(8,31 · 293).", "m = pVM/(RT) = 15·10⁶ · 0.04 · 0.032/(8.31 · 293).", "m = pVM/(RT) = 15·10⁶ · 0,04 · 0,032/(8,31 · 293)."]), t(["m = 19 200/2435 = 7,9 kg.", "m = 19 200/2435 = 7.9 kg.", "m = 19 200/2435 = 7,9 кг."])],
+        ans: t(["≈ 7,9 kg", "≈ 7.9 kg", "≈ 7,9 кг"]) },
+      { q: t(["300 K va 200 kPa da vodorod zichligi?", "What is the density of hydrogen at 300 K and 200 kPa?", "Какова плотность водорода при 300 К и 200 кПа?"]),
+        sol: [t(["ρ = pM/(RT) = 2·10⁵ · 0,002/(8,31 · 300) = 0,16 kg/m³.", "ρ = pM/(RT) = 2·10⁵ · 0.002/(8.31 · 300) = 0.16 kg/m³.", "ρ = pM/(RT) = 2·10⁵ · 0,002/(8,31 · 300) = 0,16 кг/м³."])],
+        ans: t(["0,16 kg/m³", "0.16 kg/m³", "0,16 кг/м³"]) },
+      { q: t(["Shinadagi havoning absolyut bosimi 7 °C da 300 kPa. Yo‘lda shina 42 °C gacha qizidi (V = const). Bosim?", "The absolute air pressure in a tyre is 300 kPa at 7 °C. On the road it warms to 42 °C (V = const). What is the pressure?", "Абсолютное давление воздуха в шине 300 кПа при 7 °C. В дороге шина нагрелась до 42 °C (V = const). Каково давление?"]),
+        sol: [t(["p₂ = p₁T₂/T₁ = 300 · 315/280 = 337,5 kPa.", "p₂ = p₁T₂/T₁ = 300 · 315/280 = 337.5 kPa.", "p₂ = p₁T₂/T₁ = 300 · 315/280 = 337,5 кПа."])],
+        ans: t(["≈ 338 kPa", "≈ 338 kPa", "≈ 338 кПа"]) },
+    ],
+    tips: [t(["°C ni K ga o‘tkazishni unutmang: T = t + 273.", "Do not forget to convert °C to K: T = t + 273.", "Не забывайте переводить °C в К: T = t + 273."]), t(["Manometr ko‘pincha ortiqcha bosimni ko‘rsatadi; formulaga absolyut bosim kerak.", "Gauges often show excess pressure; the formula needs absolute pressure.", "Манометр часто показывает избыточное давление; в формулу нужно абсолютное."])],
+    tasks: [
+      { q: t(["6 g gaz 27 °C va 100 kPa da 5 L hajm egallaydi. Molyar massa?", "6 g of gas occupies 5 L at 27 °C and 100 kPa. What is its molar mass?", "6 г газа занимают 5 л при 27 °C и 100 кПа. Какова молярная масса?"]), ans: t(["≈ 30 g/mol", "≈ 30 g/mol", "≈ 30 г/моль"]) },
+      { q: t(["20 °C va 101,3 kPa da 1 mol gaz hajmi?", "Volume of 1 mol of gas at 20 °C and 101.3 kPa?", "Объём 1 моля газа при 20 °C и 101,3 кПа?"]), ans: t(["≈ 24,0 L", "≈ 24.0 L", "≈ 24,0 л"]) },
+      { q: t(["2 g geliy 300 K va 100 kPa da qancha hajm egallaydi?", "What volume does 2 g of helium occupy at 300 K and 100 kPa?", "Какой объём занимают 2 г гелия при 300 К и 100 кПа?"]), ans: t(["≈ 12,5 L", "≈ 12.5 L", "≈ 12,5 л"]) },
+      { q: t(["10⁻³ Pa vakuumda (300 K) 1 cm³ dagi molekulalar soni?", "Number of molecules per cm³ in a vacuum of 10⁻³ Pa (300 K)?", "Число молекул в 1 см³ при вакууме 10⁻³ Па (300 К)?"]), ans: t(["≈ 2,4·10¹¹", "≈ 2.4·10¹¹", "≈ 2,4·10¹¹"]) },
+    ],
+  });
+
+  M.am("A03", {
+    title: t(["Izojarayonlar. Gazlar aralashmasi", "Isoprocesses. Gas mixtures", "Изопроцессы. Смеси газов"]),
+    kind: h2, lectures: lec(4), source: src,
+    aim: t(["Izotermik, izobarik va izoxorik jarayonlar qonunlarini hamda Dalton qonunini masalalarda qo‘llash.", "Apply the laws of isothermal, isobaric and isochoric processes and Dalton's law to problems.", "Применять законы изотермического, изобарного и изохорного процессов и закон Дальтона в задачах."]),
+    theory: [
+      t(["m = const da: T = const ⇒ pV = const; p = const ⇒ V/T = const; V = const ⇒ p/T = const. Grafiklarni p–V, V–T, p–T o‘qlarida chizishni o‘rganing.", "At m = const: T = const ⇒ pV = const; p = const ⇒ V/T = const; V = const ⇒ p/T = const. Practise drawing graphs on p–V, V–T and p–T axes.", "При m = const: T = const ⇒ pV = const; p = const ⇒ V/T = const; V = const ⇒ p/T = const. Научитесь строить графики в осях p–V, V–T, p–T."]),
+      t(["Aralashmada har bir gaz mustaqil bosim beradi: p = Σpᵢ, pᵢ = νᵢRT/V. O‘rtacha molyar massa M = Σmᵢ/Σνᵢ.", "In a mixture each gas exerts pressure independently: p = Σpᵢ, pᵢ = νᵢRT/V. The mean molar mass is M = Σmᵢ/Σνᵢ.", "В смеси каждый газ создаёт давление независимо: p = Σpᵢ, pᵢ = νᵢRT/V. Средняя молярная масса M = Σmᵢ/Σνᵢ."]),
+    ],
+    formulas: [
+      { f: "p_1V_1=p_2V_2,\\qquad \\dfrac{V_1}{T_1}=\\dfrac{V_2}{T_2},\\qquad \\dfrac{p_1}{T_1}=\\dfrac{p_2}{T_2}", note: t(["izojarayon qonunlari", "isoprocess laws", "законы изопроцессов"]) },
+      { f: "p=\\sum_i p_i=\\dfrac{RT}{V}\\sum_i\\nu_i", note: t(["Dalton qonuni", "Dalton's law", "закон Дальтона"]) },
+      { f: "M=\\dfrac{\\sum m_i}{\\sum \\nu_i}", note: t(["aralashmaning o‘rtacha molyar massasi", "mean molar mass of a mixture", "средняя молярная масса смеси"]) },
+    ],
+    examples: [
+      { q: t(["100 kPa dagi 6 L gaz izotermik ravishda 2 L gacha siqildi. Oxirgi bosim?", "6 L of gas at 100 kPa is compressed isothermally to 2 L. Final pressure?", "6 л газа при 100 кПа изотермически сжали до 2 л. Конечное давление?"]),
+        sol: [t(["p₂ = p₁V₁/V₂ = 100 · 6/2 = 300 kPa.", "p₂ = p₁V₁/V₂ = 100 · 6/2 = 300 kPa.", "p₂ = p₁V₁/V₂ = 100 · 6/2 = 300 кПа."])],
+        ans: t(["300 kPa", "300 kPa", "300 кПа"]) },
+      { q: t(["10 L idishda 300 K da 4 g geliy va 32 g kislorod bor. Aralashma bosimi va o‘rtacha molyar massasi?", "A 10 L vessel at 300 K holds 4 g of helium and 32 g of oxygen. Find the mixture's pressure and mean molar mass.", "В сосуде 10 л при 300 К находятся 4 г гелия и 32 г кислорода. Найдите давление смеси и среднюю молярную массу."]),
+        sol: [t(["ν(He) = 1 mol, ν(O₂) = 1 mol.", "ν(He) = 1 mol, ν(O₂) = 1 mol.", "ν(He) = 1 моль, ν(O₂) = 1 моль."]), t(["p = 2 · 8,31 · 300/0,01 = 4,99·10⁵ Pa; har bir parsial bosim 249 kPa.", "p = 2 · 8.31 · 300/0.01 = 4.99·10⁵ Pa; each partial pressure is 249 kPa.", "p = 2 · 8,31 · 300/0,01 = 4,99·10⁵ Па; каждое парциальное давление 249 кПа."]), t(["M = 36/2 = 18 g/mol.", "M = 36/2 = 18 g/mol.", "M = 36/2 = 18 г/моль."])],
+        ans: t(["≈ 499 kPa; 18 g/mol", "≈ 499 kPa; 18 g/mol", "≈ 499 кПа; 18 г/моль"]) },
+      { q: t(["300 K dagi 2 m³ gaz izobarik ravishda 450 K gacha isitildi. Yangi hajm?", "2 m³ of gas at 300 K is heated isobarically to 450 K. New volume?", "2 м³ газа при 300 К изобарно нагрели до 450 К. Новый объём?"]),
+        sol: [t(["V₂ = V₁T₂/T₁ = 2 · 450/300 = 3 m³.", "V₂ = V₁T₂/T₁ = 2 · 450/300 = 3 m³.", "V₂ = V₁T₂/T₁ = 2 · 450/300 = 3 м³."])],
+        ans: t(["3 m³", "3 m³", "3 м³"]) },
+    ],
+    tips: [t(["Masalada qaysi parametr o‘zgarmasligini birinchi aniqlang.", "First decide which parameter stays constant.", "Сначала определите, какой параметр постоянен."]), t(["Suv chuqurligida bosim p = p₀ + ρgh.", "Pressure at a depth in water is p = p₀ + ρgh.", "Давление на глубине p = p₀ + ρgh."])],
+    tasks: [
+      { q: t(["20 m chuqurlikdan ko‘tarilgan havo pufagi hajmi sirtda necha marta ortadi (T = const)?", "By what factor does an air bubble rising from 20 m depth grow at the surface (T = const)?", "Во сколько раз увеличится объём пузырька воздуха, поднявшегося с глубины 20 м (T = const)?"]), ans: t(["≈ 2,9 marta", "≈ 2.9 times", "≈ в 2,9 раза"]) },
+      { q: t(["27 °C dagi gaz V = const da bosimi 2 marta ortguncha isitildi. Oxirgi harorat?", "A gas at 27 °C is heated at V = const until its pressure doubles. Final temperature?", "Газ при 27 °C нагрели при V = const до удвоения давления. Конечная температура?"]), ans: t(["600 K (327 °C)", "600 K (327 °C)", "600 К (327 °C)"]) },
+      { q: t(["Havo hajm bo‘yicha 78 % N₂, 21 % O₂, 1 % Ar. O‘rtacha molyar massa?", "Air is 78 % N₂, 21 % O₂, 1 % Ar by volume. Mean molar mass?", "Воздух по объёму: 78 % N₂, 21 % O₂, 1 % Ar. Средняя молярная масса?"]), ans: t(["≈ 29 g/mol", "≈ 29 g/mol", "≈ 29 г/моль"]) },
+      { q: t(["101,3 kPa bosimli havoda kislorodning parsial bosimi?", "Partial pressure of oxygen in air at 101.3 kPa?", "Парциальное давление кислорода в воздухе при 101,3 кПа?"]), ans: t(["≈ 21,3 kPa", "≈ 21.3 kPa", "≈ 21,3 кПа"]) },
+    ],
+  });
+
+  M.am("A04", {
+    title: t(["MKN ning asosiy tenglamasi. Molekulalar tezligi va energiyasi", "The basic equation of kinetic theory. Molecular speeds and energies", "Основное уравнение МКТ. Скорости и энергии молекул"]),
+    kind: h2, lectures: lec(5), source: src,
+    aim: t(["Gaz bosimini molekulalar harakati orqali hisoblash, o‘rtacha kvadratik tezlik va o‘rtacha kinetik energiyani topish.", "Calculate gas pressure from molecular motion and find the rms speed and mean kinetic energy.", "Рассчитывать давление газа через движение молекул, находить среднюю квадратичную скорость и среднюю кинетическую энергию."]),
+    theory: [
+      t(["Asosiy tenglama: p = ⅓nm₀⟨v²⟩ = ⅔n⟨ε⟩ = ⅓ρ⟨v²⟩. p = nkT bilan solishtirsak ⟨ε⟩ = (3/2)kT.", "Basic equation: p = ⅓nm₀⟨v²⟩ = ⅔n⟨ε⟩ = ⅓ρ⟨v²⟩. Comparing with p = nkT gives ⟨ε⟩ = (3/2)kT.", "Основное уравнение: p = ⅓nm₀⟨v²⟩ = ⅔n⟨ε⟩ = ⅓ρ⟨v²⟩. Сравнение с p = nkT даёт ⟨ε⟩ = (3/2)kT."]),
+      t(["O‘rtacha kvadratik tezlik v_kv = √(3RT/M). U haroratning ildiziga proporsional va molyar massaning ildiziga teskari proporsional.", "The rms speed is v_rms = √(3RT/M), proportional to the square root of temperature and inversely to the square root of molar mass.", "Средняя квадратичная скорость v_кв = √(3RT/M) пропорциональна корню из температуры и обратно пропорциональна корню из молярной массы."]),
+    ],
+    formulas: [
+      { f: "p=\\tfrac13 n m_0\\langle v^{2}\\rangle=\\tfrac23 n\\langle\\varepsilon\\rangle=\\tfrac13\\rho\\langle v^{2}\\rangle", note: t(["MKN asosiy tenglamasi", "basic equation of kinetic theory", "основное уравнение МКТ"]) },
+      { f: "\\langle\\varepsilon\\rangle=\\tfrac32 kT", note: t(["ilgarilanma harakat o‘rtacha energiyasi", "mean translational energy", "средняя энергия поступательного движения"]) },
+      { f: "v_{kv}=\\sqrt{\\dfrac{3kT}{m_0}}=\\sqrt{\\dfrac{3RT}{M}}=\\sqrt{\\dfrac{3p}{\\rho}}", note: t(["o‘rtacha kvadratik tezlik", "rms speed", "средняя квадратичная скорость"]) },
+    ],
+    examples: [
+      { q: t(["27 °C da azot molekulalarining o‘rtacha kvadratik tezligi?", "rms speed of nitrogen molecules at 27 °C?", "Средняя квадратичная скорость молекул азота при 27 °C?"]),
+        sol: [t(["v = √(3 · 8,31 · 300/0,028) = √(2,67·10⁵) = 517 m/s.", "v = √(3 · 8.31 · 300/0.028) = √(2.67·10⁵) = 517 m/s.", "v = √(3 · 8,31 · 300/0,028) = √(2,67·10⁵) = 517 м/с."])],
+        ans: t(["≈ 517 m/s", "≈ 517 m/s", "≈ 517 м/с"]) },
+      { q: t(["37 °C da molekula ilgarilanma harakatining o‘rtacha kinetik energiyasi?", "Mean translational kinetic energy of a molecule at 37 °C?", "Средняя кинетическая энергия поступательного движения молекулы при 37 °C?"]),
+        sol: [t(["⟨ε⟩ = 1,5 · 1,38·10⁻²³ · 310 = 6,42·10⁻²¹ J.", "⟨ε⟩ = 1.5 · 1.38·10⁻²³ · 310 = 6.42·10⁻²¹ J.", "⟨ε⟩ = 1,5 · 1,38·10⁻²³ · 310 = 6,42·10⁻²¹ Дж."])],
+        ans: t(["6,4·10⁻²¹ J", "6.4·10⁻²¹ J", "6,4·10⁻²¹ Дж"]) },
+      { q: t(["Azot konsentratsiyasi 3·10²⁵ m⁻³, v_kv = 500 m/s. Bosim?", "Nitrogen has concentration 3·10²⁵ m⁻³ and v_rms = 500 m/s. Pressure?", "Концентрация азота 3·10²⁵ м⁻³, v_кв = 500 м/с. Давление?"]),
+        sol: [t(["m₀ = 0,028/6,022·10²³ = 4,65·10⁻²⁶ kg.", "m₀ = 0.028/6.022·10²³ = 4.65·10⁻²⁶ kg.", "m₀ = 0,028/6,022·10²³ = 4,65·10⁻²⁶ кг."]), t(["p = ⅓ · 3·10²⁵ · 4,65·10⁻²⁶ · 2,5·10⁵ = 1,16·10⁵ Pa.", "p = ⅓ · 3·10²⁵ · 4.65·10⁻²⁶ · 2.5·10⁵ = 1.16·10⁵ Pa.", "p = ⅓ · 3·10²⁵ · 4,65·10⁻²⁶ · 2,5·10⁵ = 1,16·10⁵ Па."])],
+        ans: t(["≈ 116 kPa", "≈ 116 kPa", "≈ 116 кПа"]) },
+    ],
+    tips: [t(["⟨ε⟩ faqat haroratga bog‘liq — gaz turiga bog‘liq emas.", "⟨ε⟩ depends only on temperature, not on the kind of gas.", "⟨ε⟩ зависит только от температуры, а не от рода газа."]), t(["v_kv ni tovush tezligi bilan solishtirib, natijani tekshiring (yuzlab m/s).", "Check v_rms against the speed of sound (hundreds of m/s).", "Проверяйте v_кв сравнением со скоростью звука (сотни м/с)."])],
+    tasks: [
+      { q: t(["Qanday haroratda kislorod molekulalarining v_kv = 600 m/s bo‘ladi?", "At what temperature is v_rms of oxygen molecules 600 m/s?", "При какой температуре v_кв молекул кислорода равна 600 м/с?"]), ans: t(["≈ 462 K", "≈ 462 K", "≈ 462 К"]) },
+      { q: t(["Bir xil T da vodorod va kislorod v_kv nisbati?", "Ratio of v_rms of hydrogen to oxygen at the same T?", "Отношение v_кв водорода и кислорода при одной T?"]), ans: t(["4", "4", "4"]) },
+      { q: t(["300 K da 1 mol gaz molekulalarining ilgarilanma harakat energiyasi?", "Translational energy of 1 mol of gas molecules at 300 K?", "Энергия поступательного движения молекул 1 моля газа при 300 К?"]), ans: t(["≈ 3,74 kJ", "≈ 3.74 kJ", "≈ 3,74 кДж"]) },
+      { q: t(["p = 100 kPa da v_kv = 480 m/s bo‘lgan gaz zichligi?", "Density of a gas with v_rms = 480 m/s at p = 100 kPa?", "Плотность газа с v_кв = 480 м/с при p = 100 кПа?"]), ans: t(["≈ 1,30 kg/m³", "≈ 1.30 kg/m³", "≈ 1,30 кг/м³"]) },
+    ],
+  });
+
+  M.am("A05", {
+    title: t(["Maksvell taqsimoti. Xarakterli tezliklar", "The Maxwell distribution. Characteristic speeds", "Распределение Максвелла. Характерные скорости"]),
+    kind: h2, lectures: lec(7, 8), source: src,
+    aim: t(["Maksvell taqsimotidan foydalanib xarakterli tezliklarni va berilgan oraliqdagi molekulalar ulushini hisoblash.", "Use the Maxwell distribution to compute characteristic speeds and the fraction of molecules in a given range.", "С помощью распределения Максвелла вычислять характерные скорости и долю молекул в заданном интервале."]),
+    theory: [
+      t(["f(v) = 4π(m₀/2πkT)^(3/2)v²e^(−m₀v²/2kT). Nisbiy tezlik u = v/v_eh kiritilsa: f(u) = (4/√π)u²e^(−u²) — barcha gazlar uchun universal.", "f(v) = 4π(m₀/2πkT)^(3/2)v²e^(−m₀v²/2kT). In terms of the relative speed u = v/v_p: f(u) = (4/√π)u²e^(−u²), universal for all gases.", "f(v) = 4π(m₀/2πkT)^(3/2)v²e^(−m₀v²/2kT). Через относительную скорость u = v/v_в: f(u) = (4/√π)u²e^(−u²) — универсально для всех газов."]),
+      t(["Kichik oraliq Δu uchun ulush ΔN/N ≈ f(u)Δu. Xarakterli tezliklar: v_eh = √(2RT/M), ⟨v⟩ = √(8RT/πM), v_kv = √(3RT/M).", "For a small interval Δu the fraction is ΔN/N ≈ f(u)Δu. Characteristic speeds: v_p = √(2RT/M), ⟨v⟩ = √(8RT/πM), v_rms = √(3RT/M).", "Для малого интервала Δu доля ΔN/N ≈ f(u)Δu. Характерные скорости: v_в = √(2RT/M), ⟨v⟩ = √(8RT/πM), v_кв = √(3RT/M)."]),
+    ],
+    formulas: [
+      { f: "\\dfrac{\\Delta N}{N}=\\dfrac{4}{\\sqrt\\pi}\\,u^{2}e^{-u^{2}}\\,\\Delta u,\\qquad u=\\dfrac{v}{v_{eh}}", note: t(["nisbiy tezliklarda Maksvell taqsimoti", "Maxwell distribution in relative speeds", "распределение Максвелла в относительных скоростях"]) },
+      { f: "v_{eh}=\\sqrt{\\dfrac{2RT}{M}},\\quad \\langle v\\rangle=\\sqrt{\\dfrac{8RT}{\\pi M}},\\quad v_{kv}=\\sqrt{\\dfrac{3RT}{M}}", note: t(["xarakterli tezliklar", "characteristic speeds", "характерные скорости"]) },
+    ],
+    examples: [
+      { q: t(["300 K da azot uchun uchala xarakterli tezlikni toping.", "Find all three characteristic speeds for nitrogen at 300 K.", "Найдите три характерные скорости для азота при 300 К."]),
+        sol: [t(["v_eh = √(2 · 8,31 · 300/0,028) = 422 m/s.", "v_p = √(2 · 8.31 · 300/0.028) = 422 m/s.", "v_в = √(2 · 8,31 · 300/0,028) = 422 м/с."]), t(["⟨v⟩ = 1,128 · 422 = 476 m/s; v_kv = 1,225 · 422 = 517 m/s.", "⟨v⟩ = 1.128 · 422 = 476 m/s; v_rms = 1.225 · 422 = 517 m/s.", "⟨v⟩ = 1,128 · 422 = 476 м/с; v_кв = 1,225 · 422 = 517 м/с."])],
+        ans: t(["422; 476; 517 m/s", "422; 476; 517 m/s", "422; 476; 517 м/с"]) },
+      { q: t(["Tezligi v_eh dan 1,01·v_eh gacha bo‘lgan molekulalar ulushi?", "What fraction of molecules has speeds between v_p and 1.01·v_p?", "Какая доля молекул имеет скорости от v_в до 1,01·v_в?"]),
+        sol: [t(["u = 1, Δu = 0,01: ΔN/N = (4/√π) · e⁻¹ · 0,01 = 2,257 · 0,368 · 0,01 = 0,0083.", "u = 1, Δu = 0.01: ΔN/N = (4/√π) · e⁻¹ · 0.01 = 2.257 · 0.368 · 0.01 = 0.0083.", "u = 1, Δu = 0,01: ΔN/N = (4/√π) · e⁻¹ · 0,01 = 2,257 · 0,368 · 0,01 = 0,0083."])],
+        ans: t(["≈ 0,83 %", "≈ 0.83 %", "≈ 0,83 %"]) },
+      { q: t(["Qanday haroratda azotning ⟨v⟩ = 500 m/s?", "At what temperature is ⟨v⟩ of nitrogen 500 m/s?", "При какой температуре ⟨v⟩ азота равна 500 м/с?"]),
+        sol: [t(["T = πM⟨v⟩²/(8R) = 3,14 · 0,028 · 2,5·10⁵/(8 · 8,31) = 331 K.", "T = πM⟨v⟩²/(8R) = 3.14 · 0.028 · 2.5·10⁵/(8 · 8.31) = 331 K.", "T = πM⟨v⟩²/(8R) = 3,14 · 0,028 · 2,5·10⁵/(8 · 8,31) = 331 К."])],
+        ans: t(["≈ 331 K", "≈ 331 K", "≈ 331 К"]) },
+    ],
+    tips: [t(["Nisbat v_eh : ⟨v⟩ : v_kv = 1 : 1,128 : 1,225 ni eslab qoling — hisoblarni tezlashtiradi.", "Remember the ratio v_p : ⟨v⟩ : v_rms = 1 : 1.128 : 1.225; it speeds up calculations.", "Запомните отношение v_в : ⟨v⟩ : v_кв = 1 : 1,128 : 1,225 — оно ускоряет расчёты."]), t(["Ulush formulasi faqat kichik oraliq uchun; katta oraliqda integral kerak.", "The fraction formula holds only for a small interval; a large one needs an integral.", "Формула доли верна лишь для малого интервала; для большого нужен интеграл."])],
+    tasks: [
+      { q: t(["0 °C da kislorodning eng ehtimolli tezligi?", "Most probable speed of oxygen at 0 °C?", "Наиболее вероятная скорость кислорода при 0 °C?"]), ans: t(["≈ 377 m/s", "≈ 377 m/s", "≈ 377 м/с"]) },
+      { q: t(["v_eh 2 marta ortishi uchun harorat necha marta ortishi kerak?", "By what factor must temperature rise for v_p to double?", "Во сколько раз нужно повысить температуру, чтобы v_в удвоилась?"]), ans: t(["4 marta", "4 times", "в 4 раза"]) },
+      { q: t(["300 K da geliyning o‘rtacha arifmetik tezligi?", "Mean speed of helium at 300 K?", "Средняя арифметическая скорость гелия при 300 К?"]), ans: t(["≈ 1260 m/s", "≈ 1260 m/s", "≈ 1260 м/с"]) },
+      { q: t(["Tezligi 0,99·v_eh dan 1,01·v_eh gacha bo‘lgan molekulalar ulushi?", "Fraction of molecules with speeds from 0.99·v_p to 1.01·v_p?", "Доля молекул со скоростями от 0,99·v_в до 1,01·v_в?"]), ans: t(["≈ 1,7 %", "≈ 1.7 %", "≈ 1,7 %"]) },
+    ],
+  });
+
+  M.am("A06", {
+    title: t(["Barometrik formula va Bolsman taqsimoti", "The barometric formula and the Boltzmann distribution", "Барометрическая формула и распределение Больцмана"]),
+    kind: h2, lectures: lec(9), source: src,
+    aim: t(["Atmosfera bosimining balandlikka bog‘liqligini va potensial maydondagi zarralar taqsimotini hisoblash.", "Calculate how atmospheric pressure depends on height and how particles are distributed in a potential field.", "Рассчитывать зависимость атмосферного давления от высоты и распределение частиц в потенциальном поле."]),
+    theory: [
+      t(["Izotermik atmosferada p = p₀e^(−Mgh/RT), n = n₀e^(−m₀gh/kT). Balandlik shkalasi H = RT/(Mg): havo uchun ≈ 8 km.", "In an isothermal atmosphere p = p₀e^(−Mgh/RT), n = n₀e^(−m₀gh/kT). The scale height H = RT/(Mg) is ≈ 8 km for air.", "В изотермической атмосфере p = p₀e^(−Mgh/RT), n = n₀e^(−m₀gh/kT). Шкала высот H = RT/(Mg) для воздуха ≈ 8 км."]),
+      t(["Umumiy Bolsman taqsimoti: n = n₀e^(−E_p/kT). Suyuqlikdagi zarralar uchun Arximed kuchi hisobga olinadi: m′ = V(ρ − ρ_s).", "The general Boltzmann distribution is n = n₀e^(−E_p/kT). For particles in a liquid buoyancy is included: m′ = V(ρ − ρ_l).", "Общее распределение Больцмана: n = n₀e^(−E_p/kT). Для частиц в жидкости учитывают силу Архимеда: m′ = V(ρ − ρж)."]),
+    ],
+    formulas: [
+      { f: "p=p_0\\,e^{-\\frac{Mgh}{RT}},\\qquad h=\\dfrac{RT}{Mg}\\ln\\dfrac{p_0}{p}", note: t(["barometrik formula va balandlikni o‘lchash", "barometric formula and measuring height", "барометрическая формула и измерение высоты"]) },
+      { f: "n=n_0\\,e^{-E_p/kT}", note: t(["Bolsman taqsimoti", "Boltzmann distribution", "распределение Больцмана"]) },
+    ],
+    examples: [
+      { q: t(["5 km balandlikdagi bosimni toping (T = 273 K, p₀ = 101,3 kPa).", "Find the pressure at 5 km (T = 273 K, p₀ = 101.3 kPa).", "Найдите давление на высоте 5 км (T = 273 К, p₀ = 101,3 кПа)."]),
+        sol: [t(["Mgh/(RT) = 0,029 · 9,81 · 5000/(8,31 · 273) = 0,627.", "Mgh/(RT) = 0.029 · 9.81 · 5000/(8.31 · 273) = 0.627.", "Mgh/(RT) = 0,029 · 9,81 · 5000/(8,31 · 273) = 0,627."]), t(["p = 101,3 · e^(−0,627) = 54 kPa.", "p = 101.3 · e^(−0.627) = 54 kPa.", "p = 101,3 · e^(−0,627) = 54 кПа."])],
+        ans: t(["≈ 54 kPa", "≈ 54 kPa", "≈ 54 кПа"]) },
+      { q: t(["Qanday balandlikda bosim ikki marta kamayadi (273 K)?", "At what height does pressure halve (273 K)?", "На какой высоте давление уменьшается вдвое (273 К)?"]),
+        sol: [t(["h = RT ln2/(Mg) = 8,31 · 273 · 0,693/(0,029 · 9,81) = 5,5 km.", "h = RT ln2/(Mg) = 8.31 · 273 · 0.693/(0.029 · 9.81) = 5.5 km.", "h = RT ln2/(Mg) = 8,31 · 273 · 0,693/(0,029 · 9,81) = 5,5 км."])],
+        ans: t(["≈ 5,5 km", "≈ 5.5 km", "≈ 5,5 км"]) },
+      { q: t(["Perren tajribasida zarrachaning samarali massasi m′ = 6,7·10⁻¹⁸ kg, T = 290 K. Balandlik farqi 60 µm bo‘lgan qatlamlardagi konsentratsiyalar nisbati?", "In Perrin's experiment the effective particle mass is m′ = 6.7·10⁻¹⁸ kg at T = 290 K. Ratio of concentrations in layers 60 µm apart?", "В опыте Перрена эффективная масса частицы m′ = 6,7·10⁻¹⁸ кг, T = 290 К. Отношение концентраций в слоях, разнесённых на 60 мкм?"]),
+        sol: [t(["m′gΔh = 6,7·10⁻¹⁸ · 9,81 · 6·10⁻⁵ = 3,94·10⁻²¹ J; kT = 4,0·10⁻²¹ J.", "m′gΔh = 6.7·10⁻¹⁸ · 9.81 · 6·10⁻⁵ = 3.94·10⁻²¹ J; kT = 4.0·10⁻²¹ J.", "m′gΔh = 6,7·10⁻¹⁸ · 9,81 · 6·10⁻⁵ = 3,94·10⁻²¹ Дж; kT = 4,0·10⁻²¹ Дж."]), t(["n₁/n₂ = e^0,985 ≈ 2,7.", "n₁/n₂ = e^0.985 ≈ 2.7.", "n₁/n₂ = e^0,985 ≈ 2,7."])],
+        ans: t(["≈ 2,7", "≈ 2.7", "≈ 2,7"]) },
+    ],
+    tips: [t(["Eksponenta ko‘rsatkichi o‘lchamsiz bo‘lishini tekshiring.", "Check that the exponent is dimensionless.", "Проверяйте безразмерность показателя экспоненты."]), t(["Barometrik formula izotermik atmosfera uchun; real atmosferada harorat balandlik bilan kamayadi.", "The barometric formula assumes an isothermal atmosphere; in reality temperature falls with height.", "Барометрическая формула — для изотермической атмосферы; в реальной температура падает с высотой."])],
+    tasks: [
+      { q: t(["Everest cho‘qqisida (8850 m, T ≈ 250 K) bosim?", "Pressure at the top of Everest (8850 m, T ≈ 250 K)?", "Давление на вершине Эвереста (8850 м, T ≈ 250 К)?"]), ans: t(["≈ 30 kPa", "≈ 30 kPa", "≈ 30 кПа"]) },
+      { q: t(["Tog‘ etagida barometr 100 kPa, cho‘qqida 90 kPa (T = 280 K). Tog‘ balandligi?", "A barometer reads 100 kPa at the foot and 90 kPa at the top (T = 280 K). Height of the mountain?", "У подножия барометр показывает 100 кПа, на вершине 90 кПа (T = 280 К). Высота горы?"]), ans: t(["≈ 860 m", "≈ 860 m", "≈ 860 м"]) },
+      { q: t(["300 K da vodorod konsentratsiyasi qanday balandlikda 2 marta kamayadi?", "At what height does hydrogen concentration halve at 300 K?", "На какой высоте концентрация водорода уменьшится вдвое при 300 К?"]), ans: t(["≈ 88 km", "≈ 88 km", "≈ 88 км"]) },
+      { q: t(["1 km balandlikda (T = 290 K) havo konsentratsiyasi dengiz sathidagining qancha qismi?", "What fraction of the sea-level air concentration remains at 1 km (T = 290 K)?", "Какую долю от концентрации у уровня моря составляет концентрация воздуха на высоте 1 км (T = 290 К)?"]), ans: t(["≈ 0,89", "≈ 0.89", "≈ 0,89"]) },
+    ],
+  });
+
+  M.am("A07", {
+    title: t(["O‘rtacha erkin yugurish yo‘li va to‘qnashishlar soni", "Mean free path and collision frequency", "Длина свободного пробега и число столкновений"]),
+    kind: h2, lectures: lec(14), source: src,
+    aim: t(["Effektiv diametr, erkin yugurish yo‘li va to‘qnashishlar sonini hisoblash; vakuum darajasini baholash.", "Calculate effective diameter, mean free path and collision rate; judge the degree of vacuum.", "Вычислять эффективный диаметр, длину свободного пробега и число столкновений; оценивать степень вакуума."]),
+    theory: [
+      t(["λ = 1/(√2πd²n) = kT/(√2πd²p), z = ⟨v⟩/λ. Erkin yugurish yo‘li bosimga teskari proporsional va n = const da haroratga bog‘liq emas.", "λ = 1/(√2πd²n) = kT/(√2πd²p), z = ⟨v⟩/λ. The free path is inversely proportional to pressure and at n = const does not depend on temperature.", "λ = 1/(√2πd²n) = kT/(√2πd²p), z = ⟨v⟩/λ. Длина пробега обратно пропорциональна давлению и при n = const не зависит от температуры."]),
+      t(["Agar λ idish o‘lchamidan katta bo‘lsa, yuqori vakuum: molekulalar asosan devorlar bilan to‘qnashadi.", "If λ exceeds the vessel size, the vacuum is high: molecules collide mainly with the walls.", "Если λ больше размеров сосуда, вакуум высокий: молекулы сталкиваются в основном со стенками."]),
+    ],
+    formulas: [
+      { f: "\\lambda=\\dfrac{kT}{\\sqrt2\\,\\pi d^{2}p}", note: t(["erkin yugurish yo‘li", "mean free path", "длина свободного пробега"]) },
+      { f: "z=\\sqrt2\\,\\pi d^{2}n\\langle v\\rangle=\\dfrac{\\langle v\\rangle}{\\lambda}", note: t(["bir sekunddagi to‘qnashishlar", "collisions per second", "число столкновений в секунду"]) },
+    ],
+    examples: [
+      { q: t(["Normal sharoitda azot uchun λ va z (d = 3,8·10⁻¹⁰ m)?", "λ and z for nitrogen at standard conditions (d = 3.8·10⁻¹⁰ m)?", "λ и z для азота при нормальных условиях (d = 3,8·10⁻¹⁰ м)?"]),
+        sol: [t(["λ = 1,38·10⁻²³ · 273/(1,414 · 3,14 · 1,44·10⁻¹⁹ · 101 325) = 5,8·10⁻⁸ m.", "λ = 1.38·10⁻²³ · 273/(1.414 · 3.14 · 1.44·10⁻¹⁹ · 101 325) = 5.8·10⁻⁸ m.", "λ = 1,38·10⁻²³ · 273/(1,414 · 3,14 · 1,44·10⁻¹⁹ · 101 325) = 5,8·10⁻⁸ м."]), t(["⟨v⟩ = √(8RT/πM) = 454 m/s; z = 454/5,8·10⁻⁸ = 7,8·10⁹ s⁻¹.", "⟨v⟩ = √(8RT/πM) = 454 m/s; z = 454/5.8·10⁻⁸ = 7.8·10⁹ s⁻¹.", "⟨v⟩ = √(8RT/πM) = 454 м/с; z = 454/5,8·10⁻⁸ = 7,8·10⁹ с⁻¹."])],
+        ans: t(["5,8·10⁻⁸ m; 7,8·10⁹ s⁻¹", "5.8·10⁻⁸ m; 7.8·10⁹ s⁻¹", "5,8·10⁻⁸ м; 7,8·10⁹ с⁻¹"]) },
+      { q: t(["Elektron lampada bosim 10⁻³ Pa, T = 300 K. Azot uchun λ?", "In a vacuum tube the pressure is 10⁻³ Pa at 300 K. λ for nitrogen?", "В электронной лампе давление 10⁻³ Па, T = 300 К. λ для азота?"]),
+        sol: [t(["λ = 4,14·10⁻²¹/(6,4·10⁻¹⁹ · 10⁻³) ≈ 6,5 m — lampa o‘lchamidan ancha katta: yuqori vakuum.", "λ = 4.14·10⁻²¹/(6.4·10⁻¹⁹ · 10⁻³) ≈ 6.5 m, far larger than the tube: high vacuum.", "λ = 4,14·10⁻²¹/(6,4·10⁻¹⁹ · 10⁻³) ≈ 6,5 м — гораздо больше лампы: высокий вакуум."])],
+        ans: t(["≈ 6,5 m", "≈ 6.5 m", "≈ 6,5 м"]) },
+    ],
+    tips: [t(["d² ni to‘g‘ri hisoblang: (3,8·10⁻¹⁰)² = 1,44·10⁻¹⁹ m².", "Compute d² carefully: (3.8·10⁻¹⁰)² = 1.44·10⁻¹⁹ m².", "Аккуратно вычисляйте d²: (3,8·10⁻¹⁰)² = 1,44·10⁻¹⁹ м²."]), t(["z uchun o‘rtacha arifmetik tezlik ⟨v⟩ olinadi.", "For z use the mean speed ⟨v⟩.", "Для z берётся средняя арифметическая скорость ⟨v⟩."])],
+    tasks: [
+      { q: t(["Geliy (d = 2,2·10⁻¹⁰ m) uchun 300 K va 100 kPa da λ?", "λ for helium (d = 2.2·10⁻¹⁰ m) at 300 K and 100 kPa?", "λ для гелия (d = 2,2·10⁻¹⁰ м) при 300 К и 100 кПа?"]), ans: t(["≈ 1,9·10⁻⁷ m", "≈ 1.9·10⁻⁷ m", "≈ 1,9·10⁻⁷ м"]) },
+      { q: t(["T = const da bosim 10 marta kamaysa λ qanday o‘zgaradi?", "How does λ change if pressure drops tenfold at T = const?", "Как изменится λ при уменьшении давления в 10 раз при T = const?"]), ans: t(["10 marta ortadi", "grows tenfold", "увеличится в 10 раз"]) },
+      { q: t(["Yopiq idishda (V = const) harorat 2 marta ortsa λ?", "In a closed vessel (V = const) temperature doubles. What happens to λ?", "В закрытом сосуде (V = const) температура удвоилась. Что с λ?"]), ans: t(["o‘zgarmaydi", "unchanged", "не изменится"]) },
+      { q: t(["300 K da havo uchun (d = 3,7·10⁻¹⁰ m) λ = 1 cm bo‘ladigan bosim?", "At what pressure is λ = 1 cm for air (d = 3.7·10⁻¹⁰ m) at 300 K?", "При каком давлении λ = 1 см для воздуха (d = 3,7·10⁻¹⁰ м) при 300 К?"]), ans: t(["≈ 0,7 Pa", "≈ 0.7 Pa", "≈ 0,7 Па"]) },
+    ],
+  });
+
+  M.am("A08", {
+    title: t(["Ko‘chish hodisalari: diffuziya, issiqlik o‘tkazuvchanlik, qovushqoqlik", "Transport phenomena: diffusion, thermal conduction, viscosity", "Явления переноса: диффузия, теплопроводность, вязкость"]),
+    kind: h2, lectures: lec(15, 16), source: src,
+    aim: t(["Fik, Furye va Nyuton qonunlarini qo‘llash; ko‘chish koeffitsiyentlarini kinetik nazariya bo‘yicha baholash.", "Apply the laws of Fick, Fourier and Newton; estimate transport coefficients from kinetic theory.", "Применять законы Фика, Фурье и Ньютона; оценивать коэффициенты переноса по кинетической теории."]),
+    theory: [
+      t(["Oqimlar gradiyentga proporsional: j = −D·dn/dx, q = −κ·dT/dx, F/S = −η·du/dz. Kinetik nazariya: D = ⅓⟨v⟩λ, η = ⅓ρ⟨v⟩λ, κ = ηc_V.", "Fluxes are proportional to gradients: j = −D·dn/dx, q = −κ·dT/dx, F/S = −η·du/dz. Kinetic theory: D = ⅓⟨v⟩λ, η = ⅓ρ⟨v⟩λ, κ = ηc_V.", "Потоки пропорциональны градиентам: j = −D·dn/dx, q = −κ·dT/dx, F/S = −η·du/dz. Кинетическая теория: D = ⅓⟨v⟩λ, η = ⅓ρ⟨v⟩λ, κ = ηc_V."]),
+      t(["Oddiy kinetik nazariya koeffitsiyentlarni tartib bo‘yicha to‘g‘ri beradi (1,5–2 marta farq bilan). Diffuziya vaqti t ~ x²/(2D).", "Simple kinetic theory gives the coefficients to the right order (within a factor of 1.5–2). Diffusion time is t ~ x²/(2D).", "Простая кинетическая теория даёт коэффициенты по порядку величины верно (с точностью до 1,5–2 раз). Время диффузии t ~ x²/(2D)."]),
+    ],
+    formulas: [
+      { f: "M=-D\\,\\dfrac{d\\rho}{dx}\\,S\\,t,\\qquad Q=-\\kappa\\,\\dfrac{dT}{dx}\\,S\\,t", note: t(["ko‘chgan massa va issiqlik", "mass and heat transferred", "перенесённые масса и теплота"]) },
+      { f: "D=\\tfrac13\\langle v\\rangle\\lambda,\\quad \\eta=\\rho D,\\quad \\kappa=\\eta c_V", note: t(["koeffitsiyentlar va ular orasidagi bog‘lanish", "coefficients and their relations", "коэффициенты и связь между ними"]) },
+    ],
+    examples: [
+      { q: t(["Normal sharoitda azot uchun D va η ni baholang (λ = 5,8·10⁻⁸ m, ⟨v⟩ = 454 m/s, ρ = 1,25 kg/m³).", "Estimate D and η for nitrogen at standard conditions (λ = 5.8·10⁻⁸ m, ⟨v⟩ = 454 m/s, ρ = 1.25 kg/m³).", "Оцените D и η для азота при нормальных условиях (λ = 5,8·10⁻⁸ м, ⟨v⟩ = 454 м/с, ρ = 1,25 кг/м³)."]),
+        sol: [t(["D = ⅓ · 454 · 5,8·10⁻⁸ = 8,8·10⁻⁶ m²/s.", "D = ⅓ · 454 · 5.8·10⁻⁸ = 8.8·10⁻⁶ m²/s.", "D = ⅓ · 454 · 5,8·10⁻⁸ = 8,8·10⁻⁶ м²/с."]), t(["η = ρD = 1,25 · 8,8·10⁻⁶ = 1,1·10⁻⁵ Pa·s (tajriba: 1,7·10⁻⁵).", "η = ρD = 1.25 · 8.8·10⁻⁶ = 1.1·10⁻⁵ Pa·s (experiment: 1.7·10⁻⁵).", "η = ρD = 1,25 · 8,8·10⁻⁶ = 1,1·10⁻⁵ Па·с (опыт: 1,7·10⁻⁵)."])],
+        ans: t(["D ≈ 9·10⁻⁶ m²/s; η ≈ 1,1·10⁻⁵ Pa·s", "D ≈ 9·10⁻⁶ m²/s; η ≈ 1.1·10⁻⁵ Pa·s", "D ≈ 9·10⁻⁶ м²/с; η ≈ 1,1·10⁻⁵ Па·с"]) },
+      { q: t(["Qo‘sh oyna: havo qatlami 1 cm, S = 1 m², ΔT = 20 K, κ = 0,026 W/(m·K). Issiqlik oqimi?", "Double glazing: air gap 1 cm, S = 1 m², ΔT = 20 K, κ = 0.026 W/(m·K). Heat flow?", "Двойное окно: воздушный слой 1 см, S = 1 м², ΔT = 20 К, κ = 0,026 Вт/(м·К). Тепловой поток?"]),
+        sol: [t(["P = κSΔT/d = 0,026 · 1 · 20/0,01 = 52 W.", "P = κSΔT/d = 0.026 · 1 · 20/0.01 = 52 W.", "P = κSΔT/d = 0,026 · 1 · 20/0,01 = 52 Вт."]), t(["Taqqoslash: 4 mm shisha (κ = 0,8) orqali nazariy 4000 W — havo qatlami juda samarali.", "Compare: through 4 mm of glass (κ = 0.8) theoretically 4000 W, so the air gap is very effective.", "Сравнение: через 4 мм стекла (κ = 0,8) теоретически 4000 Вт — воздушный слой очень эффективен."])],
+        ans: t(["52 W", "52 W", "52 Вт"]) },
+    ],
+    tips: [t(["Gradiyent ishorasi oqim yo‘nalishini ko‘rsatadi; kattalik uchun modul oling.", "The sign of the gradient gives the direction; use the magnitude for size.", "Знак градиента показывает направление; для величины берите модуль."]), t(["Gazlarda η va κ bosimga bog‘liq emas (λ ≪ L bo‘lsa).", "In gases η and κ do not depend on pressure (if λ ≪ L).", "В газах η и κ не зависят от давления (если λ ≪ L)."])],
+    tasks: [
+      { q: t(["D = 10⁻⁵ m²/s, dρ/dx = 0,5 kg/m⁴, S = 100 cm², t = 100 s. Ko‘chgan massa?", "D = 10⁻⁵ m²/s, dρ/dx = 0.5 kg/m⁴, S = 100 cm², t = 100 s. Mass transferred?", "D = 10⁻⁵ м²/с, dρ/dx = 0,5 кг/м⁴, S = 100 см², t = 100 с. Перенесённая масса?"]), ans: t(["5 mg", "5 mg", "5 мг"]) },
+      { q: t(["Havo uchun η = 1,8·10⁻⁵ Pa·s, ρ = 1,2 kg/m³. D = ?", "For air η = 1.8·10⁻⁵ Pa·s, ρ = 1.2 kg/m³. Find D.", "Для воздуха η = 1,8·10⁻⁵ Па·с, ρ = 1,2 кг/м³. Найдите D."]), ans: t(["1,5·10⁻⁵ m²/s", "1.5·10⁻⁵ m²/s", "1,5·10⁻⁵ м²/с"]) },
+      { q: t(["Mis sterjen: κ = 400 W/(m·K), S = 1 cm², l = 0,5 m, ΔT = 100 K. 1 daqiqada o‘tgan issiqlik?", "Copper rod: κ = 400 W/(m·K), S = 1 cm², l = 0.5 m, ΔT = 100 K. Heat in 1 min?", "Медный стержень: κ = 400 Вт/(м·К), S = 1 см², l = 0,5 м, ΔT = 100 К. Теплота за 1 мин?"]), ans: t(["480 J", "480 J", "480 Дж"]) },
+      { q: t(["Suvda (D = 10⁻⁹ m²/s) modda 1 cm ga taxminan qancha vaqtda diffuziyalanadi?", "Roughly how long does a substance take to diffuse 1 cm in water (D = 10⁻⁹ m²/s)?", "За какое время примерно вещество продиффундирует на 1 см в воде (D = 10⁻⁹ м²/с)?"]), ans: t(["≈ 14 soat", "≈ 14 hours", "≈ 14 часов"]) },
+    ],
+  });
+})(window.MOL);
+
+/* ==== P09_15.js ==== */
+/* Molekulyar fizika — amaliy mashg'ulotlar 9–15 */
+(function (M) {
+  const t = M.L3, h2 = M.amH, lec = M.amLec, src = M.amSrc;
+
+  M.am("A09", {
+    title: t(["Ichki energiya va issiqlik sig‘imi", "Internal energy and heat capacity", "Внутренняя энергия и теплоёмкость"]),
+    kind: h2, lectures: lec(10, 12), source: src,
+    aim: t(["Erkinlik darajalari bo‘yicha ichki energiya, molyar va solishtirma issiqlik sig‘imlari hamda γ ni hisoblash.", "Calculate internal energy from degrees of freedom, molar and specific heat capacities, and γ.", "Вычислять внутреннюю энергию по степеням свободы, молярные и удельные теплоёмкости и γ."]),
+    theory: [
+      t(["U = (i/2)νRT; C_V = (i/2)R, C_p = C_V + R, γ = (i + 2)/i. Solishtirma: c = C/M.", "U = (i/2)νRT; C_V = (i/2)R, C_p = C_V + R, γ = (i + 2)/i. Specific: c = C/M.", "U = (i/2)νRT; C_V = (i/2)R, C_p = C_V + R, γ = (i + 2)/i. Удельная: c = C/M."]),
+      t(["Aralashma uchun C_V = Σνᵢ C_Vᵢ/Σνᵢ. Xonadagi havo ichki energiyasi U = (i/2)pV — p va V o‘zgarmasa, haroratga bog‘liq emas.", "For a mixture C_V = Σνᵢ C_Vᵢ/Σνᵢ. The internal energy of air in a room is U = (i/2)pV, so at fixed p and V it does not depend on temperature.", "Для смеси C_V = Σνᵢ C_Vᵢ/Σνᵢ. Внутренняя энергия воздуха в комнате U = (i/2)pV — при неизменных p и V не зависит от температуры."]),
+    ],
+    formulas: [
+      { f: "U=\\dfrac{i}{2}\\nu RT=\\dfrac{i}{2}pV", note: t(["ideal gaz ichki energiyasi", "internal energy of an ideal gas", "внутренняя энергия идеального газа"]) },
+      { f: "c_V=\\dfrac{i}{2}\\dfrac{R}{M},\\qquad c_p=\\dfrac{i+2}{2}\\dfrac{R}{M},\\qquad \\gamma=\\dfrac{i+2}{i}", note: t(["solishtirma issiqlik sig‘imlari", "specific heat capacities", "удельные теплоёмкости"]) },
+      { f: "v_s=\\sqrt{\\dfrac{\\gamma RT}{M}}", note: t(["gazda tovush tezligi", "speed of sound in a gas", "скорость звука в газе"]) },
+    ],
+    examples: [
+      { q: t(["Kislorodning c_V va c_p ni toping.", "Find c_V and c_p for oxygen.", "Найдите c_V и c_p кислорода."]),
+        sol: [t(["i = 5: c_V = 2,5 · 8,31/0,032 = 649 J/(kg·K).", "i = 5: c_V = 2.5 · 8.31/0.032 = 649 J/(kg·K).", "i = 5: c_V = 2,5 · 8,31/0,032 = 649 Дж/(кг·К)."]), t(["c_p = 3,5 · 8,31/0,032 = 909 J/(kg·K).", "c_p = 3.5 · 8.31/0.032 = 909 J/(kg·K).", "c_p = 3,5 · 8,31/0,032 = 909 Дж/(кг·К)."])],
+        ans: t(["649 va 909 J/(kg·K)", "649 and 909 J/(kg·K)", "649 и 909 Дж/(кг·К)"]) },
+      { q: t(["60 m³ xonadagi havoning (p = 100 kPa) ichki energiyasi?", "Internal energy of the air in a 60 m³ room (p = 100 kPa)?", "Внутренняя энергия воздуха в комнате 60 м³ (p = 100 кПа)?"]),
+        sol: [t(["U = (5/2)pV = 2,5 · 10⁵ · 60 = 1,5·10⁷ J.", "U = (5/2)pV = 2.5 · 10⁵ · 60 = 1.5·10⁷ J.", "U = (5/2)pV = 2,5 · 10⁵ · 60 = 1,5·10⁷ Дж."]), t(["Isitganda havo tashqariga chiqadi, U o‘zgarmaydi!", "When heated, air escapes outside, so U stays the same!", "При нагревании воздух уходит наружу, и U не меняется!"])],
+        ans: t(["15 MJ", "15 MJ", "15 МДж"]) },
+      { q: t(["1 mol geliy va 1 mol azot aralashmasi uchun γ?", "γ for a mixture of 1 mol of helium and 1 mol of nitrogen?", "γ для смеси 1 моля гелия и 1 моля азота?"]),
+        sol: [t(["C_V = (1,5R + 2,5R)/2 = 2R; C_p = 3R.", "C_V = (1.5R + 2.5R)/2 = 2R; C_p = 3R.", "C_V = (1,5R + 2,5R)/2 = 2R; C_p = 3R."]), t(["γ = 3R/2R = 1,5.", "γ = 3R/2R = 1.5.", "γ = 3R/2R = 1,5."])],
+        ans: t(["1,5", "1.5", "1,5"]) },
+    ],
+    tips: [t(["Ikki atomli gazlar (havo, N₂, O₂, H₂) uchun xona haroratida i = 5.", "For diatomic gases (air, N₂, O₂, H₂) at room temperature i = 5.", "Для двухатомных газов (воздух, N₂, O₂, H₂) при комнатной температуре i = 5."]), t(["Molyar va solishtirma issiqlik sig‘imini adashtirmang.", "Do not confuse molar and specific heat capacities.", "Не путайте молярную и удельную теплоёмкости."])],
+    tasks: [
+      { q: t(["CO₂ (i = 6) uchun γ?", "γ for CO₂ (i = 6)?", "γ для CO₂ (i = 6)?"]), ans: t(["≈ 1,33", "≈ 1.33", "≈ 1,33"]) },
+      { q: t(["1 kg havoni V = const da 10 K ga isitish uchun issiqlik?", "Heat to warm 1 kg of air by 10 K at V = const?", "Теплота для нагревания 1 кг воздуха на 10 К при V = const?"]), ans: t(["≈ 7,2 kJ", "≈ 7.2 kJ", "≈ 7,2 кДж"]) },
+      { q: t(["Gaz uchun c_V = 3116 J/(kg·K), i = 3. Qaysi gaz?", "A gas has c_V = 3116 J/(kg·K) and i = 3. Which gas?", "У газа c_V = 3116 Дж/(кг·К), i = 3. Какой это газ?"]), ans: t(["geliy (M = 4 g/mol)", "helium (M = 4 g/mol)", "гелий (M = 4 г/моль)"]) },
+      { q: t(["300 K da havoda tovush tezligi?", "Speed of sound in air at 300 K?", "Скорость звука в воздухе при 300 К?"]), ans: t(["≈ 347 m/s", "≈ 347 m/s", "≈ 347 м/с"]) },
+    ],
+  });
+
+  M.am("A10", {
+    title: t(["Termodinamikaning birinchi qonuni. Izojarayonlarda ish va issiqlik", "The first law. Work and heat in isoprocesses", "Первое начало. Работа и теплота в изопроцессах"]),
+    kind: h2, lectures: lec(11, 13), source: src,
+    aim: t(["Izoxorik, izobarik va izotermik jarayonlarda Q, A va ΔU ni hisoblash.", "Calculate Q, A and ΔU in isochoric, isobaric and isothermal processes.", "Вычислять Q, A и ΔU в изохорном, изобарном и изотермическом процессах."]),
+    theory: [
+      t(["Q = ΔU + A, ΔU = νC_VΔT. Izoxora: A = 0; izobara: A = pΔV = νRΔT, Q = νC_pΔT; izoterma: ΔU = 0, Q = A = νRT ln(V₂/V₁).", "Q = ΔU + A, ΔU = νC_VΔT. Isochore: A = 0; isobar: A = pΔV = νRΔT, Q = νC_pΔT; isotherm: ΔU = 0, Q = A = νRT ln(V₂/V₁).", "Q = ΔU + A, ΔU = νC_VΔT. Изохора: A = 0; изобара: A = pΔV = νRΔT, Q = νC_pΔT; изотерма: ΔU = 0, Q = A = νRT ln(V₂/V₁)."]),
+      t(["Izobarik jarayonda ikki atomli gaz uchun issiqlikning 2/7 qismi ishga, 5/7 qismi ichki energiyaga ketadi.", "In an isobaric process for a diatomic gas 2/7 of the heat becomes work and 5/7 internal energy.", "В изобарном процессе у двухатомного газа 2/7 теплоты идёт на работу, 5/7 — на внутреннюю энергию."]),
+    ],
+    formulas: [
+      { f: "Q=\\Delta U+A,\\qquad \\Delta U=\\nu C_V\\Delta T", note: t(["birinchi qonun", "first law", "первое начало"]) },
+      { f: "A_p=\\nu R\\Delta T,\\qquad A_T=\\nu RT\\ln\\dfrac{V_2}{V_1}", note: t(["izobarik va izotermik ish", "isobaric and isothermal work", "изобарная и изотермическая работа"]) },
+    ],
+    examples: [
+      { q: t(["10 g kislorod izobarik ravishda 20 °C dan 120 °C gacha isitildi. Q, A, ΔU?", "10 g of oxygen is heated isobarically from 20 °C to 120 °C. Find Q, A, ΔU.", "10 г кислорода изобарно нагрели от 20 °C до 120 °C. Найдите Q, A, ΔU."]),
+        sol: [t(["ν = 10/32 = 0,3125 mol; A = νRΔT = 0,3125 · 8,31 · 100 = 260 J.", "ν = 10/32 = 0.3125 mol; A = νRΔT = 0.3125 · 8.31 · 100 = 260 J.", "ν = 10/32 = 0,3125 моль; A = νRΔT = 0,3125 · 8,31 · 100 = 260 Дж."]), t(["ΔU = 2,5 · 260 = 650 J; Q = 910 J.", "ΔU = 2.5 · 260 = 650 J; Q = 910 J.", "ΔU = 2,5 · 260 = 650 Дж; Q = 910 Дж."])],
+        ans: t(["Q ≈ 910 J, A ≈ 260 J, ΔU ≈ 650 J", "Q ≈ 910 J, A ≈ 260 J, ΔU ≈ 650 J", "Q ≈ 910 Дж, A ≈ 260 Дж, ΔU ≈ 650 Дж"]) },
+      { q: t(["1 mol gaz 300 K da izotermik ravishda 10 L dan 5 L gacha siqildi. A va Q?", "1 mol of gas is compressed isothermally at 300 K from 10 L to 5 L. Find A and Q.", "1 моль газа изотермически сжали при 300 К от 10 л до 5 л. Найдите A и Q."]),
+        sol: [t(["A = RT ln(V₂/V₁) = 8,31 · 300 · ln 0,5 = −1729 J.", "A = RT ln(V₂/V₁) = 8.31 · 300 · ln 0.5 = −1729 J.", "A = RT ln(V₂/V₁) = 8,31 · 300 · ln 0,5 = −1729 Дж."]), t(["Q = A = −1729 J — gaz issiqlik beradi.", "Q = A = −1729 J: the gas gives off heat.", "Q = A = −1729 Дж — газ отдаёт теплоту."])],
+        ans: t(["A = Q ≈ −1,73 kJ", "A = Q ≈ −1.73 kJ", "A = Q ≈ −1,73 кДж"]) },
+      { q: t(["5 L ballondagi azot bosimi 100 kPa dan 300 kPa gacha oshirildi (V = const). Q?", "The pressure of nitrogen in a 5 L cylinder rises from 100 to 300 kPa (V = const). Find Q.", "Давление азота в баллоне 5 л повысили от 100 до 300 кПа (V = const). Найдите Q."]),
+        sol: [t(["Q = ΔU = (5/2)VΔp = 2,5 · 5·10⁻³ · 2·10⁵ = 2500 J.", "Q = ΔU = (5/2)VΔp = 2.5 · 5·10⁻³ · 2·10⁵ = 2500 J.", "Q = ΔU = (5/2)VΔp = 2,5 · 5·10⁻³ · 2·10⁵ = 2500 Дж."])],
+        ans: t(["2,5 kJ", "2.5 kJ", "2,5 кДж"]) },
+    ],
+    tips: [t(["Ishoralarga e’tibor bering: gaz issiqlik bersa Q < 0, ustida ish bajarilsa A < 0.", "Watch the signs: Q < 0 if the gas gives off heat, A < 0 if work is done on it.", "Следите за знаками: Q < 0, если газ отдаёт теплоту, A < 0, если над ним совершают работу."]), t(["ΔU faqat ΔT ga bog‘liq — istalgan jarayonda νC_VΔT.", "ΔU depends only on ΔT: νC_VΔT in any process.", "ΔU зависит только от ΔT — в любом процессе νC_VΔT."])],
+    tasks: [
+      { q: t(["1 mol gaz izobarik ravishda 1 K ga isitilganda bajarilgan ish?", "Work done when 1 mol of gas is heated isobarically by 1 K?", "Работа при изобарном нагревании 1 моля газа на 1 К?"]), ans: t(["8,31 J", "8.31 J", "8,31 Дж"]) },
+      { q: t(["4 g geliy izobarik ravishda 100 K ga isitildi. Q?", "4 g of helium is heated isobarically by 100 K. Find Q.", "4 г гелия изобарно нагрели на 100 К. Найдите Q."]), ans: t(["≈ 2,08 kJ", "≈ 2.08 kJ", "≈ 2,08 кДж"]) },
+      { q: t(["Havoga izobarik ravishda 7 kJ issiqlik berildi. A va ΔU?", "7 kJ of heat is given to air isobarically. Find A and ΔU.", "Воздуху изобарно сообщили 7 кДж теплоты. Найдите A и ΔU."]), ans: t(["A = 2 kJ, ΔU = 5 kJ", "A = 2 kJ, ΔU = 5 kJ", "A = 2 кДж, ΔU = 5 кДж"]) },
+      { q: t(["2 mol gaz 400 K da izotermik ravishda hajmini 2 marta oshirdi. A?", "2 mol of gas doubles its volume isothermally at 400 K. Find A.", "2 моля газа изотермически увеличили объём вдвое при 400 К. Найдите A."]), ans: t(["≈ 4,6 kJ", "≈ 4.6 kJ", "≈ 4,6 кДж"]) },
+    ],
+  });
+
+  M.am("A11", {
+    title: t(["Adiabatik va politropik jarayonlar", "Adiabatic and polytropic processes", "Адиабатный и политропный процессы"]),
+    kind: h2, lectures: lec(13), source: src,
+    aim: t(["Puasson tenglamalari yordamida adiabatik jarayon parametrlarini va ishini, politropik jarayon issiqlik sig‘imini hisoblash.", "Use Poisson's equations to find parameters and work in adiabatic processes and the heat capacity of polytropic ones.", "По уравнениям Пуассона находить параметры и работу адиабатного процесса и теплоёмкость политропного."]),
+    theory: [
+      t(["Adiabata: pV^γ = const, TV^(γ−1) = const, T^γ p^(1−γ) = const. Ish A = −ΔU = νC_V(T₁ − T₂) = (p₁V₁ − p₂V₂)/(γ − 1).", "Adiabat: pV^γ = const, TV^(γ−1) = const, T^γ p^(1−γ) = const. Work A = −ΔU = νC_V(T₁ − T₂) = (p₁V₁ − p₂V₂)/(γ − 1).", "Адиабата: pV^γ = const, TV^(γ−1) = const, T^γ p^(1−γ) = const. Работа A = −ΔU = νC_V(T₁ − T₂) = (p₁V₁ − p₂V₂)/(γ − 1)."]),
+      t(["Politropa pVⁿ = const, issiqlik sig‘imi C = C_V(n − γ)/(n − 1). 1 < n < γ bo‘lsa C < 0: gaz issiqlik olsa ham soviydi.", "Polytrope pVⁿ = const with heat capacity C = C_V(n − γ)/(n − 1). For 1 < n < γ, C < 0: the gas cools even though it receives heat.", "Политропа pVⁿ = const, теплоёмкость C = C_V(n − γ)/(n − 1). При 1 < n < γ C < 0: газ охлаждается, хотя получает теплоту."]),
+    ],
+    formulas: [
+      { f: "pV^{\\gamma}=\\text{const},\\quad TV^{\\gamma-1}=\\text{const},\\quad T_2=T_1\\left(\\dfrac{p_2}{p_1}\\right)^{\\frac{\\gamma-1}{\\gamma}}", note: t(["Puasson tenglamalari", "Poisson's equations", "уравнения Пуассона"]) },
+      { f: "A=\\nu C_V(T_1-T_2)=\\dfrac{p_1V_1-p_2V_2}{\\gamma-1}", note: t(["adiabatik ish", "adiabatic work", "работа при адиабатном процессе"]) },
+      { f: "C=C_V\\,\\dfrac{n-\\gamma}{n-1}", note: t(["politropik issiqlik sig‘imi", "polytropic heat capacity", "политропная теплоёмкость"]) },
+    ],
+    examples: [
+      { q: t(["100 kPa va 300 K dagi havo adiabatik ravishda 10 marta siqildi. p₂ va T₂?", "Air at 100 kPa and 300 K is compressed adiabatically tenfold. Find p₂ and T₂.", "Воздух при 100 кПа и 300 К адиабатно сжали в 10 раз. Найдите p₂ и T₂."]),
+        sol: [t(["p₂ = 100 · 10^1,4 = 2512 kPa.", "p₂ = 100 · 10^1.4 = 2512 kPa.", "p₂ = 100 · 10^1,4 = 2512 кПа."]), t(["T₂ = 300 · 10^0,4 = 754 K.", "T₂ = 300 · 10^0.4 = 754 K.", "T₂ = 300 · 10^0,4 = 754 К."])],
+        ans: t(["≈ 2,5 MPa; ≈ 754 K", "≈ 2.5 MPa; ≈ 754 K", "≈ 2,5 МПа; ≈ 754 К"]) },
+      { q: t(["1 mol geliy adiabatik kengayib 600 K dan 300 K gacha soviydi. Ish?", "1 mol of helium expands adiabatically and cools from 600 K to 300 K. Work?", "1 моль гелия адиабатно расширяется, охлаждаясь от 600 К до 300 К. Работа?"]),
+        sol: [t(["A = νC_VΔT = 1,5 · 8,31 · 300 = 3740 J.", "A = νC_VΔT = 1.5 · 8.31 · 300 = 3740 J.", "A = νC_VΔT = 1,5 · 8,31 · 300 = 3740 Дж."])],
+        ans: t(["≈ 3,74 kJ", "≈ 3.74 kJ", "≈ 3,74 кДж"]) },
+      { q: t(["Ikki atomli gaz pV^1,2 = const bo‘yicha siqilmoqda. Molyar issiqlik sig‘imi?", "A diatomic gas is compressed following pV^1.2 = const. Molar heat capacity?", "Двухатомный газ сжимают по закону pV^1,2 = const. Молярная теплоёмкость?"]),
+        sol: [t(["C = 20,8 · (1,2 − 1,4)/(1,2 − 1) = −20,8 J/(mol·K).", "C = 20.8 · (1.2 − 1.4)/(1.2 − 1) = −20.8 J/(mol·K).", "C = 20,8 · (1,2 − 1,4)/(1,2 − 1) = −20,8 Дж/(моль·К)."]), t(["Siqilishda gaz qiziydi va issiqlik beradi.", "On compression the gas heats up and gives off heat.", "При сжатии газ нагревается и отдаёт теплоту."])],
+        ans: t(["−20,8 J/(mol·K)", "−20.8 J/(mol·K)", "−20,8 Дж/(моль·К)"]) },
+    ],
+    tips: [t(["Adiabata izotermadan tik: bir xil siqishda bosim ko‘proq ortadi.", "An adiabat is steeper than an isotherm: the same compression raises pressure more.", "Адиабата круче изотермы: при одинаковом сжатии давление растёт сильнее."]), t(["Kalkulyatorda darajani ehtiyotkorlik bilan hisoblang: 10^0,4 = 2,512.", "Evaluate powers carefully on the calculator: 10^0.4 = 2.512.", "Аккуратно вычисляйте степени: 10^0,4 = 2,512."])],
+    tasks: [
+      { q: t(["300 K dagi havo adiabatik ravishda hajmini 2 marta oshirdi. T₂?", "Air at 300 K doubles its volume adiabatically. Find T₂.", "Воздух при 300 К адиабатно увеличил объём вдвое. Найдите T₂."]), ans: t(["≈ 227 K", "≈ 227 K", "≈ 227 К"]) },
+      { q: t(["Velosiped nasosida havo tez 100 kPa dan 400 kPa gacha siqildi (T₁ = 300 K). T₂?", "In a bicycle pump air is quickly compressed from 100 to 400 kPa (T₁ = 300 K). Find T₂.", "В велосипедном насосе воздух быстро сжали от 100 до 400 кПа (T₁ = 300 К). Найдите T₂."]), ans: t(["≈ 446 K", "≈ 446 K", "≈ 446 К"]) },
+      { q: t(["Shu siqishda 1 mol havo ustida bajarilgan ish?", "Work done on 1 mol of air in that compression?", "Работа над 1 молем воздуха при этом сжатии?"]), ans: t(["≈ 3 kJ", "≈ 3 kJ", "≈ 3 кДж"]) },
+      { q: t(["Izobarik jarayon uchun politropa ko‘rsatkichi n?", "Polytropic index n of an isobaric process?", "Показатель политропы n для изобарного процесса?"]), ans: t(["0", "0", "0"]) },
+    ],
+  });
+
+  M.am("A12", {
+    title: t(["Aylanma jarayonlar. Karno sikli. Issiqlik mashinalari", "Cycles. The Carnot cycle. Heat engines", "Круговые процессы. Цикл Карно. Тепловые машины"]),
+    kind: h2, lectures: lec(18, 19), source: src,
+    aim: t(["Sikl ishini, issiqlik dvigatellari FIK ini, sovitgich va issiqlik nasosi koeffitsiyentlarini hisoblash.", "Calculate the work of a cycle, the efficiency of heat engines, and the coefficients of refrigerators and heat pumps.", "Вычислять работу цикла, КПД тепловых двигателей, коэффициенты холодильников и тепловых насосов."]),
+    theory: [
+      t(["Sikl ishi = p–V diagrammadagi yuza = Q₁ − Q₂. FIK η = A/Q₁. Karno: η_K = 1 − T₂/T₁ — eng katta mumkin bo‘lgan FIK.", "The work of a cycle = area on the p–V diagram = Q₁ − Q₂. Efficiency η = A/Q₁. Carnot: η_C = 1 − T₂/T₁, the greatest possible.", "Работа цикла = площадь на p–V-диаграмме = Q₁ − Q₂. КПД η = A/Q₁. Карно: η_К = 1 − T₂/T₁ — наибольший возможный."]),
+      t(["Ideal sovitgich: ε = T₂/(T₁ − T₂); ideal issiqlik nasosi: φ = T₁/(T₁ − T₂).", "Ideal refrigerator: ε = T₂/(T₁ − T₂); ideal heat pump: φ = T₁/(T₁ − T₂).", "Идеальный холодильник: ε = T₂/(T₁ − T₂); идеальный тепловой насос: φ = T₁/(T₁ − T₂)."]),
+    ],
+    formulas: [
+      { f: "\\eta=\\dfrac{A}{Q_1}=1-\\dfrac{Q_2}{Q_1}\\le 1-\\dfrac{T_2}{T_1}", note: t(["FIK va Karno chegarasi", "efficiency and the Carnot limit", "КПД и предел Карно"]) },
+      { f: "\\varepsilon=\\dfrac{T_2}{T_1-T_2},\\qquad \\varphi=\\dfrac{T_1}{T_1-T_2}", note: t(["ideal sovitgich va issiqlik nasosi", "ideal refrigerator and heat pump", "идеальные холодильник и тепловой насос"]) },
+    ],
+    examples: [
+      { q: t(["Karno mashinasi 227 °C va 27 °C orasida ishlaydi, Q₁ = 10 kJ. η, A, Q₂?", "A Carnot engine works between 227 °C and 27 °C with Q₁ = 10 kJ. Find η, A, Q₂.", "Машина Карно работает между 227 °C и 27 °C, Q₁ = 10 кДж. Найдите η, A, Q₂."]),
+        sol: [t(["η = 1 − 300/500 = 0,4.", "η = 1 − 300/500 = 0.4.", "η = 1 − 300/500 = 0,4."]), t(["A = 4 kJ, Q₂ = 6 kJ.", "A = 4 kJ, Q₂ = 6 kJ.", "A = 4 кДж, Q₂ = 6 кДж."])],
+        ans: t(["40 %; 4 kJ; 6 kJ", "40 %; 4 kJ; 6 kJ", "40 %; 4 кДж; 6 кДж"]) },
+      { q: t(["Real dvigatel FIK 30 %, T₁ = 800 K, T₂ = 300 K. U Karno FIK ining qancha qismi?", "A real engine has 30 % efficiency with T₁ = 800 K and T₂ = 300 K. What fraction of the Carnot efficiency is this?", "КПД реального двигателя 30 %, T₁ = 800 К, T₂ = 300 К. Какую долю КПД Карно он составляет?"]),
+        sol: [t(["η_K = 1 − 300/800 = 0,625; 0,30/0,625 = 0,48.", "η_C = 1 − 300/800 = 0.625; 0.30/0.625 = 0.48.", "η_К = 1 − 300/800 = 0,625; 0,30/0,625 = 0,48."])],
+        ans: t(["≈ 48 %", "≈ 48 %", "≈ 48 %"]) },
+      { q: t(["Muzlatgich: kamera −18 °C, xona 25 °C. Ideal sovitish koeffitsiyenti?", "A freezer at −18 °C in a room at 25 °C. Ideal coefficient of performance?", "Морозильник: камера −18 °C, комната 25 °C. Идеальный холодильный коэффициент?"]),
+        sol: [t(["ε = 255/(298 − 255) = 255/43 = 5,9.", "ε = 255/(298 − 255) = 255/43 = 5.9.", "ε = 255/(298 − 255) = 255/43 = 5,9."])],
+        ans: t(["≈ 5,9", "≈ 5.9", "≈ 5,9"]) },
+    ],
+    tips: [t(["Haroratlarni faqat kelvinda qo‘ying.", "Use temperatures only in kelvins.", "Подставляйте температуры только в кельвинах."]), t(["Sikl soat strelkasi bo‘ylab bo‘lsa — dvigatel, teskari bo‘lsa — sovitgich.", "A clockwise cycle is an engine; anticlockwise is a refrigerator.", "Цикл по часовой стрелке — двигатель, против — холодильник."])],
+    tasks: [
+      { q: t(["Karno FIK 30 %, T₂ = 280 K. T₁?", "Carnot efficiency 30 %, T₂ = 280 K. Find T₁.", "КПД Карно 30 %, T₂ = 280 К. Найдите T₁."]), ans: t(["400 K", "400 K", "400 К"]) },
+      { q: t(["Quvvati 50 kW, FIK 25 % dvigatel bir soatda qancha issiqlik oladi?", "How much heat does a 50 kW engine with 25 % efficiency take in per hour?", "Сколько теплоты получает за час двигатель мощностью 50 кВт с КПД 25 %?"]), ans: t(["720 MJ", "720 MJ", "720 МДж"]) },
+      { q: t(["To‘g‘ri to‘rtburchak sikl: p 100–300 kPa, V 1–3 L. Sikl ishi?", "A rectangular cycle: p from 100 to 300 kPa, V from 1 to 3 L. Work per cycle?", "Прямоугольный цикл: p 100–300 кПа, V 1–3 л. Работа за цикл?"]), ans: t(["400 J", "400 J", "400 Дж"]) },
+      { q: t(["Issiqlik nasosi φ = 4 bilan 2 kW elektr sarflaydi. Uyga beriladigan issiqlik quvvati?", "A heat pump with φ = 4 uses 2 kW of electricity. What heating power does it deliver?", "Тепловой насос с φ = 4 потребляет 2 кВт. Какую тепловую мощность он отдаёт в дом?"]), ans: t(["8 kW", "8 kW", "8 кВт"]) },
+    ],
+  });
+
+  M.am("A13", {
+    title: t(["Entropiya va uning o‘zgarishi", "Entropy and its change", "Энтропия и её изменение"]),
+    kind: h2, lectures: lec(20, 21), source: src,
+    aim: t(["Fazaviy o‘tish, isitish, aralashtirish va gaz kengayishida entropiya o‘zgarishini hisoblash; statistik ma’nosini tushunish.", "Calculate entropy changes in phase transitions, heating, mixing and gas expansion; understand its statistical meaning.", "Вычислять изменение энтропии при фазовых переходах, нагревании, смешении и расширении газа; понимать её статистический смысл."]),
+    theory: [
+      t(["ΔS = ∫δQ/T. Fazaviy o‘tishda ΔS = rm/T; isitishda ΔS = mc ln(T₂/T₁); ideal gaz uchun ΔS = νC_V ln(T₂/T₁) + νR ln(V₂/V₁).", "ΔS = ∫δQ/T. For a phase transition ΔS = rm/T; for heating ΔS = mc ln(T₂/T₁); for an ideal gas ΔS = νC_V ln(T₂/T₁) + νR ln(V₂/V₁).", "ΔS = ∫δQ/T. При фазовом переходе ΔS = rm/T; при нагревании ΔS = mc ln(T₂/T₁); для идеального газа ΔS = νC_V ln(T₂/T₁) + νR ln(V₂/V₁)."]),
+      t(["Qaytmas jarayonda izolyatsiyalangan sistema entropiyasi ortadi. Bolsman: S = k ln W.", "In an irreversible process the entropy of an isolated system grows. Boltzmann: S = k ln W.", "В необратимом процессе энтропия изолированной системы растёт. Больцман: S = k ln W."]),
+    ],
+    formulas: [
+      { f: "\\Delta S=\\dfrac{rm}{T},\\qquad \\Delta S=mc\\ln\\dfrac{T_2}{T_1}", note: t(["fazaviy o‘tish va isitish", "phase transition and heating", "фазовый переход и нагревание"]) },
+      { f: "\\Delta S=\\nu C_V\\ln\\dfrac{T_2}{T_1}+\\nu R\\ln\\dfrac{V_2}{V_1},\\qquad S=k\\ln W", note: t(["ideal gaz; Bolsman formulasi", "ideal gas; Boltzmann's formula", "идеальный газ; формула Больцмана"]) },
+    ],
+    examples: [
+      { q: t(["0 °C dagi 1 kg muz eriganda entropiya o‘zgarishi (λ = 334 kJ/kg)?", "Entropy change when 1 kg of ice melts at 0 °C (λ = 334 kJ/kg)?", "Изменение энтропии при таянии 1 кг льда при 0 °C (λ = 334 кДж/кг)?"]),
+        sol: [t(["ΔS = 334 000/273 = 1223 J/K.", "ΔS = 334 000/273 = 1223 J/K.", "ΔS = 334 000/273 = 1223 Дж/К."])],
+        ans: t(["≈ 1,22 kJ/K", "≈ 1.22 kJ/K", "≈ 1,22 кДж/К"]) },
+      { q: t(["80 °C li 1 kg va 20 °C li 1 kg suv aralashtirildi. Umumiy ΔS?", "1 kg of water at 80 °C is mixed with 1 kg at 20 °C. Total ΔS?", "Смешали 1 кг воды при 80 °C и 1 кг при 20 °C. Общее ΔS?"]),
+        sol: [t(["Oxirgi harorat 50 °C = 323 K.", "Final temperature 50 °C = 323 K.", "Конечная температура 50 °C = 323 К."]), t(["ΔS = 4190 · [ln(323/353) + ln(323/293)] = 4190 · (−0,0888 + 0,0974) = +36 J/K.", "ΔS = 4190 · [ln(323/353) + ln(323/293)] = 4190 · (−0.0888 + 0.0974) = +36 J/K.", "ΔS = 4190 · [ln(323/353) + ln(323/293)] = 4190 · (−0,0888 + 0,0974) = +36 Дж/К."])],
+        ans: t(["≈ +36 J/K", "≈ +36 J/K", "≈ +36 Дж/К"]) },
+      { q: t(["1 mol gaz bo‘shliqqa kengayib hajmini 3 marta oshirdi. ΔS?", "1 mol of gas expands freely to three times its volume. ΔS?", "1 моль газа расширился в пустоту, увеличив объём втрое. ΔS?"]),
+        sol: [t(["ΔS = R ln 3 = 8,31 · 1,099 = 9,13 J/K.", "ΔS = R ln 3 = 8.31 · 1.099 = 9.13 J/K.", "ΔS = R ln 3 = 8,31 · 1,099 = 9,13 Дж/К."])],
+        ans: t(["≈ 9,1 J/K", "≈ 9.1 J/K", "≈ 9,1 Дж/К"]) },
+    ],
+    tips: [t(["Qaytmas jarayon uchun ham ΔS ni qaytar yo‘l bo‘yicha hisoblang.", "Even for an irreversible process compute ΔS along a reversible path.", "Даже для необратимого процесса считайте ΔS по обратимому пути."]), t(["Issiqlik beruvchi jism entropiyasi kamayadi, ammo umumiy entropiya ortadi.", "The entropy of the body giving off heat falls, but total entropy rises.", "Энтропия тела, отдающего теплоту, уменьшается, но общая энтропия растёт."])],
+    tasks: [
+      { q: t(["100 °C da 100 g suv bug‘ga aylanganda ΔS (r = 2,26 MJ/kg)?", "ΔS when 100 g of water boils at 100 °C (r = 2.26 MJ/kg)?", "ΔS при выкипании 100 г воды при 100 °C (r = 2,26 МДж/кг)?"]), ans: t(["≈ 606 J/K", "≈ 606 J/K", "≈ 606 Дж/К"]) },
+      { q: t(["2 mol gaz izotermik ravishda hajmini 2 marta oshirdi. ΔS?", "2 mol of gas doubles its volume isothermally. ΔS?", "2 моля газа изотермически удвоили объём. ΔS?"]), ans: t(["≈ 11,5 J/K", "≈ 11.5 J/K", "≈ 11,5 Дж/К"]) },
+      { q: t(["1000 J issiqlik 500 K manbadan 300 K manbaga o‘tdi. Umumiy ΔS?", "1000 J of heat flows from a 500 K reservoir to a 300 K one. Total ΔS?", "1000 Дж теплоты перешли от резервуара 500 К к резервуару 300 К. Общее ΔS?"]), ans: t(["≈ +1,33 J/K", "≈ +1.33 J/K", "≈ +1,33 Дж/К"]) },
+      { q: t(["4 ta molekula idishning ikki yarmida. Hammasi bir yarmida bo‘lish ehtimolligi?", "4 molecules in the two halves of a vessel. Probability that all are in one half?", "4 молекулы в двух половинах сосуда. Вероятность, что все в одной половине?"]), ans: t(["2/16 = 0,125", "2/16 = 0.125", "2/16 = 0,125"]) },
+    ],
+  });
+
+  M.am("A14", {
+    title: t(["Real gazlar. Van-der-Vaals tenglamasi. Fazaviy o‘tishlar", "Real gases. The van der Waals equation. Phase transitions", "Реальные газы. Уравнение Ван-дер-Ваальса. Фазовые переходы"]),
+    kind: h2, lectures: lec(23, 24, 26), source: src,
+    aim: t(["Van-der-Vaals tenglamasi, kritik parametrlar va Klapeyron–Klauzius tenglamasi bilan hisoblash.", "Calculate with the van der Waals equation, critical parameters and the Clausius–Clapeyron equation.", "Проводить расчёты по уравнению Ван-дер-Ваальса, критическим параметрам и уравнению Клапейрона–Клаузиуса."]),
+    theory: [
+      t(["(p + a/V_m²)(V_m − b) = RT. Kritik parametrlar: V_k = 3b, p_k = a/(27b²), T_k = 8a/(27Rb); teskari: b = RT_k/(8p_k), a = 27R²T_k²/(64p_k).", "(p + a/V_m²)(V_m − b) = RT. Critical parameters: V_c = 3b, p_c = a/(27b²), T_c = 8a/(27Rb); inversely b = RT_c/(8p_c), a = 27R²T_c²/(64p_c).", "(p + a/V_m²)(V_m − b) = RT. Критические параметры: V_к = 3b, p_к = a/(27b²), T_к = 8a/(27Rb); обратно b = RT_к/(8p_к), a = 27R²T_к²/(64p_к)."]),
+      t(["Bug‘ uchun Klapeyron–Klauzius tenglamasining integral ko‘rinishi: ln(p₂/p₁) = −(rM/R)(1/T₂ − 1/T₁).", "Integrated Clausius–Clapeyron equation for vapour: ln(p₂/p₁) = −(rM/R)(1/T₂ − 1/T₁).", "Интегральная форма уравнения Клапейрона–Клаузиуса для пара: ln(p₂/p₁) = −(rM/R)(1/T₂ − 1/T₁)."]),
+    ],
+    formulas: [
+      { f: "p=\\dfrac{RT}{V_m-b}-\\dfrac{a}{V_m^{2}}", note: t(["Van-der-Vaals tenglamasi (1 mol)", "van der Waals equation (1 mol)", "уравнение Ван-дер-Ваальса (1 моль)"]) },
+      { f: "T_k=\\dfrac{8a}{27Rb},\\quad p_k=\\dfrac{a}{27b^{2}},\\quad T_{inv}=\\dfrac{2a}{Rb}", note: t(["kritik va inversiya haroratlari", "critical and inversion temperatures", "критическая температура и температура инверсии"]) },
+      { f: "\\ln\\dfrac{p_2}{p_1}=-\\dfrac{rM}{R}\\left(\\dfrac{1}{T_2}-\\dfrac{1}{T_1}\\right)", note: t(["Klapeyron–Klauzius (bug‘)", "Clausius–Clapeyron (vapour)", "Клапейрон–Клаузиус (пар)"]) },
+    ],
+    examples: [
+      { q: t(["CO₂ uchun a = 0,364 Pa·m⁶/mol², b = 4,27·10⁻⁵ m³/mol. Kritik parametrlar?", "For CO₂ a = 0.364 Pa·m⁶/mol², b = 4.27·10⁻⁵ m³/mol. Critical parameters?", "Для CO₂ a = 0,364 Па·м⁶/моль², b = 4,27·10⁻⁵ м³/моль. Критические параметры?"]),
+        sol: [t(["T_k = 8 · 0,364/(27 · 8,31 · 4,27·10⁻⁵) = 304 K.", "T_c = 8 · 0.364/(27 · 8.31 · 4.27·10⁻⁵) = 304 K.", "T_к = 8 · 0,364/(27 · 8,31 · 4,27·10⁻⁵) = 304 К."]), t(["p_k = 0,364/(27 · 1,82·10⁻⁹) = 7,4 MPa; V_k = 3b = 1,28·10⁻⁴ m³/mol.", "p_c = 0.364/(27 · 1.82·10⁻⁹) = 7.4 MPa; V_c = 3b = 1.28·10⁻⁴ m³/mol.", "p_к = 0,364/(27 · 1,82·10⁻⁹) = 7,4 МПа; V_к = 3b = 1,28·10⁻⁴ м³/моль."])],
+        ans: t(["304 K; 7,4 MPa; 128 cm³/mol", "304 K; 7.4 MPa; 128 cm³/mol", "304 К; 7,4 МПа; 128 см³/моль"]) },
+      { q: t(["Azot uchun T_k = 126,2 K, p_k = 3,39 MPa. a va b ni toping.", "For nitrogen T_c = 126.2 K, p_c = 3.39 MPa. Find a and b.", "Для азота T_к = 126,2 К, p_к = 3,39 МПа. Найдите a и b."]),
+        sol: [t(["b = 8,31 · 126,2/(8 · 3,39·10⁶) = 3,87·10⁻⁵ m³/mol.", "b = 8.31 · 126.2/(8 · 3.39·10⁶) = 3.87·10⁻⁵ m³/mol.", "b = 8,31 · 126,2/(8 · 3,39·10⁶) = 3,87·10⁻⁵ м³/моль."]), t(["a = 27 · 8,31² · 126,2²/(64 · 3,39·10⁶) = 0,137 Pa·m⁶/mol².", "a = 27 · 8.31² · 126.2²/(64 · 3.39·10⁶) = 0.137 Pa·m⁶/mol².", "a = 27 · 8,31² · 126,2²/(64 · 3,39·10⁶) = 0,137 Па·м⁶/моль²."])],
+        ans: t(["a ≈ 0,137; b ≈ 3,9·10⁻⁵", "a ≈ 0.137; b ≈ 3.9·10⁻⁵", "a ≈ 0,137; b ≈ 3,9·10⁻⁵"]) },
+      { q: t(["70 kPa bosimda suv qanday haroratda qaynaydi (r = 2,26 MJ/kg)?", "At what temperature does water boil at 70 kPa (r = 2.26 MJ/kg)?", "При какой температуре кипит вода при давлении 70 кПа (r = 2,26 МДж/кг)?"]),
+        sol: [t(["rM = 2,26·10⁶ · 0,018 = 40 680 J/mol; ln(70/101,3) = −0,370.", "rM = 2.26·10⁶ · 0.018 = 40 680 J/mol; ln(70/101.3) = −0.370.", "rM = 2,26·10⁶ · 0,018 = 40 680 Дж/моль; ln(70/101,3) = −0,370."]), t(["1/T₂ = 1/373 + 0,370 · 8,31/40 680 = 0,002755 ⇒ T₂ = 363 K ≈ 90 °C.", "1/T₂ = 1/373 + 0.370 · 8.31/40 680 = 0.002755 ⇒ T₂ = 363 K ≈ 90 °C.", "1/T₂ = 1/373 + 0,370 · 8,31/40 680 = 0,002755 ⇒ T₂ = 363 К ≈ 90 °C."])],
+        ans: t(["≈ 90 °C", "≈ 90 °C", "≈ 90 °C"]) },
+    ],
+    tips: [t(["a va b ning birliklarini tekshiring: a — Pa·m⁶/mol², b — m³/mol.", "Check the units: a in Pa·m⁶/mol², b in m³/mol.", "Проверяйте единицы: a — Па·м⁶/моль², b — м³/моль."]), t(["Siyrak gazda Van-der-Vaals tuzatmalari kichik — natija ideal gazga yaqin chiqishi kerak.", "In a dilute gas the van der Waals corrections are small, so the result should be close to the ideal gas.", "В разреженном газе поправки Ван-дер-Ваальса малы — результат должен быть близок к идеальному газу."])],
+    tasks: [
+      { q: t(["Azot uchun (a = 0,137, b = 3,87·10⁻⁵) inversiya harorati?", "Inversion temperature of nitrogen (a = 0.137, b = 3.87·10⁻⁵)?", "Температура инверсии азота (a = 0,137, b = 3,87·10⁻⁵)?"]), ans: t(["≈ 850 K", "≈ 850 K", "≈ 850 К"]) },
+      { q: t(["1 L idishdagi 1 mol azot bosimi 300 K da (Van-der-Vaals bo‘yicha)?", "Pressure of 1 mol of nitrogen in 1 L at 300 K (van der Waals)?", "Давление 1 моля азота в 1 л при 300 К (по Ван-дер-Ваальсу)?"]), ans: t(["≈ 2,46 MPa (ideal: 2,49)", "≈ 2.46 MPa (ideal: 2.49)", "≈ 2,46 МПа (идеальный: 2,49)"]) },
+      { q: t(["Bosimli qozonda suv 120 °C da qaynaydi. Ichki bosim?", "In a pressure cooker water boils at 120 °C. What is the pressure inside?", "В скороварке вода кипит при 120 °C. Каково давление внутри?"]), ans: t(["≈ 197 kPa", "≈ 197 kPa", "≈ 197 кПа"]) },
+      { q: t(["1 kg CO₂ ning kritik hajmi?", "Critical volume of 1 kg of CO₂?", "Критический объём 1 кг CO₂?"]), ans: t(["≈ 2,9 L", "≈ 2.9 L", "≈ 2,9 л"]) },
+    ],
+  });
+
+  M.am("A15", {
+    title: t(["Suyuqlik va qattiq jismlarning xossalari", "Properties of liquids and solids", "Свойства жидкостей и твёрдых тел"]),
+    kind: h2, lectures: lec(27, 28, 30), source: src,
+    aim: t(["Sirt taranglik, Laplas bosimi, kapillyarlik, issiqlikdan kengayish va qattiq jismlar issiqlik sig‘imiga oid masalalarni yechish.", "Solve problems on surface tension, Laplace pressure, capillarity, thermal expansion and the heat capacity of solids.", "Решать задачи на поверхностное натяжение, давление Лапласа, капиллярность, тепловое расширение и теплоёмкость твёрдых тел."]),
+    theory: [
+      t(["σ = F/l = A/ΔS; Δp = 2σ/R (sovun pufagi 4σ/R); h = 2σ cos θ/(ρgr).", "σ = F/l = A/ΔS; Δp = 2σ/R (soap bubble 4σ/R); h = 2σ cos θ/(ρgr).", "σ = F/l = A/ΔS; Δp = 2σ/R (мыльный пузырь 4σ/R); h = 2σ cos θ/(ρgr)."]),
+      t(["Issiqlikdan kengayish Δl = αl₀ΔT, ΔV = βV₀ΔT. Dyulong–Pti: C_μ = 3R, solishtirma c = 3R/M.", "Thermal expansion Δl = αl₀ΔT, ΔV = βV₀ΔT. Dulong–Petit: C_μ = 3R, specific c = 3R/M.", "Тепловое расширение Δl = αl₀ΔT, ΔV = βV₀ΔT. Дюлонг–Пти: C_μ = 3R, удельная c = 3R/M."]),
+    ],
+    formulas: [
+      { f: "h=\\dfrac{2\\sigma\\cos\\theta}{\\rho g r},\\qquad \\Delta p=\\dfrac{2\\sigma}{R}", note: t(["Jyuren formulasi, Laplas bosimi", "Jurin's law, Laplace pressure", "формула Жюрена, давление Лапласа"]) },
+      { f: "\\Delta l=\\alpha l_0\\Delta T,\\qquad \\Delta V=\\beta V_0\\Delta T", note: t(["issiqlikdan kengayish", "thermal expansion", "тепловое расширение"]) },
+      { f: "c=\\dfrac{3R}{M}", note: t(["Dyulong–Pti qonuni", "Dulong–Petit law", "закон Дюлонга–Пти"]) },
+    ],
+    examples: [
+      { q: t(["Radiusi 0,5 mm kapillyarda suv qancha ko‘tariladi (σ = 0,073 N/m, θ = 0)?", "How high does water rise in a capillary of radius 0.5 mm (σ = 0.073 N/m, θ = 0)?", "На какую высоту поднимется вода в капилляре радиусом 0,5 мм (σ = 0,073 Н/м, θ = 0)?"]),
+        sol: [t(["h = 2 · 0,073/(1000 · 9,81 · 5·10⁻⁴) = 0,030 m.", "h = 2 · 0.073/(1000 · 9.81 · 5·10⁻⁴) = 0.030 m.", "h = 2 · 0,073/(1000 · 9,81 · 5·10⁻⁴) = 0,030 м."])],
+        ans: t(["≈ 3,0 cm", "≈ 3.0 cm", "≈ 3,0 см"]) },
+      { q: t(["Radiusi 2 cm sovun pufagidagi qo‘shimcha bosim (σ = 0,04 N/m)?", "Excess pressure in a soap bubble of radius 2 cm (σ = 0.04 N/m)?", "Добавочное давление в мыльном пузыре радиусом 2 см (σ = 0,04 Н/м)?"]),
+        sol: [t(["Ikki sirt: Δp = 4σ/R = 4 · 0,04/0,02 = 8 Pa.", "Two surfaces: Δp = 4σ/R = 4 · 0.04/0.02 = 8 Pa.", "Две поверхности: Δp = 4σ/R = 4 · 0,04/0,02 = 8 Па."])],
+        ans: t(["8 Pa", "8 Pa", "8 Па"]) },
+      { q: t(["25 m po‘lat rels 40 K ga isiganda qancha uzayadi (α = 1,2·10⁻⁵ K⁻¹)?", "How much does a 25 m steel rail lengthen when heated by 40 K (α = 1.2·10⁻⁵ K⁻¹)?", "На сколько удлинится стальной рельс 25 м при нагревании на 40 К (α = 1,2·10⁻⁵ К⁻¹)?"]),
+        sol: [t(["Δl = 1,2·10⁻⁵ · 25 · 40 = 0,012 m.", "Δl = 1.2·10⁻⁵ · 25 · 40 = 0.012 m.", "Δl = 1,2·10⁻⁵ · 25 · 40 = 0,012 м."])],
+        ans: t(["12 mm", "12 mm", "12 мм"]) },
+      { q: t(["Dyulong–Pti bo‘yicha misning solishtirma issiqlik sig‘imi (M = 63,5 g/mol)?", "Specific heat of copper by Dulong–Petit (M = 63.5 g/mol)?", "Удельная теплоёмкость меди по Дюлонгу–Пти (M = 63,5 г/моль)?"]),
+        sol: [t(["c = 3 · 8,31/0,0635 = 393 J/(kg·K) (tajriba: 385).", "c = 3 · 8.31/0.0635 = 393 J/(kg·K) (experiment: 385).", "c = 3 · 8,31/0,0635 = 393 Дж/(кг·К) (опыт: 385)."])],
+        ans: t(["≈ 393 J/(kg·K)", "≈ 393 J/(kg·K)", "≈ 393 Дж/(кг·К)"]) },
+    ],
+    tips: [t(["Sovun pufagida ikki sirt bor — 4σ/R; tomchida bitta — 2σ/R.", "A soap bubble has two surfaces (4σ/R); a drop has one (2σ/R).", "У мыльного пузыря две поверхности — 4σ/R; у капли одна — 2σ/R."]), t(["Ho‘llamaydigan suyuqlikda cos θ < 0 — suyuqlik pastga tushadi.", "For a non-wetting liquid cos θ < 0 and the liquid is depressed.", "Для несмачивающей жидкости cos θ < 0 — жидкость опускается."])],
+    tasks: [
+      { q: t(["Radiusi 1 mm shisha naydagi simob sathining pasayishi (σ = 0,47 N/m, θ = 140°, ρ = 13 600 kg/m³)?", "Depression of mercury in a glass tube of radius 1 mm (σ = 0.47 N/m, θ = 140°, ρ = 13 600 kg/m³)?", "Опускание ртути в стеклянной трубке радиусом 1 мм (σ = 0,47 Н/м, θ = 140°, ρ = 13 600 кг/м³)?"]), ans: t(["≈ 5,4 mm", "≈ 5.4 mm", "≈ 5,4 мм"]) },
+      { q: t(["1 L suv 50 K ga isitilganda hajmi qancha ortadi (β = 2,1·10⁻⁴ K⁻¹)?", "How much does 1 L of water expand when heated by 50 K (β = 2.1·10⁻⁴ K⁻¹)?", "На сколько увеличится объём 1 л воды при нагревании на 50 К (β = 2,1·10⁻⁴ К⁻¹)?"]), ans: t(["≈ 10,5 mL", "≈ 10.5 mL", "≈ 10,5 мл"]) },
+      { q: t(["Dyulong–Pti bo‘yicha alyuminiy uchun c (M = 27 g/mol)?", "c for aluminium by Dulong–Petit (M = 27 g/mol)?", "c алюминия по Дюлонгу–Пти (M = 27 г/моль)?"]), ans: t(["≈ 920 J/(kg·K)", "≈ 920 J/(kg·K)", "≈ 920 Дж/(кг·К)"]) },
+      { q: t(["Yuzasi 10 cm² sovun pardasini (ikki tomonli) hosil qilish ishi (σ = 0,04 N/m)?", "Work to form a two-sided soap film of area 10 cm² (σ = 0.04 N/m)?", "Работа по образованию двусторонней мыльной плёнки площадью 10 см² (σ = 0,04 Н/м)?"]), ans: t(["8·10⁻⁵ J", "8·10⁻⁵ J", "8·10⁻⁵ Дж"]) },
+    ],
+  });
+})(window.MOL);
+
