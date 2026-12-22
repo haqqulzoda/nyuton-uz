@@ -92,6 +92,25 @@ window.BIO = window.BIO || {};
   const panel = (g, C) => { g.fillStyle = C.dark ? "rgba(12,20,40,.72)" : "rgba(255,255,255,.86)"; APP.draw.rrect(g, 14, 14, W - 28, H - 28, 16); g.fill(); };
   const L = (o) => APP.T(o);
   B.draw = { W, H, PI, TAU, tx, line, arr, cyc, panel, L };
+  /* chuqurlashtirish: to‘liq ma’ruza matni (n), ta’rif/qonun/qoida (d), formulalar zanjiri (e), rasm (a), yangi slaydlar (add) */
+  B.deep = (k, arr) => {
+    const L = B.LECTURES[k]; if (!L) throw new Error("deep: " + k);
+    const T3 = (a) => ({ uz: a[0], en: a[1], ru: a[2] });
+    const out = [];
+    L.slides.forEach((s, i) => {
+      const d = arr[i];
+      if (d) {
+        if (d.n) s.narration = T3(d.n);
+        if (d.p) s.points = T3(d.p);
+        if (d.d) s.defs = d.d.map((x) => ({ k: x[0], t: T3(x.slice(1)) }));
+        if (d.e) { s.eqs = d.e.map((x) => ({ tex: x[0], note: x[1] ? T3(x.slice(1)) : null })); delete s.formula; }
+        if (d.a) s.anim = d.a;
+      }
+      out.push(s);
+      if (d && d.add) d.add.forEach((x) => out.push(x));
+    });
+    L.slides = out;
+  };
 
   /* bosh sahifa: tomir ichidagi qon oqimi, parabolik profil */
   window.ANIMS.bioHero = (g, t, C) => {

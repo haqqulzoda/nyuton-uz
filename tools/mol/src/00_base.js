@@ -7,6 +7,25 @@ window.MOL = window.MOL || {};
   /* ixcham slayd: t — [uz,en,ru], p — [[uz…],[en…],[ru…]], n — [uz,en,ru] */
   M.sl = (t, p, n, f, a) => { const o = { title: L3(t), points: L3(p), narration: L3(n) }; if (f) o.formula = f; if (a) o.anim = a; return o; };
   M.lec = (k, t, slides) => { M.LECTURES[k] = { title: L3(t), slides }; };
+  /* chuqurlashtirish: to‘liq ma’ruza matni (n), ta’rif/qonun/qoida (d), formulalar zanjiri (e), rasm (a), yangi slaydlar (add) */
+  M.deep = (k, arr) => {
+    const L = M.LECTURES[k]; if (!L) throw new Error("deep: " + k);
+    const T3 = (a) => ({ uz: a[0], en: a[1], ru: a[2] });
+    const out = [];
+    L.slides.forEach((s, i) => {
+      const d = arr[i];
+      if (d) {
+        if (d.n) s.narration = T3(d.n);
+        if (d.p) s.points = T3(d.p);
+        if (d.d) s.defs = d.d.map((x) => ({ k: x[0], t: T3(x.slice(1)) }));
+        if (d.e) { s.eqs = d.e.map((x) => ({ tex: x[0], note: x[1] ? T3(x.slice(1)) : null })); delete s.formula; }
+        if (d.a) s.anim = d.a;
+      }
+      out.push(s);
+      if (d && d.add) d.add.forEach((x) => out.push(x));
+    });
+    L.slides = out;
+  };
   const pick = (o, l) => {
     if (Array.isArray(o)) return o.map((x) => pick(x, l));
     if (o && typeof o === "object") { if ("uz" in o && "en" in o) return o[l] != null ? o[l] : o.en; const r = {}; for (const k in o) r[k] = pick(o[k], l); return r; }

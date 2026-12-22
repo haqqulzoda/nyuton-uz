@@ -405,9 +405,18 @@ a.sec-card { text-decoration: none; }
 .slide-text ul { list-style: none; padding-left: 0; font-size: 17px; gap: 10px; }
 .slide-text li { position: relative; padding-left: 26px; line-height: 1.45; }
 .slide-text li::before { content: "\2731"; position: absolute; left: 2px; top: 1px; color: var(--sl-star); font-size: 15px; }
+.defbox { border-left: 4px solid #1565c0; background: rgba(21,101,192,.08); border-radius: 4px 12px 12px 4px; padding: 7px 12px; font-size: 15px; line-height: 1.45; color: var(--sl-ink); }
+.defbox b { color: #1565c0; }
+.defbox.k-law { border-left-color: #b4232c; background: rgba(180,35,44,.07); } .defbox.k-law b { color: #b4232c; }
+.defbox.k-rule, .defbox.k-th { border-left-color: #0f8a5f; background: rgba(15,138,95,.08); } .defbox.k-rule b, .defbox.k-th b { color: #0f8a5f; }
+.defbox.k-note { border-left-color: #b26a00; background: rgba(178,106,0,.08); } .defbox.k-note b { color: #b26a00; }
+:root[data-theme="dark"] .defbox b { filter: brightness(1.7); }
+@media (min-width: 900px) and (min-height: 520px) { .defbox { font-size: clamp(13px, min(1.1vw, 2.3vh), 15px); padding: 5px 10px; } .eq-note { font-size: clamp(12px, min(1vw, 2.1vh), 13.5px); } }
 .eqs { list-style: none; counter-reset: eq; padding: 0; margin: 2px 0 0; display: grid; gap: 8px; }
 .eqs li { counter-increment: eq; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; position: relative; padding-right: 34px; }
 .eqs li::after { content: "(" counter(eq) ")"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: .65; color: var(--sl-ink); }
+.slide-text .eqs li { padding-left: 0; } .slide-text .eqs li::before { content: none; }
+@media (max-width: 640px) { .eqs li { padding-right: 24px; } .slide-text .eqs .formula { font-size: 13.5px; padding: 8px 8px; } .defbox { font-size: 14px; } }
 .eq-note { font-size: 13.5px; line-height: 1.4; color: var(--sl-ink); opacity: .85; padding-left: 4px; }
 .slide .formula {
   color: #2b2113; border: 1px solid #cdb88c; border-radius: 6px 22px 6px 22px; padding: 16px 20px;
@@ -24083,6 +24092,10 @@ window.SIMS["L15"] = function (ctx) {
       if (P.i === 0) stext.appendChild(h("div", { class: "slide-topic" }, h("span", { text: APP.lang === "en" ? "Topic:" : APP.lang === "ru" ? "Тема:" : "Mavzu:" }), T(L.title)));
       stext.appendChild(h("h2", { text: T(s.title) }));
       const ul = h("ul"); (T(s.points) || []).forEach((p) => ul.appendChild(h("li", { text: p }))); stext.appendChild(ul);
+      if (s.defs && s.defs.length) {
+        const KL = { def: { uz: "Ta’rif", en: "Definition", ru: "Определение" }, law: { uz: "Qonun", en: "Law", ru: "Закон" }, rule: { uz: "Qoida", en: "Rule", ru: "Правило" }, note: { uz: "Eslatma", en: "Note", ru: "Примечание" }, th: { uz: "Teorema", en: "Theorem", ru: "Теорема" } };
+        s.defs.forEach((d) => stext.appendChild(h("div", { class: "defbox k-" + d.k }, h("b", { text: T(KL[d.k] || KL.note) + ". " }), h("span", { text: T(d.t) }))));
+      }
       if (s.eqs && s.eqs.length) {
         const box = h("ol", { class: "eqs" }); stext.appendChild(box);
         s.eqs.forEach((q) => { const li = h("li"); const f = h("div", { class: "formula" }); li.appendChild(f); tex(f, q.tex, true); if (q.note) li.appendChild(h("div", { class: "eq-note", text: T(q.note) })); box.appendChild(li); });
