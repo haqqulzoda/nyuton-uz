@@ -1872,6 +1872,964 @@ window.MOL = window.MOL || {};
   ]);
 })(window.MOL);
 
+/* ==== Lab01_05.js ==== */
+/* Molekulyar fizika — laboratoriya ishlari 1–5 */
+(function (M) {
+  const L3 = M.L3;
+  const A3 = (a) => ({ uz: a[0], en: a[1], ru: a[2] });
+  /* laboratoriya tavsifi: maydonlar [uz, en, ru] ko‘rinishida */
+  M.lab = (k, o) => {
+    const r = {};
+    for (const f in o) {
+      if (f === "formulas") r.formulas = o.formulas.map((x) => ({ tex: x.tex, note: A3(x.note) }));
+      else r[f] = A3(o[f]);
+    }
+    M.LABINFO[k] = r;
+  };
+  const TAU = Math.PI * 2;
+  const line = (g, pts, c, w, dash) => { g.save(); g.strokeStyle = c; g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.restore(); };
+  M.labLine = line;
+  /* U-simon manometr */
+  const manometer = (g, C, D, x, yMid, h, scale, lab) => {
+    const hp = h * scale / 2;
+    g.fillStyle = C.surface; g.fillRect(x - 30, yMid - 150, 60, 300); g.strokeStyle = C.ink; g.lineWidth = 1; g.strokeRect(x - 30, yMid - 150, 60, 300);
+    for (let k = -14; k <= 14; k++) { const y = yMid + k * 10; line(g, [[x - 30, y], [x - (k % 5 ? 24 : 18), y]], C.muted, 1); }
+    g.fillStyle = "rgba(70,140,230,.75)";
+    g.fillRect(x - 18, yMid + hp, 8, 150 - hp); g.fillRect(x + 10, yMid - hp, 8, 150 + hp);
+    g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(x - 18, yMid - 150, 8, 300); g.strokeRect(x + 10, yMid - 150, 8, 300);
+    if (lab) D.text(g, lab, x, yMid - 160, { size: 12, align: "center", weight: 700 });
+  };
+  M.manometer = manometer;
+
+  /* ============ 1. Kleman–Dezorm ============ */
+  M.lab("L01", {
+    title: ["Gazlar issiqlik sig‘imlari nisbati Cp/Cv ni Kleman–Dezorm usuli bilan aniqlash", "Determining the ratio Cp/Cv of gases by the Clément–Desormes method", "Определение отношения теплоёмкостей Cp/Cv газов методом Клемана–Дезорма"],
+    aim: ["Adiabatik va izoxorik jarayonlarni o‘rganish, γ = Cp/Cv ni o‘lchash va uni molekulalar erkinlik darajalari bilan bog‘lash.", "Study adiabatic and isochoric processes, measure γ = Cp/Cv and relate it to molecular degrees of freedom.", "Изучить адиабатный и изохорный процессы, измерить γ = Cp/Cv и связать его со степенями свободы молекул."],
+    virtual: ["Ballonga nasos bilan gaz damlanadi, U-simon manometr ortiqcha bosimni ko‘rsatadi. Harorat tenglashgach (h₁) klapan qisqa ochiladi; keyin gaz isib, bosim h₂ gacha ko‘tariladi. Barqaror ko‘rsatkichlar jadvalga avtomatik yoziladi. Klapan ochiq turish vaqtini o‘zgartirib, xatolik qanday paydo bo‘lishini ko‘ring.", "Gas is pumped into a flask and a U-tube manometer shows the excess pressure. After the temperature settles (h₁) the valve is opened briefly; then the gas warms and the pressure rises to h₂. Steady readings are logged to the table automatically. Change how long the valve stays open and see how an error appears.", "Насосом в баллон накачивают газ, U-образный манометр показывает избыточное давление. После выравнивания температуры (h₁) клапан ненадолго открывают; затем газ нагревается и давление поднимается до h₂. Установившиеся показания записываются в таблицу автоматически. Меняя время открытия клапана, посмотрите, как возникает погрешность."],
+    equipment: [["Shisha ballon (≈ 20 L), kran va klapan", "Rezina nasos (nok)", "Suvli U-simon manometr", "Sekundomer"], ["Glass flask (≈ 20 L) with tap and valve", "Rubber pump (bulb)", "Water U-tube manometer", "Stopwatch"], ["Стеклянный баллон (≈ 20 л) с краном и клапаном", "Резиновый насос (груша)", "Водяной U-образный манометр", "Секундомер"]],
+    theory: [["Gaz damlanganda u siqilib qiziydi; harorat xona haroratiga tenglashgach ortiqcha bosim h₁ bo‘ladi (1-holat).", "Klapan qisqa ochilganda gaz atmosfera bosimigacha adiabatik kengayib soviydi (2-holat). Klapan yopilgach gaz izoxorik isiydi va bosim h₂ gacha ortadi (3-holat).", "1 → 2 adiabata va 1, 3 holatlarning izotermasi tenglamalaridan, kichik bosim farqlarida: γ = h₁/(h₁ − h₂). Havo uchun nazariy qiymat γ = 1,40 (i = 5)."], ["Pumping compresses and heats the gas; once it cools back to room temperature the excess pressure is h₁ (state 1).", "When the valve opens briefly the gas expands adiabatically to atmospheric pressure and cools (state 2). After the valve closes the gas warms at constant volume and the pressure rises to h₂ (state 3).", "From the adiabat 1 → 2 and the isotherm through states 1 and 3, for small pressure differences: γ = h₁/(h₁ − h₂). For air theory gives γ = 1.40 (i = 5)."], ["При накачивании газ сжимается и нагревается; когда температура сравняется с комнатной, избыточное давление h₁ (состояние 1).", "При кратком открытии клапана газ адиабатно расширяется до атмосферного давления и охлаждается (состояние 2). После закрытия клапана газ изохорно нагревается, давление растёт до h₂ (состояние 3).", "Из уравнений адиабаты 1 → 2 и изотермы через состояния 1 и 3 при малых перепадах давления: γ = h₁/(h₁ − h₂). Для воздуха теория даёт γ = 1,40 (i = 5)."]],
+    formulas: [
+      { tex: "\\gamma=\\dfrac{C_p}{C_V}=\\dfrac{h_1}{h_1-h_2}", note: ["ishchi formula", "working formula", "рабочая формула"] },
+      { tex: "\\gamma=\\dfrac{i+2}{i}", note: ["nazariy qiymat", "theoretical value", "теоретическое значение"] },
+    ],
+    procedure: [["Gazni tanlang. «Havo damlash» ni 3–4 marta bosing (h ≈ 20 cm).", "Manometr ko‘rsatkichi barqarorlashguncha kuting — bu h₁.", "Klapan vaqtini ≈ 0,5 s qilib «Klapanni ochish» ni bosing.", "Bosim yana barqarorlashgach h₂ yoziladi; tajribani 5 marta takrorlang.", "Klapan vaqtini 2–3 s qilib natija qanday o‘zgarishini tahlil qiling."], ["Choose the gas. Press Pump 3–4 times (h ≈ 20 cm).", "Wait until the manometer reading settles: this is h₁.", "Set the valve time to ≈ 0.5 s and press Open valve.", "When the pressure settles again h₂ is recorded; repeat 5 times.", "Set the valve time to 2–3 s and analyse how the result changes."], ["Выберите газ. Нажмите «Накачать» 3–4 раза (h ≈ 20 см).", "Дождитесь установления показаний манометра — это h₁.", "Установите время клапана ≈ 0,5 с и нажмите «Открыть клапан».", "Когда давление снова установится, h₂ будет записано; повторите опыт 5 раз.", "Установите время клапана 2–3 с и проанализируйте, как меняется результат."]],
+    questions: [["Nima uchun damlashdan keyin manometr ko‘rsatkichi kamayadi?", "Qaysi jarayonlar adiabatik va izoxorik?", "γ = h₁/(h₁ − h₂) formulasini keltirib chiqaring.", "Klapan uzoq ochiq tursa γ qanday chiqadi va nima uchun?", "Argon va CO₂ uchun γ nega turlicha?"], ["Why does the manometer reading fall after pumping?", "Which processes are adiabatic and which isochoric?", "Derive γ = h₁/(h₁ − h₂).", "What happens to γ if the valve stays open too long, and why?", "Why is γ different for argon and CO₂?"], ["Почему после накачивания показания манометра уменьшаются?", "Какие процессы адиабатные, а какие изохорные?", "Выведите формулу γ = h₁/(h₁ − h₂).", "Каким получится γ при долгом открытии клапана и почему?", "Почему γ различен для аргона и CO₂?"]],
+    safety: ["Ballonga juda ko‘p havo damlamang — manometrdan suv otilib chiqishi mumkin.", "Do not over-pump the flask, or water may be blown out of the manometer.", "Не перекачивайте баллон — вода может выплеснуться из манометра."],
+  });
+
+  M.SIMS.L01 = function (ctx) {
+    const T = ctx.T;
+    const GAS = { air: { name: L3(["havo", "air", "воздух"]), g: 1.40 }, ar: { name: L3(["argon", "argon", "аргон"]), g: 1.67 }, co2: { name: L3(["karbonat angidrid CO₂", "carbon dioxide CO₂", "углекислый газ CO₂"]), g: 1.30 } };
+    const st = { gas: "air", h: 0, hEq: 0, phase: "idle", t: 0, open: 0.5, h1: 0, h2t: 0, flash: 0 };
+    const S = ctx.canvas(800, 460);
+    ctx.select({ id: "gas", label: L3(["Gaz", "Gas", "Газ"]), value: st.gas, options: Object.keys(GAS).map((k) => ({ value: k, label: GAS[k].name })), onChange: (v) => { st.gas = v; st.h = st.hEq = 0; st.phase = "idle"; } });
+    ctx.slider({ id: "open", label: L3(["Klapan ochiq turish vaqti", "Valve open time", "Время открытия клапана"]), min: 0.2, max: 3, step: 0.1, value: 0.5, unit: "s", digits: 1, onInput: (v) => { st.open = v; } });
+    ctx.buttons([
+      { label: L3(["Havo damlash", "Pump", "Накачать"]), primary: true, onClick: () => { if (st.phase === "open") return; st.hEq = Math.min(28, st.hEq + 5 + ctx.gauss(0.6)); st.h = st.hEq * 1.35; st.phase = "settle1"; st.t = 0; } },
+      { label: L3(["Klapanni ochish", "Open valve", "Открыть клапан"]), onClick: () => { if (st.hEq < 3) return; st.h1 = st.hEq; st.phase = "open"; st.t = 0; st.flash = 1; } },
+    ]);
+    const roH = ctx.readout({ label: L3(["Manometr h", "Manometer h", "Манометр h"]), unit: "cm", digits: 1 });
+    const roP = ctx.readout({ label: L3(["Holat", "State", "Состояние"]) });
+    ctx.note(L3(["Damlang, h₁ barqarorlashishini kuting, so‘ng klapanni oching. h₂ barqarorlashganda o‘lchash jadvalga yoziladi.", "Pump, wait for h₁ to settle, then open the valve. When h₂ settles the measurement is logged to the table.", "Накачайте, дождитесь установления h₁, затем откройте клапан. Когда h₂ установится, измерение запишется в таблицу."]));
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "gas", label: L3(["Gaz", "Gas", "Газ"]) }, { key: "open", label: "τ", unit: "s", digits: 1 }, { key: "h1", label: "h₁", unit: "cm", digits: 1 }, { key: "h2", label: "h₂", unit: "cm", digits: 1 }, { key: "g", label: "γ", digits: 3 }] });
+    ctx.onLang(() => table.rows.forEach((r) => { r.gas = T(GAS[r.key].name); }));
+    ctx.results(() => {
+      const rows = table.rows.filter((r) => r.key === st.gas);
+      if (!rows.length) return [[L3(["Natija", "Result", "Результат"]), "—"]];
+      const gs = rows.map((r) => r.g), m = ctx.mean(gs), sd = gs.length > 1 ? Math.sqrt(gs.reduce((a, x) => a + (x - m) ** 2, 0) / (gs.length * (gs.length - 1))) : 0;
+      return [[L3(["γ (o‘rtacha)", "γ (mean)", "γ (среднее)"]), ctx.fmt(m, 3) + (sd ? " ± " + ctx.fmt(2.78 * sd, 3) : ""), true],
+        [L3(["Nazariy qiymat", "Theoretical value", "Теоретическое значение"]), ctx.fmt(GAS[st.gas].g, 2)],
+        [L3(["Erkinlik darajalari i = 2/(γ − 1)", "Degrees of freedom i = 2/(γ − 1)", "Степени свободы i = 2/(γ − 1)"]), ctx.fmt(2 / (m - 1), 1)]];
+    });
+    const stateTxt = { idle: L3(["tayyor", "ready", "готово"]), settle1: L3(["harorat tenglashmoqda…", "temperature settling…", "температура выравнивается…"]), open: L3(["klapan ochiq", "valve open", "клапан открыт"]), settle2: L3(["gaz isimoqda…", "gas warming…", "газ нагревается…"]) };
+    ctx.loop((dt) => {
+      const sp = 3; st.t += dt * sp; st.flash = Math.max(0, st.flash - dt * 2);
+      const gm = GAS[st.gas].g;
+      if (st.phase === "settle1") { st.h += (st.hEq - st.h) * (1 - Math.exp(-dt * sp / 4)); }
+      else if (st.phase === "open") { st.h = Math.max(0, st.h - dt * sp * 60); if (st.t >= st.open) { st.phase = "settle2"; st.t = 0; st.h2t = st.h1 * (1 - 1 / gm) * Math.exp(-Math.max(0, st.open - 0.2) / 10); st.h = 0; } }
+      else if (st.phase === "settle2") { st.h += (st.h2t - st.h) * (1 - Math.exp(-dt * sp / 4)); if (st.t > 22) { const h1 = Math.round((st.h1 + ctx.gauss(0.08)) * 10) / 10, h2 = Math.round((st.h2t + ctx.gauss(0.08)) * 10) / 10; table.add({ key: st.gas, gas: T(GAS[st.gas].name), open: st.open, h1, h2, g: h1 / (h1 - h2) }); st.phase = "idle"; st.hEq = st.h2t; } }
+      roH.set(st.h); roP.set(T(stateTxt[st.phase]));
+      draw();
+    });
+    function draw() {
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      // ballon
+      g.fillStyle = "rgba(180,210,240,.35)"; g.strokeStyle = C.ink; g.lineWidth = 2.5;
+      g.beginPath(); g.moveTo(180, 120); g.lineTo(180, 90); g.lineTo(220, 90); g.lineTo(220, 120); g.bezierCurveTo(330, 130, 330, 400, 200, 400); g.bezierCurveTo(70, 400, 70, 130, 180, 120); g.closePath(); g.fill(); g.stroke();
+      // klapan
+      g.fillStyle = st.phase === "open" ? C.bad : C.metal; g.fillRect(186, 60, 28, 30);
+      if (st.phase === "open") for (let k = 0; k < 4; k++) D.arrow(g, 200, 55 - k * 8, 200 + (k - 1.5) * 12, 30 - k * 8, C.bad, 1.6);
+      // nasos trubkasi
+      line(g, [[300, 250], [370, 250], [370, 330]], C.ink, 3); g.fillStyle = "#b03a2e"; g.beginPath(); g.ellipse(370, 355, 18, 26, 0, 0, TAU); g.fill();
+      // manometr
+      line(g, [[90, 250], [40, 250], [40, 300]], C.ink, 3);
+      manometer(g, C, D, 560, 240, st.h, 6, "h, cm");
+      line(g, [[250, 160], [520, 160], [520, 90], [542, 90]], C.ink, 3);
+      D.text(g, ctx.fmt(st.h, 1) + " cm", 640, 245, { size: 20, weight: 700, fam: "mono" });
+      D.text(g, T(GAS[st.gas].name), 120, 440, { size: 14, weight: 700 });
+      D.text(g, "γ = h₁ / (h₁ − h₂)", 600, 420, { size: 16, weight: 700, fam: "mono", color: C.accent, align: "center" });
+    }
+  };
+
+  /* ============ 2. Ryuxardt usuli ============ */
+  M.lab("L02", {
+    title: ["Havoning adiabata ko‘rsatkichini Ryuxardt usuli bilan aniqlash", "Determining the adiabatic index of air by Rüchardt's method", "Определение показателя адиабаты воздуха методом Рюхардта"],
+    aim: ["Gaz «prujinasi»dagi sharcha tebranishlari davrini o‘lchab, γ ni aniqlash.", "Determine γ by measuring the period of a ball oscillating on a gas 'spring'.", "Определить γ, измеряя период колебаний шарика на газовой «пружине»."],
+    virtual: ["Katta idish bo‘yniga silliq shisha nay ulangan, unda sharcha zich sirpanadi. Sharcha tushirilganda u gaz ustida so‘nuvchi tebranadi. «20 ta tebranishni o‘lchash» sekundomer bilan 20 davr vaqtini o‘lchaydi.", "A smooth glass tube is fitted to the neck of a large vessel and a ball slides tightly inside it. Released, the ball oscillates on the gas with damping. Measure 20 oscillations times 20 periods with the stopwatch.", "К горлу большого сосуда присоединена гладкая стеклянная трубка, в которой плотно скользит шарик. Отпущенный шарик совершает затухающие колебания на газе. «Измерить 20 колебаний» засекает время 20 периодов секундомером."],
+    equipment: [["Hajmi V bo‘lgan shisha idish", "Ichki diametri d bo‘lgan aniq kalibrlangan nay", "Po‘lat sharcha (m, d)", "Sekundomer, barometr"], ["Glass vessel of volume V", "Precision bore tube of inner diameter d", "Steel ball (m, d)", "Stopwatch, barometer"], ["Стеклянный сосуд объёмом V", "Прецизионная трубка внутренним диаметром d", "Стальной шарик (m, d)", "Секундомер, барометр"]],
+    theory: [["Sharcha muvozanatdan x ga siljisa, gaz hajmi Sx ga o‘zgaradi. Tebranishlar tez bo‘lgani uchun jarayon adiabatik: dp = −γp·dV/V.", "Qaytaruvchi kuch F = −(γpS²/V)x, ya’ni sharcha garmonik tebranadi va davri T = 2π√(mV/(γpS²)).", "Bundan γ = 4π²mV/(T²pS²), bunda p = p₀ + mg/S — gazdagi muvozanat bosimi."], ["If the ball moves x from equilibrium, the gas volume changes by Sx. The oscillations are fast, so the process is adiabatic: dp = −γp·dV/V.", "The restoring force is F = −(γpS²/V)x, so the ball oscillates harmonically with period T = 2π√(mV/(γpS²)).", "Hence γ = 4π²mV/(T²pS²), where p = p₀ + mg/S is the equilibrium gas pressure."], ["При смещении шарика на x объём газа меняется на Sx. Колебания быстрые, поэтому процесс адиабатный: dp = −γp·dV/V.", "Возвращающая сила F = −(γpS²/V)x, то есть шарик колеблется гармонически с периодом T = 2π√(mV/(γpS²)).", "Отсюда γ = 4π²mV/(T²pS²), где p = p₀ + mg/S — равновесное давление газа."]],
+    formulas: [
+      { tex: "T=2\\pi\\sqrt{\\dfrac{mV}{\\gamma pS^{2}}}", note: ["tebranish davri", "period of oscillation", "период колебаний"] },
+      { tex: "\\gamma=\\dfrac{4\\pi^{2}mV}{T^{2}pS^{2}},\\qquad p=p_0+\\dfrac{mg}{S}", note: ["ishchi formula", "working formula", "рабочая формула"] },
+    ],
+    procedure: [["Idish hajmini va gazni tanlang.", "«Sharchani tushirish» ni bosing.", "«20 ta tebranishni o‘lchash» bilan 20 davr vaqtini oling (5 marta).", "Boshqa hajm bilan takrorlang va γ ni solishtiring."], ["Choose the vessel volume and the gas.", "Press Release ball.", "Use Measure 20 oscillations to time 20 periods (5 times).", "Repeat with another volume and compare γ."], ["Выберите объём сосуда и газ.", "Нажмите «Отпустить шарик».", "Кнопкой «Измерить 20 колебаний» измерьте время 20 периодов (5 раз).", "Повторите с другим объёмом и сравните γ."]],
+    questions: [["Nima uchun jarayonni adiabatik deb hisoblaymiz?", "Davr formulasini keltirib chiqaring.", "Ishqalanish va gaz sizishi natijaga qanday ta’sir qiladi?", "Hajm 2 marta ortsa davr qanday o‘zgaradi?"], ["Why do we treat the process as adiabatic?", "Derive the formula for the period.", "How do friction and gas leakage affect the result?", "How does the period change if the volume doubles?"], ["Почему процесс считают адиабатным?", "Выведите формулу периода.", "Как трение и утечка газа влияют на результат?", "Как изменится период при удвоении объёма?"]],
+    safety: ["Sharchani nayga ehtiyotkorlik bilan tushiring, shisha nayni urib sindirmang.", "Insert the ball carefully so as not to crack the glass tube.", "Опускайте шарик в трубку осторожно, чтобы не разбить стекло."],
+  });
+
+  M.SIMS.L02 = function (ctx) {
+    const T = ctx.T;
+    const GAS = { air: { name: L3(["havo", "air", "воздух"]), g: 1.40 }, ar: { name: L3(["argon", "argon", "аргон"]), g: 1.67 }, co2: { name: L3(["CO₂", "CO₂", "CO₂"]), g: 1.30 } };
+    const m = 0.0166, d = 0.016, Sa = Math.PI * d * d / 4, p0 = 101325, p = p0 + m * 9.81 / Sa;
+    const st = { gas: "air", V: 5e-3, t: 0, A: 0, run: false, timing: 0, tm: 0 };
+    const S = ctx.canvas(800, 460);
+    const period = () => 2 * Math.PI * Math.sqrt(m * st.V / (GAS[st.gas].g * p * Sa * Sa));
+    ctx.select({ id: "gas", label: L3(["Gaz", "Gas", "Газ"]), value: st.gas, options: Object.keys(GAS).map((k) => ({ value: k, label: GAS[k].name })), onChange: (v) => { st.gas = v; st.A = 0; } });
+    ctx.select({ id: "V", label: L3(["Idish hajmi", "Vessel volume", "Объём сосуда"]), value: "5", options: [{ value: "2", label: "2 L" }, { value: "5", label: "5 L" }, { value: "10", label: "10 L" }], onChange: (v) => { st.V = +v * 1e-3; st.A = 0; } });
+    ctx.buttons([
+      { label: L3(["Sharchani tushirish", "Release ball", "Отпустить шарик"]), primary: true, onClick: () => { st.t = 0; st.A = 1; } },
+      { label: L3(["20 ta tebranishni o‘lchash", "Measure 20 oscillations", "Измерить 20 колебаний"]), onClick: () => { if (st.A < 0.3) { st.t = 0; st.A = 1; } st.timing = 20 * period(); st.tm = 0; } },
+    ]);
+    const roT = ctx.readout({ label: L3(["Sekundomer", "Stopwatch", "Секундомер"]), unit: "s", digits: 2 });
+    ctx.readout({ label: L3(["Sharcha", "Ball", "Шарик"]) }).set("m = 16,6 g, d = 16 mm");
+    ctx.note(L3(["Har bir o‘lchashdan oldin sharchani qayta tushiring: tebranishlar so‘nadi.", "Release the ball again before each measurement: the oscillations die away.", "Перед каждым измерением отпускайте шарик снова: колебания затухают."]));
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "gas", label: L3(["Gaz", "Gas", "Газ"]) }, { key: "V", label: "V", unit: "L", digits: 0 }, { key: "t20", label: "t₂₀", unit: "s", digits: 2 }, { key: "T", label: "T", unit: "s", digits: 3 }, { key: "g", label: "γ", digits: 3 }] });
+    ctx.onLang(() => table.rows.forEach((r) => { r.gas = T(GAS[r.key].name); }));
+    ctx.results(() => {
+      const rows = table.rows.filter((r) => r.key === st.gas);
+      if (!rows.length) return [[L3(["Natija", "Result", "Результат"]), "—"]];
+      const gs = rows.map((r) => r.g), mm = ctx.mean(gs);
+      return [[L3(["γ (o‘rtacha)", "γ (mean)", "γ (среднее)"]), ctx.fmt(mm, 3), true], [L3(["Nazariy qiymat", "Theoretical value", "Теоретическое значение"]), ctx.fmt(GAS[st.gas].g, 2)], [L3(["Muvozanat bosimi p", "Equilibrium pressure p", "Равновесное давление p"]), ctx.fmt(p / 1000, 2) + " kPa"]];
+    });
+    ctx.loop((dt) => {
+      st.t += dt;
+      if (st.timing > 0) { st.tm += dt * 4; if (st.tm >= st.timing) { const t20 = st.timing + ctx.gauss(0.08); const Tp = t20 / 20; table.add({ key: st.gas, gas: T(GAS[st.gas].name), V: st.V * 1e3, t20, T: Tp, g: 4 * Math.PI ** 2 * m * st.V / (Tp * Tp * p * Sa * Sa) }); st.tm = st.timing; st.timing = 0; } }
+      roT.set(st.timing > 0 ? st.tm : st.tm);
+      const Tp = period(), x = st.A * Math.exp(-st.t / 25) * Math.cos(TAU * st.t / Tp);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      const sc = Math.cbrt(st.V / 5e-3);
+      g.fillStyle = "rgba(180,210,240,.35)"; g.strokeStyle = C.ink; g.lineWidth = 2.5;
+      const cx = 250, by = 420, R = 95 * sc;
+      g.beginPath(); g.arc(cx, by - R, R, 0, TAU); g.fill(); g.stroke();
+      g.fillStyle = C.surface; g.fillRect(cx - 9, 60, 18, by - 2 * R - 60 + 8); g.strokeRect(cx - 9, 60, 18, by - 2 * R - 60 + 8);
+      const y0 = 160 + x * 60; D.ball(g, cx, y0, 9, "#8c96a3");
+      line(g, [[cx + 20, 160], [cx + 40, 160]], C.muted, 1, [3, 3]);
+      // sekundomer
+      const sx = 600, sy = 160, Rs = 64; g.fillStyle = C.surface; g.beginPath(); g.arc(sx, sy, Rs, 0, TAU); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 3; g.stroke();
+      const a = -Math.PI / 2 + (st.tm % 60) / 60 * TAU; D.arrow(g, sx, sy, sx + (Rs - 14) * Math.cos(a), sy + (Rs - 14) * Math.sin(a), C.bad, 2.4);
+      D.text(g, ctx.fmt(st.tm, 2) + " s", sx, sy + Rs + 28, { size: 18, align: "center", weight: 700, fam: "mono" });
+      D.text(g, "T = 2π√(mV/(γpS²))", 470, 380, { size: 15, weight: 700, fam: "mono", color: C.accent });
+      D.text(g, "V = " + Math.round(st.V * 1e3) + " L, " + T(GAS[st.gas].name), 80, 40, { size: 14, weight: 700 });
+    });
+  };
+
+  /* ============ 3. Havoning ichki ishqalanishi ============ */
+  M.lab("L03", {
+    title: ["Havoning ichki ishqalanish koeffitsiyenti va molekulalarning erkin yugurish yo‘lini aniqlash", "Determining the viscosity of air and the mean free path of molecules", "Определение коэффициента внутреннего трения воздуха и длины свободного пробега молекул"],
+    aim: ["Kapillyar orqali havo oqimi tezligini o‘lchab, Puazeyl formulasi bo‘yicha η ni, so‘ng kinetik nazariya bo‘yicha λ va d ni topish.", "Measure the flow of air through a capillary, find η from Poiseuille's formula and then λ and d from kinetic theory.", "Измерив расход воздуха через капилляр, найти η по формуле Пуазейля, затем λ и d по кинетической теории."],
+    virtual: ["Aspirator (suvli idish) jo‘mragi ochilganda suv oqib chiqadi va idishga kapillyar orqali havo so‘riladi. Manometr bosim farqi Δh ni ko‘rsatadi. V = 200 mL suv oqib chiqqan vaqt t avtomatik o‘lchanadi (animatsiya tezlashtirilgan).", "When the aspirator tap is opened water flows out and air is drawn into the vessel through a capillary. The manometer shows the pressure difference Δh. The time t for V = 200 mL of water to flow out is measured automatically (the animation is accelerated).", "При открытии крана аспиратора вода вытекает, и в сосуд через капилляр засасывается воздух. Манометр показывает разность давлений Δh. Время t вытекания V = 200 мл воды измеряется автоматически (анимация ускорена)."],
+    equipment: [["Aspirator (jo‘mrakli suv idishi)", "Kapillyar: r = 0,30 mm, l = 10 cm", "Suvli manometr", "O‘lchov silindri, sekundomer, termometr, barometr"], ["Aspirator (water vessel with tap)", "Capillary: r = 0.30 mm, l = 10 cm", "Water manometer", "Measuring cylinder, stopwatch, thermometer, barometer"], ["Аспиратор (сосуд с водой и краном)", "Капилляр: r = 0,30 мм, l = 10 см", "Водяной манометр", "Мерный цилиндр, секундомер, термометр, барометр"]],
+    theory: [["Kapillyardagi laminar gaz oqimi uchun Puazeyl formulasi: V = πr⁴Δp·t/(8ηl), Δp = ρ_s gΔh. Undan η = πr⁴ρ_s gΔh·t/(8lV).", "Kinetik nazariya: η = ⅓ρ⟨v⟩λ, demak λ = 3η/(ρ⟨v⟩), bunda ρ = pM/(RT), ⟨v⟩ = √(8RT/(πM)).", "Effektiv diametr: d = √(kT/(√2πλp)). Havo uchun d ≈ 3,7·10⁻¹⁰ m."], ["For laminar gas flow in a capillary Poiseuille's formula gives V = πr⁴Δp·t/(8ηl), Δp = ρ_w gΔh. Hence η = πr⁴ρ_w gΔh·t/(8lV).", "Kinetic theory: η = ⅓ρ⟨v⟩λ, so λ = 3η/(ρ⟨v⟩), where ρ = pM/(RT) and ⟨v⟩ = √(8RT/(πM)).", "Effective diameter: d = √(kT/(√2πλp)). For air d ≈ 3.7·10⁻¹⁰ m."], ["Для ламинарного течения газа в капилляре формула Пуазейля: V = πr⁴Δp·t/(8ηl), Δp = ρв gΔh. Отсюда η = πr⁴ρв gΔh·t/(8lV).", "Кинетическая теория: η = ⅓ρ⟨v⟩λ, значит λ = 3η/(ρ⟨v⟩), где ρ = pM/(RT), ⟨v⟩ = √(8RT/(πM)).", "Эффективный диаметр: d = √(kT/(√2πλp)). Для воздуха d ≈ 3,7·10⁻¹⁰ м."]],
+    formulas: [
+      { tex: "\\eta=\\dfrac{\\pi r^{4}\\rho_s g\\,\\Delta h\\,t}{8\\,l\\,V}", note: ["Puazeyl bo‘yicha qovushqoqlik", "viscosity from Poiseuille", "вязкость по Пуазейлю"] },
+      { tex: "\\lambda=\\dfrac{3\\eta}{\\rho\\langle v\\rangle},\\qquad d=\\sqrt{\\dfrac{kT}{\\sqrt2\\,\\pi\\lambda p}}", note: ["erkin yugurish yo‘li va effektiv diametr", "mean free path and effective diameter", "длина свободного пробега и эффективный диаметр"] },
+    ],
+    procedure: [["Xona haroratini o‘rnating.", "Jo‘mrak ochilishini sozlab Δh ni 6–10 cm qiling.", "«O‘lchashni boshlash» ni bosing: 200 mL suv oqib chiqqan vaqt yoziladi.", "Turli Δh da 4–5 marta takrorlang; η, λ va d natijalar kartasida chiqadi."], ["Set the room temperature.", "Adjust the tap so that Δh is 6–10 cm.", "Press Start measurement: the time for 200 mL to flow out is recorded.", "Repeat 4–5 times at different Δh; η, λ and d appear in the results card."], ["Установите температуру помещения.", "Регулируя кран, установите Δh 6–10 см.", "Нажмите «Начать измерение»: записывается время вытекания 200 мл.", "Повторите 4–5 раз при разных Δh; η, λ и d появятся в карте результатов."]],
+    questions: [["Gazning ichki ishqalanishi qanday mexanizm bilan yuzaga keladi?", "Nima uchun gaz qovushqoqligi bosimga bog‘liq emas?", "Harorat ortsa havo qovushqoqligi qanday o‘zgaradi?", "Oqim laminar ekanini qanday tekshirish mumkin?"], ["What mechanism produces internal friction in a gas?", "Why does gas viscosity not depend on pressure?", "How does the viscosity of air change with temperature?", "How can you check that the flow is laminar?"], ["Каков механизм внутреннего трения в газе?", "Почему вязкость газа не зависит от давления?", "Как меняется вязкость воздуха с ростом температуры?", "Как проверить, что течение ламинарно?"]],
+    safety: ["Suv to‘kilib ketmasligi uchun o‘lchov silindrini jo‘mrak ostiga to‘g‘ri qo‘ying.", "Place the measuring cylinder correctly under the tap so that no water is spilled.", "Правильно ставьте мерный цилиндр под кран, чтобы не пролить воду."],
+  });
+
+  M.SIMS.L03 = function (ctx) {
+    const r = 3e-4, l = 0.1, V = 2e-4, rho_w = 1000, Mair = 0.029, R = 8.314, k = 1.380649e-23, p = 100500;
+    const etaAir = (Tk) => 1.716e-5 * Math.pow(Tk / 273.15, 1.5) * (273.15 + 110.4) / (Tk + 110.4);
+    const st = { tc: 22, open: 0.5, dh: 0, run: false, tm: 0, ttot: 0, drained: 0 };
+    const S = ctx.canvas(800, 460);
+    ctx.slider({ id: "tc", label: L3(["Xona harorati", "Room temperature", "Температура помещения"]), min: 16, max: 32, step: 1, value: 22, unit: "°C", digits: 0, onInput: (v) => { st.tc = v; } });
+    ctx.slider({ id: "open", label: L3(["Jo‘mrak ochilishi", "Tap opening", "Открытие крана"]), min: 0.2, max: 1, step: 0.05, value: 0.5, digits: 2, onInput: (v) => { st.open = v; } });
+    ctx.buttons([{ label: L3(["O‘lchashni boshlash", "Start measurement", "Начать измерение"]), primary: true, onClick: () => { st.run = true; st.tm = 0; st.drained = 0; } }]);
+    const roH = ctx.readout({ label: "Δh", unit: "cm", digits: 1 });
+    const roT = ctx.readout({ label: L3(["Sekundomer", "Stopwatch", "Секундомер"]), unit: "s", digits: 1 });
+    const roV = ctx.readout({ label: L3(["Oqib chiqqan suv", "Water drained", "Вытекло воды"]), unit: "mL", digits: 0 });
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "tc", label: "t", unit: "°C", digits: 0 }, { key: "dh", label: "Δh", unit: "cm", digits: 1 }, { key: "t", label: "τ", unit: "s", digits: 1 }, { key: "eta", label: "η·10⁵", unit: "Pa·s", digits: 3 }] });
+    ctx.results(() => {
+      if (!table.rows.length) return [[L3(["Natija", "Result", "Результат"]), "—"]];
+      const eta = ctx.mean(table.rows.map((x) => x.eta)) * 1e-5, Tk = 273.15 + ctx.mean(table.rows.map((x) => x.tc));
+      const rho = p * Mair / (R * Tk), vm = Math.sqrt(8 * R * Tk / (Math.PI * Mair)), lam = 3 * eta / (rho * vm), d = Math.sqrt(k * Tk / (Math.SQRT2 * Math.PI * lam * p));
+      return [[L3(["Qovushqoqlik η", "Viscosity η", "Вязкость η"]), ctx.fmt(eta * 1e5, 3) + "·10⁻⁵ Pa·s", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), ctx.fmt(etaAir(Tk) * 1e5, 3) + "·10⁻⁵ Pa·s"], [L3(["Erkin yugurish yo‘li λ", "Mean free path λ", "Длина свободного пробега λ"]), ctx.fmt(lam * 1e8, 2) + "·10⁻⁸ m", true], [L3(["Effektiv diametr d", "Effective diameter d", "Эффективный диаметр d"]), ctx.fmt(d * 1e10, 2) + "·10⁻¹⁰ m"]];
+    });
+    ctx.loop((dt) => {
+      const tgt = st.run ? 3 + 9 * st.open : 0; st.dh += (tgt - st.dh) * (1 - Math.exp(-dt * 3));
+      const Tk = 273.15 + st.tc, eta = etaAir(Tk);
+      if (st.run && st.dh > 0.5) {
+        const sp = 20, q = Math.PI * r ** 4 * rho_w * 9.81 * st.dh / 100 / (8 * eta * l);
+        st.tm += dt * sp; st.drained += q * dt * sp;
+        if (st.drained >= V) { const dhRead = Math.round(st.dh * 10) / 10; const tt = V / q * (1 + ctx.gauss(0.004)) + ctx.gauss(0.2); const e = Math.PI * r ** 4 * rho_w * 9.81 * dhRead / 100 * tt / (8 * l * V); table.add({ tc: st.tc, dh: dhRead, t: tt, eta: e * 1e5 }); st.run = false; st.ttot = tt; st.tm = tt; }
+      }
+      roH.set(st.dh); roT.set(st.tm); roV.set(Math.min(V, st.drained) * 1e6);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      // aspirator
+      const lvl = 1 - Math.min(1, st.drained / V) * 0.35;
+      g.fillStyle = "rgba(70,140,230,.35)"; g.fillRect(200, 120 + 220 * (1 - lvl), 160, 220 * lvl); g.strokeStyle = C.ink; g.lineWidth = 2.5; g.strokeRect(200, 120, 160, 220);
+      // kapillyar
+      line(g, [[280, 120], [280, 80], [120, 80]], C.ink, 2); g.fillStyle = C.metal; g.fillRect(110, 74, 10, 12); D.text(g, APP.T(L3(["kapillyar", "capillary", "капилляр"])), 60, 70, { size: 12, color: C.muted });
+      // jo‘mrak va oqim
+      line(g, [[360, 320], [400, 320]], C.ink, 3); g.fillStyle = C.metal; g.fillRect(398, 312, 14, 16);
+      if (st.run) { g.strokeStyle = "rgba(70,140,230,.8)"; g.lineWidth = 2 + 2 * st.open; g.beginPath(); g.moveTo(412, 322); g.quadraticCurveTo(425, 340, 428, 400); g.stroke(); }
+      g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(410, 360, 40, 70); g.fillStyle = "rgba(70,140,230,.45)"; const fv = Math.min(1, st.drained / V); g.fillRect(411, 430 - 68 * fv, 38, 68 * fv);
+      // havo pufakchalari
+      if (st.run) for (let kk = 0; kk < 5; kk++) { const yy = 330 - ((st.tm * 6 + kk * 40) % 200); g.strokeStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc(280 + 4 * Math.sin(yy), yy, 3, 0, TAU); g.stroke(); }
+      manometer(g, C, D, 600, 230, st.dh, 10, "Δh, cm");
+      line(g, [[360, 140], [570, 140], [570, 80], [582, 80]], C.ink, 2);
+      D.text(g, "η = πr⁴ρgΔh·t / (8lV)", 470, 420, { size: 14, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+
+  /* ============ 4. Efirning kritik holati ============ */
+  M.lab("L04", {
+    title: ["Efirning kritik haroratini aniqlash. Kritik nuqtada suyuqlik–gaz fazaviy o‘tishi", "Determining the critical temperature of ether. The liquid–gas transition at the critical point", "Определение критической температуры эфира. Фазовый переход жидкость–газ в критической точке"],
+    aim: ["Kritik holatga yaqinlashganda suyuqlik va bug‘ farqining yo‘qolishini kuzatish, kritik haroratni o‘lchash va Van-der-Vaals doimiylarini baholash.", "Watch the difference between liquid and vapour disappear near the critical state, measure the critical temperature and estimate the van der Waals constants.", "Наблюдать исчезновение различия жидкости и пара вблизи критического состояния, измерить критическую температуру и оценить постоянные Ван-дер-Ваальса."],
+    virtual: ["Payvandlangan shisha ampulada etil efiri (dietil efir) va uning to‘yingan bug‘i bor; ampula kritik zichlikka yaqin to‘ldirilgan. Elektr pech uni sekin isitadi yoki sovitadi. Isitishda menisk yo‘qolgan, sovitishda qayta paydo bo‘lgan haroratni qayd qiling. Termometr pech haroratidan biroz orqada qoladi.", "A sealed glass ampoule holds diethyl ether and its saturated vapour, filled close to the critical density. An electric furnace heats or cools it slowly. Record the temperature at which the meniscus vanishes on heating and reappears on cooling. The thermometer lags slightly behind the furnace.", "Запаянная стеклянная ампула содержит диэтиловый эфир и его насыщенный пар; заполнение близко к критической плотности. Электропечь медленно нагревает или охлаждает её. Отметьте температуру исчезновения мениска при нагревании и его появления при охлаждении. Термометр немного отстаёт от печи."],
+    equipment: [["Efirli payvandlangan ampula", "Shisha oynali elektr pech", "Termometr (0–250 °C)", "Reostat"], ["Sealed ampoule with ether", "Electric furnace with a glass window", "Thermometer (0–250 °C)", "Rheostat"], ["Запаянная ампула с эфиром", "Электропечь со стеклянным окном", "Термометр (0–250 °C)", "Реостат"]],
+    theory: [["Harorat ortgan sari suyuqlik zichligi kamayadi, to‘yingan bug‘ zichligi esa ortadi; kritik haroratda ular tenglashadi va menisk yo‘qoladi. Efir uchun T_k = 193,6 °C, p_k = 3,64 MPa.", "Kritik nuqta yaqinida zichlik fluktuatsiyalari katta bo‘lib, modda yorug‘likni kuchli sochadi — kritik opalessensiya.", "Kritik parametrlardan Van-der-Vaals doimiylari: b = RT_k/(8p_k), a = 27R²T_k²/(64p_k)."], ["As temperature rises the liquid's density falls and the saturated vapour's rises; at the critical temperature they become equal and the meniscus vanishes. For ether T_c = 193.6 °C, p_c = 3.64 MPa.", "Near the critical point density fluctuations are large and the substance scatters light strongly: critical opalescence.", "From the critical parameters the van der Waals constants are b = RT_c/(8p_c), a = 27R²T_c²/(64p_c)."], ["С ростом температуры плотность жидкости уменьшается, а насыщенного пара растёт; при критической температуре они сравниваются, и мениск исчезает. Для эфира T_к = 193,6 °C, p_к = 3,64 МПа.", "Вблизи критической точки флуктуации плотности велики, вещество сильно рассеивает свет — критическая опалесценция.", "По критическим параметрам постоянные Ван-дер-Ваальса: b = RT_к/(8p_к), a = 27R²T_к²/(64p_к)."]],
+    formulas: [
+      { tex: "T_k=\\dfrac{T_1+T_2}{2}", note: ["T₁ — isitishda, T₂ — sovitishda", "T₁ on heating, T₂ on cooling", "T₁ при нагревании, T₂ при охлаждении"] },
+      { tex: "b=\\dfrac{RT_k}{8p_k},\\qquad a=\\dfrac{27R^{2}T_k^{2}}{64p_k}", note: ["Van-der-Vaals doimiylari", "van der Waals constants", "постоянные Ван-дер-Ваальса"] },
+    ],
+    procedure: [["Isitish tezligini ≈ 2 K/min qilib «Isitish» ni bosing.", "Menisk xiralashib yo‘qolgan lahzada «Menisk yo‘qoldi» ni bosing.", "So‘ng «Sovitish» ni bosing va menisk qayta paydo bo‘lganda «Menisk paydo bo‘ldi» ni bosing.", "Tajribani 2–3 marta takrorlang, katta tezlikda ham sinab ko‘ring."], ["Set the heating rate to ≈ 2 K/min and press Heat.", "Press Meniscus vanished at the moment the meniscus blurs and disappears.", "Then press Cool and press Meniscus appeared when it returns.", "Repeat 2–3 times, and also try a high rate."], ["Установите скорость нагрева ≈ 2 К/мин и нажмите «Нагрев».", "В момент размытия и исчезновения мениска нажмите «Мениск исчез».", "Затем нажмите «Охлаждение» и при появлении мениска — «Мениск появился».", "Повторите 2–3 раза, попробуйте и большую скорость."]],
+    questions: [["Kritik holat nima? Kritik haroratdan yuqorida gazni suyultirish mumkinmi?", "Nima uchun isitish va sovitishda qayd qilingan haroratlar farq qiladi?", "Kritik opalessensiya nima?", "Efir uchun a va b ni hisoblang."], ["What is the critical state? Can a gas be liquefied above the critical temperature?", "Why do the temperatures recorded on heating and cooling differ?", "What is critical opalescence?", "Calculate a and b for ether."], ["Что такое критическое состояние? Можно ли сжижить газ выше критической температуры?", "Почему температуры при нагревании и охлаждении различаются?", "Что такое критическая опалесценция?", "Рассчитайте a и b для эфира."]],
+    safety: ["Ampulada bosim 3–4 MPa ga yetadi: faqat himoya oynasi orqali kuzating, ampulani pechdan olib chiqmang. Efir oson alangalanadi.", "The pressure in the ampoule reaches 3–4 MPa: watch only through the protective window and never take the ampoule out of the furnace. Ether is highly flammable.", "Давление в ампуле достигает 3–4 МПа: наблюдайте только через защитное стекло, не вынимайте ампулу из печи. Эфир легко воспламеняется."],
+  });
+
+  M.SIMS.L04 = function (ctx) {
+    const Tc = 466.7, rc = 265;
+    const dens = (T) => { const tau = Math.max(0, 1 - T / Tc); if (tau === 0) return [rc, rc]; const s = 1.95 * Math.pow(tau, 0.34), b = 0.75 * tau; return [rc * (1 + b + s), Math.max(1.5, rc * (1 + b - s))]; };
+    const st = { T: 293, Tth: 293, rate: 2, mode: 0, rec: [] };
+    const S = ctx.canvas(800, 460);
+    ctx.slider({ id: "rate", label: L3(["Isitish/sovitish tezligi", "Heating/cooling rate", "Скорость нагрева/охлаждения"]), min: 0.5, max: 10, step: 0.5, value: 2, unit: "K/min", digits: 1, onInput: (v) => { st.rate = v; } });
+    ctx.buttons([
+      { label: L3(["Isitish", "Heat", "Нагрев"]), primary: true, onClick: () => { st.mode = 1; if (st.T < 440) st.T = st.Tth = 440; } },
+      { label: L3(["Sovitish", "Cool", "Охлаждение"]), onClick: () => { st.mode = -1; } },
+    ]);
+    ctx.buttons([
+      { label: L3(["Menisk yo‘qoldi", "Meniscus vanished", "Мениск исчез"]), onClick: () => table.add({ ev: T(L3(["yo‘qoldi (isitish)", "vanished (heating)", "исчез (нагрев)"])), k: 1, rate: st.rate, t: Math.round((st.Tth - 273.15) * 10) / 10 }) },
+      { label: L3(["Menisk paydo bo‘ldi", "Meniscus appeared", "Мениск появился"]), onClick: () => table.add({ ev: T(L3(["paydo bo‘ldi (sovitish)", "appeared (cooling)", "появился (охлаждение)"])), k: -1, rate: st.rate, t: Math.round((st.Tth - 273.15) * 10) / 10 }) },
+    ]);
+    const T = ctx.T;
+    const roT = ctx.readout({ label: L3(["Termometr", "Thermometer", "Термометр"]), unit: "°C", digits: 1 });
+    ctx.note(L3(["Tezlashtirish uchun isitish 167 °C dan boshlanadi. Kritik nuqta atrofida sekin isiting.", "To save time heating starts from 167 °C. Heat slowly near the critical point.", "Для ускорения нагрев начинается со 167 °C. Вблизи критической точки нагревайте медленно."]));
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "ev", label: L3(["Hodisa", "Event", "Событие"]) }, { key: "rate", label: "v", unit: "K/min", digits: 1 }, { key: "t", label: "t", unit: "°C", digits: 1 }] });
+    ctx.results(() => {
+      const up = table.rows.filter((r) => r.k === 1).map((r) => r.t), dn = table.rows.filter((r) => r.k === -1).map((r) => r.t);
+      if (!up.length || !dn.length) return [[L3(["Natija", "Result", "Результат"]), L3(["ikkala hodisani qayd qiling", "record both events", "отметьте оба события"])]];
+      const tc = (ctx.mean(up) + ctx.mean(dn)) / 2, Tk = tc + 273.15, pc = 3.64e6, R = 8.314;
+      return [[L3(["Kritik harorat", "Critical temperature", "Критическая температура"]), ctx.fmt(tc, 1) + " °C", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), "193,6 °C"], ["b = RT_k/(8p_k)", ctx.fmt(R * Tk / (8 * pc) * 1e5, 2) + "·10⁻⁵ m³/mol"], ["a = 27R²T_k²/(64p_k)", ctx.fmt(27 * R * R * Tk * Tk / (64 * pc), 2) + " Pa·m⁶/mol²"]];
+    });
+    ctx.loop((dt) => {
+      const sp = 20; // vaqt tezlashtirilgan
+      st.T += st.mode * st.rate / 60 * dt * sp; st.T = Math.max(293, Math.min(485, st.T));
+      st.Tth += (st.T - st.Tth) * (1 - Math.exp(-dt * sp / 25));
+      roT.set(st.Tth - 273.15 + 0.05 * Math.sin(Date.now() / 700));
+      const [rl, rv] = dens(st.T), frac = rl > rv + 1 ? (rc - rv) / (rl - rv) : 0.5, contrast = Math.min(1, (rl - rv) / 80);
+      const opal = Math.exp(-Math.abs(st.T - Tc) / 1.6);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      // pech
+      g.fillStyle = C.dark ? "#3a2a22" : "#c9b8a6"; D.rrect(g, 150, 50, 260, 380, 18); g.fill();
+      g.fillStyle = C.dark ? "#141c2e" : "#eef3fa"; g.fillRect(205, 90, 150, 300);
+      for (let k = 0; k < 8; k++) { g.strokeStyle = `rgba(230,90,30,${0.25 + 0.5 * (st.T - 293) / 190})`; g.lineWidth = 3; line(g, [[165, 80 + k * 42], [190, 80 + k * 42]], g.strokeStyle, 3); line(g, [[370, 80 + k * 42], [395, 80 + k * 42]], g.strokeStyle, 3); }
+      // ampula
+      const ax = 255, aw = 50, ay = 130, ah = 220, ym = ay + ah * (1 - frac);
+      g.save(); g.beginPath(); D.rrect(g, ax, ay, aw, ah, 22); g.clip();
+      const vapA = Math.min(0.85, rv / rc * 0.55), liqA = Math.min(0.85, rl / 900);
+      g.fillStyle = `rgba(150,190,240,${vapA})`; g.fillRect(ax, ay, aw, ym - ay);
+      g.fillStyle = `rgba(90,140,220,${liqA})`; g.fillRect(ax, ym, aw, ay + ah - ym);
+      if (contrast < 1) { const grd = g.createLinearGradient(0, ym - 40 * (1 - contrast), 0, ym + 40 * (1 - contrast)); grd.addColorStop(0, `rgba(150,190,240,${vapA})`); grd.addColorStop(1, `rgba(90,140,220,${liqA})`); g.fillStyle = grd; g.fillRect(ax, ym - 40 * (1 - contrast), aw, 80 * (1 - contrast)); }
+      if (opal > 0.02) { g.fillStyle = `rgba(235,225,200,${0.85 * opal})`; g.fillRect(ax, ay, aw, ah); }
+      g.restore();
+      g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); D.rrect(g, ax, ay, aw, ah, 22); g.stroke();
+      if (contrast > 0.08) { g.strokeStyle = `rgba(20,40,90,${contrast})`; g.lineWidth = 2; g.beginPath(); g.moveTo(ax + 2, ym - 4); g.quadraticCurveTo(ax + aw / 2, ym + 4, ax + aw - 2, ym - 4); g.stroke(); }
+      // termometr
+      const tx0 = 330, ty0 = 120, th = 260; g.fillStyle = C.surface; g.fillRect(tx0 - 5, ty0, 10, th); g.strokeStyle = C.ink; g.lineWidth = 1; g.strokeRect(tx0 - 5, ty0, 10, th);
+      const yT = ty0 + th - (st.Tth - 273.15) / 250 * th; g.fillStyle = C.bad; g.fillRect(tx0 - 2, yT, 4, ty0 + th - yT);
+      D.text(g, ctx.fmt(st.Tth - 273.15, 1) + " °C", 520, 140, { size: 22, weight: 700, fam: "mono" });
+      D.text(g, (st.mode > 0 ? "↑ " : st.mode < 0 ? "↓ " : "") + ctx.fmt(st.rate, 1) + " K/min", 520, 170, { size: 14, color: C.muted });
+      // zichliklar grafigi
+      const ox = 470, oy = 420, gw = 280, gh = 200;
+      line(g, [[ox, oy], [ox + gw, oy]], C.ink, 1.2); line(g, [[ox, oy], [ox, oy - gh]], C.ink, 1.2);
+      const pl = [], pv = []; for (let i = 0; i <= 80; i++) { const TT = 293 + (Tc - 293) * i / 80; const [a, b] = dens(TT); pl.push([ox + i / 80 * gw * 0.9, oy - a / 750 * gh]); pv.push([ox + i / 80 * gw * 0.9, oy - b / 750 * gh]); }
+      line(g, pl, C.accent, 2); line(g, pv, C.signal, 2);
+      const xn = ox + Math.min(1, (st.T - 293) / (Tc - 293)) * gw * 0.9; g.fillStyle = C.bad; g.beginPath(); g.arc(xn, oy - rl / 750 * gh, 4, 0, TAU); g.fill(); g.beginPath(); g.arc(xn, oy - rv / 750 * gh, 4, 0, TAU); g.fill();
+      D.text(g, "ρ", ox - 14, oy - gh + 6, { weight: 700 }); D.text(g, "T", ox + gw - 6, oy + 18, { weight: 700 });
+      D.text(g, "K", ox + gw * 0.9 + 4, oy - rc / 750 * gh - 6, { size: 13, weight: 700, color: C.bad });
+    });
+  };
+
+  /* ============ 5. Stoks usuli ============ */
+  M.lab("L05", {
+    title: ["Suyuqlik ichki ishqalanish koeffitsiyentini Stoks usuli bilan aniqlash", "Determining the viscosity of a liquid by the Stokes method", "Определение коэффициента внутреннего трения жидкости методом Стокса"],
+    aim: ["Sharchalarning qovushoq suyuqlikda tekis tushish tezligini o‘lchab, η ni aniqlash va uning haroratga bog‘liqligini kuzatish.", "Measure the terminal speed of balls falling in a viscous liquid, find η and observe its temperature dependence.", "Измерив скорость равномерного падения шариков в вязкой жидкости, определить η и проследить его зависимость от температуры."],
+    virtual: ["Baland silindrda glitserin yoki kanakunjut moyi bor. Sharchani tanlab «Tashlash» ni bosing: u yuqori belgidan (tezligi barqarorlashgan joydan) pastki belgigacha o‘tgan vaqt avtomatik o‘lchanadi.", "A tall cylinder holds glycerol or castor oil. Choose a ball and press Drop: the time from the upper mark (where its speed is already steady) to the lower mark is measured automatically.", "В высоком цилиндре глицерин или касторовое масло. Выберите шарик и нажмите «Бросить»: время прохождения от верхней метки (где скорость уже установилась) до нижней измеряется автоматически."],
+    equipment: [["Suyuqlikli shisha silindr, ikki halqa-belgi (l = 20 cm)", "Po‘lat va qo‘rg‘oshin sharchalar", "Mikrometr, sekundomer, termometr"], ["Glass cylinder with liquid, two ring marks (l = 20 cm)", "Steel and lead balls", "Micrometer, stopwatch, thermometer"], ["Стеклянный цилиндр с жидкостью, две кольцевые метки (l = 20 см)", "Стальные и свинцовые шарики", "Микрометр, секундомер, термометр"]],
+    theory: [["Sharchaga og‘irlik, Arximed va Stoks kuchlari ta’sir qiladi; tekis harakatda ular muvozanatlashadi: (4/3)πr³(ρ − ρ_s)g = 6πηrv.", "Bundan η = 2r²g(ρ − ρ_s)/(9v), v = l/t. Usul Re = ρ_s v·2r/η ≪ 1 bo‘lganda to‘g‘ri.", "Suyuqliklar qovushqoqligi harorat ortishi bilan tez kamayadi: η = A·e^(b/T)."], ["Gravity, buoyancy and Stokes drag act on the ball; in uniform motion they balance: (4/3)πr³(ρ − ρ_l)g = 6πηrv.", "Hence η = 2r²g(ρ − ρ_l)/(9v), v = l/t. The method is valid when Re = ρ_l v·2r/η ≪ 1.", "The viscosity of liquids falls rapidly with temperature: η = A·e^(b/T)."], ["На шарик действуют сила тяжести, сила Архимеда и сила Стокса; при равномерном движении они уравновешены: (4/3)πr³(ρ − ρж)g = 6πηrv.", "Отсюда η = 2r²g(ρ − ρж)/(9v), v = l/t. Метод справедлив при Re = ρж v·2r/η ≪ 1.", "Вязкость жидкостей быстро уменьшается с ростом температуры: η = A·e^(b/T)."]],
+    formulas: [
+      { tex: "\\eta=\\dfrac{2r^{2}g(\\rho-\\rho_s)}{9v},\\qquad v=\\dfrac{l}{t}", note: ["ishchi formula", "working formula", "рабочая формула"] },
+      { tex: "Re=\\dfrac{\\rho_s v\\,2r}{\\eta}\\ll 1", note: ["Stoks qonuni sharti", "condition for Stokes' law", "условие закона Стокса"] },
+    ],
+    procedure: [["Suyuqlik va haroratni tanlang.", "Sharchani tanlab «Tashlash» ni bosing; har bir sharcha uchun 3 marta.", "Jadvaldan η ni hisoblang, Re ni tekshiring.", "Haroratni o‘zgartirib η(T) ni kuzating."], ["Choose the liquid and temperature.", "Choose a ball and press Drop; three times per ball.", "Compute η from the table and check Re.", "Change the temperature and observe η(T)."], ["Выберите жидкость и температуру.", "Выберите шарик и нажмите «Бросить»; по 3 раза для каждого.", "Вычислите η по таблице и проверьте Re.", "Меняя температуру, проследите η(T)."]],
+    questions: [["Qaysi kuchlar sharchaga ta’sir qiladi?", "Nima uchun yuqori belgi sirtdan pastroqda?", "Idish devorlari natijaga qanday ta’sir qiladi?", "Nima uchun suyuqlik qovushqoqligi harorat bilan kamayadi?"], ["Which forces act on the ball?", "Why is the upper mark below the surface?", "How do the vessel walls affect the result?", "Why does a liquid's viscosity fall with temperature?"], ["Какие силы действуют на шарик?", "Почему верхняя метка ниже поверхности?", "Как стенки сосуда влияют на результат?", "Почему вязкость жидкости уменьшается с температурой?"]],
+    safety: ["Sharchalarni pinset bilan oling; to‘kilgan glitserinni darhol arting — sirpanchiq.", "Handle the balls with tweezers; wipe up spilled glycerol at once, it is slippery.", "Берите шарики пинцетом; пролитый глицерин сразу вытирайте — скользко."],
+  });
+
+  M.SIMS.L05 = function (ctx) {
+    const T = ctx.T;
+    const LQ = { gl: { name: L3(["glitserin", "glycerol", "глицерин"]), rho: 1260, e20: 1.41, b: 7200, col: "rgba(240,230,170,.55)" }, ri: { name: L3(["kanakunjut moyi", "castor oil", "касторовое масло"]), rho: 961, e20: 0.99, b: 6000, col: "rgba(240,200,110,.5)" } };
+    const BALL = { s2: { name: L3(["po‘lat, d = 2 mm", "steel, d = 2 mm", "сталь, d = 2 мм"]), d: 2e-3, rho: 7800, col: "#8c96a3" }, s3: { name: L3(["po‘lat, d = 3 mm", "steel, d = 3 mm", "сталь, d = 3 мм"]), d: 3e-3, rho: 7800, col: "#8c96a3" }, s4: { name: L3(["po‘lat, d = 4 mm", "steel, d = 4 mm", "сталь, d = 4 мм"]), d: 4e-3, rho: 7800, col: "#8c96a3" }, p2: { name: L3(["qo‘rg‘oshin, d = 2 mm", "lead, d = 2 mm", "свинец, d = 2 мм"]), d: 2e-3, rho: 11340, col: "#5d6470" }, p3: { name: L3(["qo‘rg‘oshin, d = 3 mm", "lead, d = 3 mm", "свинец, d = 3 мм"]), d: 3e-3, rho: 11340, col: "#5d6470" } };
+    const st = { lq: "gl", ball: "s2", tc: 20, y: -1, v: 0, t: 0, tm: 0, timing: false };
+    const lmarks = 0.2, S = ctx.canvas(800, 460);
+    const eta = () => LQ[st.lq].e20 * Math.exp(LQ[st.lq].b * (1 / (273.15 + st.tc) - 1 / 293.15));
+    const vterm = () => { const B = BALL[st.ball], L = LQ[st.lq]; return 2 * (B.d / 2) ** 2 * 9.81 * (B.rho - L.rho) / (9 * eta()); };
+    ctx.select({ id: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]), value: st.lq, options: Object.keys(LQ).map((k) => ({ value: k, label: LQ[k].name })), onChange: (v) => { st.lq = v; } });
+    ctx.select({ id: "ball", label: L3(["Sharcha", "Ball", "Шарик"]), value: st.ball, options: Object.keys(BALL).map((k) => ({ value: k, label: BALL[k].name })), onChange: (v) => { st.ball = v; } });
+    ctx.slider({ id: "tc", label: L3(["Harorat", "Temperature", "Температура"]), min: 15, max: 30, step: 1, value: 20, unit: "°C", digits: 0, onInput: (v) => { st.tc = v; } });
+    ctx.buttons([{ label: L3(["Tashlash", "Drop", "Бросить"]), primary: true, onClick: () => { st.y = 0; st.v = 0; st.tm = 0; st.timing = false; } }]);
+    const roT = ctx.readout({ label: L3(["Sekundomer", "Stopwatch", "Секундомер"]), unit: "s", digits: 2 });
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]) }, { key: "tc", label: "t", unit: "°C", digits: 0 }, { key: "d", label: "d", unit: "mm", digits: 0 }, { key: "t", label: "τ", unit: "s", digits: 2 }, { key: "eta", label: "η", unit: "Pa·s", digits: 3 }, { key: "re", label: "Re", digits: 3 }] });
+    ctx.onLang(() => table.rows.forEach((r) => { r.lq = T(LQ[r.key].name); }));
+    const chart = ctx.chart({ x: { label: "t", unit: "°C" }, y: { label: "η", unit: "Pa·s" }, fit: "none", xmin: 15, xmax: 30 });
+    table.onChange = () => chart.set([{ label: T(LQ[st.lq].name), points: table.rows.filter((r) => r.key === st.lq).map((r) => [r.tc, r.eta]), kind: "dots", color: "signal" }]);
+    ctx.results(() => {
+      const rows = table.rows.filter((r) => r.key === st.lq && r.tc === st.tc);
+      if (!rows.length) return [[L3(["Natija", "Result", "Результат"]), "—"]];
+      return [[L3(["η (o‘rtacha, shu haroratda)", "η (mean at this temperature)", "η (среднее при этой температуре)"]), ctx.fmt(ctx.mean(rows.map((r) => r.eta)), 3) + " Pa·s", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), ctx.fmt(eta(), 3) + " Pa·s"], [L3(["Reynolds soni", "Reynolds number", "Число Рейнольдса"]), ctx.fmt(ctx.mean(rows.map((r) => r.re)), 3) + " ≪ 1"]];
+    });
+    ctx.loop((dt) => {
+      const B = BALL[st.ball], L = LQ[st.lq], vt = vterm(), H = 0.42, ytop = 0.08;
+      if (st.y >= 0 && st.y < H) {
+        const tauv = vt / 9.81 * 5; st.v += (vt - st.v) * (1 - Math.exp(-dt / Math.max(tauv, 1e-3)));
+        const sp = Math.max(1, Math.min(8, 0.6 / (vt * 2))); st.y += st.v * dt * sp;
+        if (st.y >= ytop && !st.timing && st.tm === 0) st.timing = true;
+        if (st.timing) st.tm += dt * sp;
+        if (st.timing && st.y >= ytop + lmarks) { st.timing = false; const tt = lmarks / vt * (1 + ctx.gauss(0.006)) + ctx.gauss(0.03); const v = lmarks / tt, e = 2 * (B.d / 2) ** 2 * 9.81 * (B.rho - L.rho) / (9 * v); table.add({ key: st.lq, lq: T(L.name), tc: st.tc, d: B.d * 1e3, t: tt, eta: e, re: L.rho * v * B.d / e }); st.tm = tt; }
+      }
+      roT.set(st.tm);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      const cx = 300, top = 30, hgt = 400, pxm = hgt / 0.45;
+      g.fillStyle = L.col; g.fillRect(cx - 50, top + 10, 100, hgt - 10); g.strokeStyle = C.ink; g.lineWidth = 2.5; g.strokeRect(cx - 50, top, 100, hgt);
+      [0.08, 0.28].forEach((yy, i) => { const Y = top + 10 + yy * pxm; line(g, [[cx - 56, Y], [cx + 56, Y]], C.bad, 2); D.text(g, i ? "B" : "A", cx + 64, Y + 5, { size: 15, weight: 700, color: C.bad }); });
+      if (st.y >= 0) D.ball(g, cx, top + 10 + Math.min(st.y, 0.44) * pxm, Math.max(3, B.d * 1e3 * 1.6), B.col);
+      D.text(g, "l = 20 cm", cx + 80, top + 10 + 0.18 * pxm, { size: 13, color: C.muted });
+      D.text(g, T(L.name) + ", " + st.tc + " °C", 470, 80, { size: 15, weight: 700 });
+      D.text(g, ctx.fmt(st.tm, 2) + " s", 470, 130, { size: 26, weight: 700, fam: "mono" });
+      D.text(g, "η = 2r²g(ρ − ρₛ) / 9v", 470, 190, { size: 15, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+})(window.MOL);
+
+/* ==== Lab06_10.js ==== */
+/* Molekulyar fizika — laboratoriya ishlari 6–10 */
+(function (M) {
+  const L3 = M.L3, TAU = Math.PI * 2, line = M.labLine;
+
+  /* ============ 6. Kapillyar viskozimetr ============ */
+  M.lab("L06", {
+    title: ["Suyuqlik qovushqoqligini kapillyar viskozimetr (Ostvald) yordamida aniqlash", "Determining the viscosity of a liquid with a capillary (Ostwald) viscometer", "Определение вязкости жидкости капиллярным вискозиметром (Оствальда)"],
+    aim: ["Suyuqlik qovushqoqligini suvga nisbatan o‘lchash va uning haroratga bog‘liqligini o‘rganish.", "Measure the viscosity of liquids relative to water and study its temperature dependence.", "Измерить вязкость жидкостей относительно воды и изучить её зависимость от температуры."],
+    virtual: ["Termostatdagi Ostvald viskozimetrida suyuqlik yuqori belgidan pastki belgigacha oqib tushish vaqti o‘lchanadi. Avval suv, so‘ng tekshiriladigan suyuqlik uchun bir xil haroratda o‘lchang.", "In an Ostwald viscometer inside a thermostat, the time for the liquid to flow from the upper to the lower mark is measured. Measure water first, then the test liquid, at the same temperature.", "В вискозиметре Оствальда в термостате измеряется время протекания жидкости от верхней до нижней метки. Сначала измерьте воду, затем исследуемую жидкость при той же температуре."],
+    equipment: [["Ostvald viskozimetri", "Suvli termostat", "Sekundomer, rezina nok", "Distillangan suv va tekshiriladigan suyuqliklar"], ["Ostwald viscometer", "Water thermostat", "Stopwatch, rubber bulb", "Distilled water and test liquids"], ["Вискозиметр Оствальда", "Водяной термостат", "Секундомер, резиновая груша", "Дистиллированная вода и исследуемые жидкости"]],
+    theory: [["Puazeyl formulasiga ko‘ra kapillyardan o‘tgan hajm V = πr⁴Δp·t/(8ηl). Bir xil hajm uchun oqish vaqti t ~ η/ρ.", "Shuning uchun bir asbobda suv (η₀, ρ₀, t₀) bilan solishtirib: η = η₀·ρt/(ρ₀t₀). Asbob doimiylarini bilish shart emas.", "Suyuqliklarda molekulalar «o‘tirgan joyidan» sakrab o‘tishi uchun energiya kerak, shuning uchun η = A·e^(E/(RT)) — harorat ortsa qovushqoqlik tez kamayadi."], ["By Poiseuille's formula the volume through a capillary is V = πr⁴Δp·t/(8ηl). For the same volume the flow time t ~ η/ρ.", "So, comparing with water (η₀, ρ₀, t₀) in the same instrument: η = η₀·ρt/(ρ₀t₀). The instrument constants need not be known.", "In liquids a molecule needs energy to jump from its settled position, so η = A·e^(E/(RT)): viscosity falls rapidly as temperature rises."], ["По формуле Пуазейля объём через капилляр V = πr⁴Δp·t/(8ηl). Для одного и того же объёма время истечения t ~ η/ρ.", "Поэтому, сравнивая с водой (η₀, ρ₀, t₀) в том же приборе: η = η₀·ρt/(ρ₀t₀). Постоянные прибора знать не нужно.", "В жидкостях молекуле нужна энергия, чтобы перескочить из «осёдлого» положения, поэтому η = A·e^(E/(RT)) — вязкость быстро падает с ростом температуры."]],
+    formulas: [
+      { tex: "\\eta=\\eta_0\\,\\dfrac{\\rho\\,t}{\\rho_0\\,t_0}", note: ["nisbiy usul", "relative method", "относительный метод"] },
+      { tex: "\\eta=A\\,e^{E/(RT)}", note: ["haroratga bog‘liqlik", "temperature dependence", "зависимость от температуры"] },
+    ],
+    procedure: [["Termostat haroratini o‘rnating.", "Suvni tanlab oqish vaqtini 3 marta o‘lchang (t₀).", "Tekshiriladigan suyuqlikni tanlab t ni 3 marta o‘lchang.", "Boshqa haroratlarda takrorlang va η(T) grafigini tahlil qiling."], ["Set the thermostat temperature.", "Choose water and measure the flow time 3 times (t₀).", "Choose the test liquid and measure t 3 times.", "Repeat at other temperatures and analyse the η(T) graph."], ["Установите температуру термостата.", "Выберите воду и измерьте время истечения 3 раза (t₀).", "Выберите исследуемую жидкость и измерьте t 3 раза.", "Повторите при других температурах и проанализируйте график η(T)."]],
+    questions: [["Nisbiy usulning afzalligi nimada?", "Nima uchun termostat zarur?", "Gaz va suyuqlik qovushqoqligi haroratga qanday bog‘liq va nima uchun?", "Oqim laminar bo‘lishi uchun qanday shart kerak?"], ["What is the advantage of the relative method?", "Why is a thermostat needed?", "How do the viscosities of gases and liquids depend on temperature, and why?", "What condition must hold for the flow to be laminar?"], ["В чём преимущество относительного метода?", "Зачем нужен термостат?", "Как вязкость газов и жидкостей зависит от температуры и почему?", "Какое условие необходимо для ламинарности течения?"]],
+    safety: ["Suyuqlikni og‘iz bilan so‘rmang — faqat rezina nokdan foydalaning. Atseton va spirt oson alangalanadi.", "Never suck liquid up by mouth; use only the rubber bulb. Acetone and alcohol are flammable.", "Не засасывайте жидкость ртом — только резиновой грушей. Ацетон и спирт легко воспламеняются."],
+  });
+  const LIQ_PHYS = {
+    water: { name: { uz: "distillangan suv", en: "distilled water", ru: "дистиллированная вода" }, eta20: 1.002e-3, rho: 998, b: 1990, col: "#9fc9f3" },
+    ethanol: { name: { uz: "etil spirti", en: "ethanol", ru: "этиловый спирт" }, eta20: 1.20e-3, rho: 789, b: 1600, col: "#d9ecff" },
+    acetone: { name: { uz: "atseton", en: "acetone", ru: "ацетон" }, eta20: 0.32e-3, rho: 790, b: 850, col: "#eef6ff" },
+    gl25: { name: { uz: "glitserin, 25 %", en: "glycerol, 25 %", ru: "глицерин, 25 %" }, eta20: 2.10e-3, rho: 1060, b: 2300, col: "#e8f1d0" },
+    gl50: { name: { uz: "glitserin, 50 %", en: "glycerol, 50 %", ru: "глицерин, 50 %" }, eta20: 6.0e-3, rho: 1126, b: 2900, col: "#f3ecc4" },
+    sug40: { name: { uz: "shakar eritmasi, 40 %", en: "sugar solution, 40 %", ru: "раствор сахара, 40 %" }, eta20: 6.2e-3, rho: 1176, b: 3000, col: "#f2e3c2" },
+  };
+  M.SIMS.L06 = function (ctx) { return window.BIO.makeVisc(LIQ_PHYS)(ctx); };
+
+  /* ============ 7. Halqani uzish usuli ============ */
+  M.lab("L07", {
+    title: ["Suyuqlik sirt taranglik koeffitsiyentini halqani uzish usuli bilan aniqlash", "Determining the surface tension of a liquid by the ring detachment method", "Определение коэффициента поверхностного натяжения жидкости методом отрыва кольца"],
+    aim: ["Halqani suyuqlik sirtidan uzish kuchini o‘lchab σ ni topish va uning haroratga hamda aralashmalarga bog‘liqligini kuzatish.", "Find σ by measuring the force needed to pull a ring off the liquid surface, and observe how it depends on temperature and admixtures.", "Определить σ, измеряя силу отрыва кольца от поверхности жидкости, и проследить её зависимость от температуры и примесей."],
+    virtual: ["Yupqa metall halqa dinamometrga osilgan va suyuqlikka tegib turibdi. Stolchani asta pastga tushirganda suyuqlik pardasi cho‘ziladi, dinamometr ko‘rsatkichi ortadi va parda uzilganda keskin tushadi. Uzilish oldidagi maksimal kuch qayd qilinadi.", "A thin metal ring hangs from a force gauge and touches the liquid. As the table is slowly lowered the liquid film stretches, the gauge reading grows and falls sharply when the film breaks. The maximum force before detachment is recorded.", "Тонкое металлическое кольцо подвешено к динамометру и касается жидкости. При медленном опускании столика плёнка растягивается, показание динамометра растёт и резко падает при разрыве плёнки. Фиксируется максимальная сила перед отрывом."],
+    equipment: [["Metall halqa: D_t = 40 mm, D_i = 38 mm, massasi 2,0 g", "Sezgir dinamometr (torzion tarozi)", "Ko‘tariladigan stolcha va suyuqlikli idish", "Termometr"], ["Metal ring: D_out = 40 mm, D_in = 38 mm, mass 2.0 g", "Sensitive force gauge (torsion balance)", "Adjustable table and dish of liquid", "Thermometer"], ["Металлическое кольцо: D_н = 40 мм, D_в = 38 мм, масса 2,0 г", "Чувствительный динамометр (торсионные весы)", "Подъёмный столик и сосуд с жидкостью", "Термометр"]],
+    theory: [["Sirt taranglik kuchi parda chegarasining har bir uzunlik birligiga ta’sir qiladi: F = σl.", "Halqa uzilishida parda ikki aylana bo‘ylab — tashqi va ichki — tortadi: F_maks − mg = σπ(D_t + D_i).", "Harorat ortsa σ chiziqli kamayadi; sirt-faol moddalar (sovun) σ ni keskin kamaytiradi."], ["The surface tension force acts on each unit length of the film boundary: F = σl.", "At detachment the film pulls along two circles, outer and inner: F_max − mg = σπ(D_out + D_in).", "σ decreases linearly with temperature; surfactants (soap) reduce σ sharply."], ["Сила поверхностного натяжения действует на единицу длины границы плёнки: F = σl.", "При отрыве кольца плёнка тянет по двум окружностям — наружной и внутренней: F_макс − mg = σπ(D_н + D_в).", "С ростом температуры σ линейно уменьшается; поверхностно-активные вещества (мыло) резко снижают σ."]],
+    formulas: [
+      { tex: "\\sigma=\\dfrac{F_{max}-mg}{\\pi(D_1+D_2)}", note: ["ishchi formula", "working formula", "рабочая формула"] },
+    ],
+    procedure: [["Suyuqlik va haroratni tanlang.", "«Stolchani tushirish» ni bosing va dinamometrni kuzating.", "Uzilishdagi maksimal kuch jadvalga yoziladi; har bir suyuqlik uchun 3 marta.", "Suv uchun turli haroratlarda σ(t) ni o‘lchang."], ["Choose the liquid and temperature.", "Press Lower table and watch the force gauge.", "The maximum force at detachment is logged; 3 times per liquid.", "Measure σ(t) for water at different temperatures."], ["Выберите жидкость и температуру.", "Нажмите «Опустить столик» и следите за динамометром.", "Максимальная сила при отрыве записывается в таблицу; по 3 раза для каждой жидкости.", "Измерьте σ(t) для воды при разных температурах."]],
+    questions: [["Sirt taranglikning molekulyar sababi nima?", "Nima uchun formulada ikki aylana uzunligi bor?", "Nima uchun halqa toza va yog‘sizlantirilgan bo‘lishi kerak?", "Kritik haroratda σ nimaga teng?"], ["What is the molecular cause of surface tension?", "Why does the formula contain two circumferences?", "Why must the ring be clean and degreased?", "What is σ at the critical temperature?"], ["Какова молекулярная причина поверхностного натяжения?", "Почему в формуле две длины окружности?", "Почему кольцо должно быть чистым и обезжиренным?", "Чему равно σ при критической температуре?"]],
+    safety: ["Halqani qo‘l bilan ushlamang — yog‘ izlari natijani buzadi; pinset ishlating.", "Do not touch the ring with your fingers, grease spoils the result; use tweezers.", "Не касайтесь кольца пальцами — жир искажает результат; пользуйтесь пинцетом."],
+  });
+  const SURF = {
+    water: { name: L3(["suv", "water", "вода"]), s: (t) => 75.64 - 0.1514 * t, rho: 998, col: "rgba(110,170,240,.55)" },
+    ethanol: { name: L3(["etil spirti", "ethanol", "этиловый спирт"]), s: (t) => 24.05 - 0.0832 * t, rho: 789, col: "rgba(200,225,250,.6)" },
+    glyc: { name: L3(["glitserin", "glycerol", "глицерин"]), s: (t) => 64.0 - 0.06 * (t - 20), rho: 1260, col: "rgba(240,230,170,.6)" },
+    soap: { name: L3(["sovunli suv (0,5 %)", "soapy water (0.5 %)", "мыльная вода (0,5 %)"]), s: (t) => 31.5 - 0.08 * (t - 20), rho: 1000, col: "rgba(200,220,240,.6)" },
+  };
+  M.SURF = SURF;
+  M.SIMS.L07 = function (ctx) {
+    const T = ctx.T, D1 = 0.040, D2 = 0.038, mr = 0.002, g0 = 9.81;
+    const st = { lq: "water", tc: 20, z: 0, run: false, F: mr * g0, Fmax: 0, broken: false };
+    const S = ctx.canvas(800, 460);
+    const Fpeak = () => mr * g0 + SURF[st.lq].s(st.tc) * 1e-3 * Math.PI * (D1 + D2);
+    ctx.select({ id: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]), value: st.lq, options: Object.keys(SURF).map((k) => ({ value: k, label: SURF[k].name })), onChange: (v) => { st.lq = v; reset(); } });
+    ctx.slider({ id: "tc", label: L3(["Harorat", "Temperature", "Температура"]), min: 10, max: 70, step: 5, value: 20, unit: "°C", digits: 0, onInput: (v) => { st.tc = v; reset(); } });
+    ctx.buttons([{ label: L3(["Stolchani tushirish", "Lower table", "Опустить столик"]), primary: true, onClick: () => { reset(); st.run = true; } }, { label: L3(["Qayta tayyorlash", "Reset", "Сбросить"]), onClick: reset }]);
+    const roF = ctx.readout({ label: L3(["Dinamometr", "Force gauge", "Динамометр"]), unit: "mN", digits: 2 });
+    const roFm = ctx.readout({ label: "F_max", unit: "mN", digits: 2 });
+    function reset() { st.z = 0; st.run = false; st.broken = false; st.Fmax = 0; st.F = mr * g0; }
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]) }, { key: "tc", label: "t", unit: "°C", digits: 0 }, { key: "F", label: "F_max", unit: "mN", digits: 2 }, { key: "s", label: "σ", unit: "mN/m", digits: 1 }] });
+    ctx.onLang(() => table.rows.forEach((r) => { r.lq = T(SURF[r.key].name); }));
+    const chart = ctx.chart({ x: { label: "t", unit: "°C" }, y: { label: "σ", unit: "mN/m" }, fit: "line", xmin: 0, xmax: 75 });
+    table.onChange = () => chart.set([{ label: L3(["suv", "water", "вода"]), points: table.rows.filter((r) => r.key === "water").map((r) => [r.tc, r.s]) }]);
+    ctx.results(() => {
+      const rows = table.rows.filter((r) => r.key === st.lq && r.tc === st.tc);
+      if (!rows.length) return [[L3(["Natija", "Result", "Результат"]), "—"]];
+      return [[L3(["σ (o‘rtacha)", "σ (mean)", "σ (среднее)"]), ctx.fmt(ctx.mean(rows.map((r) => r.s)), 1) + " mN/m", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), ctx.fmt(SURF[st.lq].s(st.tc), 1) + " mN/m"]];
+    });
+    ctx.loop((dt) => {
+      const Fp = Fpeak(), zb = 6e-3; // uzilish 6 mm cho‘zilishda
+      if (st.run && !st.broken) {
+        st.z += dt * 2.2e-3;
+        const u = Math.min(1, st.z / zb); st.F = mr * g0 + (Fp - mr * g0) * Math.sin(u * Math.PI / 2) ** 0.6;
+        st.Fmax = Math.max(st.Fmax, st.F);
+        if (st.z >= zb) { st.broken = true; st.run = false; const Fm = st.Fmax * (1 + ctx.gauss(0.004)); table.add({ key: st.lq, lq: T(SURF[st.lq].name), tc: st.tc, F: Fm * 1e3, s: (Fm - mr * g0) / (Math.PI * (D1 + D2)) * 1e3 }); st.F = mr * g0; }
+      } else if (st.broken) st.z = Math.min(st.z + dt * 2.2e-3, 1.2e-2);
+      roF.set(st.F * 1e3); roFm.set(st.Fmax * 1e3);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      // shtativ va dinamometr
+      line(g, [[120, 440], [120, 30], [300, 30]], C.metal, 6);
+      const ext = (st.F - mr * g0) / (Fp - mr * g0 + 1e-9) * 50;
+      g.fillStyle = C.surface; g.fillRect(270, 40, 60, 120); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.strokeRect(270, 40, 60, 120);
+      for (let k = 0; k <= 10; k++) line(g, [[270, 50 + k * 10], [k % 5 ? 280 : 286, 50 + k * 10]], C.muted, 1);
+      g.strokeStyle = C.ink; g.lineWidth = 1.5; g.beginPath(); for (let k = 0; k <= 40; k++) { const yy = 50 + k * (50 + ext) / 40; g.lineTo(300 + (k % 2 ? 8 : -8), yy); } g.stroke();
+      line(g, [[300, 100 + ext], [300, 175 + ext]], C.ink, 1.5); line(g, [[288, 100 + ext], [312, 100 + ext]], C.bad, 2.5);
+      const ringY = 175 + ext + 40;
+      line(g, [[300, 175 + ext], [260, ringY], [300, 175 + ext], [340, ringY]], C.ink, 1);
+      // idish va suyuqlik
+      const surfY = ringY + (st.broken ? 0 : 0) + st.z * 9000 * (st.broken ? 1 : 1);
+      const tableY = surfY + 80;
+      g.fillStyle = SURF[st.lq].col; g.fillRect(200, surfY, 200, tableY - surfY - 4);
+      g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(198, surfY - 25); g.lineTo(198, tableY - 2); g.lineTo(402, tableY - 2); g.lineTo(402, surfY - 25); g.stroke();
+      g.fillStyle = C.metal; g.fillRect(180, tableY, 240, 10); line(g, [[300, tableY + 10], [300, 450]], C.metal, 8);
+      // parda
+      if (!st.broken && st.z > 0) { g.fillStyle = SURF[st.lq].col; g.beginPath(); g.moveTo(255, ringY); g.quadraticCurveTo(262, (ringY + surfY) / 2, 240, surfY); g.lineTo(360, surfY); g.quadraticCurveTo(338, (ringY + surfY) / 2, 345, ringY); g.closePath(); g.fill(); }
+      g.strokeStyle = "#7a828c"; g.lineWidth = 4; g.beginPath(); g.ellipse(300, ringY, 46, 7, 0, 0, TAU); g.stroke();
+      D.text(g, ctx.fmt(st.F * 1e3, 2) + " mN", 470, 90, { size: 24, weight: 700, fam: "mono" });
+      D.text(g, T(SURF[st.lq].name) + ", " + st.tc + " °C", 470, 130, { size: 15, weight: 700 });
+      if (st.broken) D.text(g, T(L3(["parda uzildi", "film broke", "плёнка разорвалась"])), 470, 165, { size: 14, color: C.bad, weight: 700 });
+      D.text(g, "σ = (F_max − mg) / π(D₁ + D₂)", 470, 420, { size: 14, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+
+  /* ============ 8. Kapillyarda ko‘tarilish ============ */
+  M.lab("L08", {
+    title: ["Sirt taranglik koeffitsiyentini kapillyarda ko‘tarilish usuli bilan aniqlash", "Determining surface tension by the capillary rise method", "Определение коэффициента поверхностного натяжения методом капиллярного поднятия"],
+    aim: ["Suyuqlikning turli radiusli kapillyarlarda ko‘tarilish balandligini o‘lchab, h ning 1/r ga chiziqli bog‘liqligini tekshirish va σ ni aniqlash.", "Measure how high a liquid rises in capillaries of different radii, check that h is linear in 1/r and determine σ.", "Измерив высоту поднятия жидкости в капиллярах разного радиуса, проверить линейную зависимость h от 1/r и определить σ."],
+    virtual: ["Suyuqlikka bir nechta shisha kapillyar botirilgan. Kapillyarni tanlang, mikroskop-katetometr bilan menisk va idishdagi sath orasidagi balandlik o‘lchanadi. Simob uchun sath pasayadi (ho‘llamaydi).", "Several glass capillaries dip into the liquid. Choose a capillary; a travelling microscope (cathetometer) measures the height between the meniscus and the level in the dish. For mercury the level drops (it does not wet glass).", "В жидкость опущены несколько стеклянных капилляров. Выберите капилляр; катетометр измеряет высоту между мениском и уровнем в сосуде. Для ртути уровень опускается (она не смачивает стекло)."],
+    equipment: [["Radiusi r = 0,25–1,0 mm bo‘lgan shisha kapillyarlar", "Keng idish", "Katetometr (aniqligi 0,1 mm)", "Termometr"], ["Glass capillaries, r = 0.25–1.0 mm", "Wide dish", "Cathetometer (0.1 mm resolution)", "Thermometer"], ["Стеклянные капилляры, r = 0,25–1,0 мм", "Широкий сосуд", "Катетометр (точность 0,1 мм)", "Термометр"]],
+    theory: [["Ho‘llovchi suyuqlikda menisk botiq, Laplas bosimi Δp = 2σ/R suyuqlikni ko‘taradi; R = r/cosθ.", "Muvozanatda ρgh = 2σcosθ/r, ya’ni h = 2σcosθ/(ρgr) — Jyuren formulasi.", "h(1/r) grafigining qiyaligi k = 2σcosθ/(ρg), bundan σ = kρg/(2cosθ). Toza suv va spirt uchun θ ≈ 0, simob uchun θ ≈ 140°."], ["For a wetting liquid the meniscus is concave and the Laplace pressure Δp = 2σ/R lifts the liquid; R = r/cosθ.", "At equilibrium ρgh = 2σcosθ/r, so h = 2σcosθ/(ρgr): Jurin's law.", "The slope of h against 1/r is k = 2σcosθ/(ρg), hence σ = kρg/(2cosθ). For clean water and alcohol θ ≈ 0, for mercury θ ≈ 140°."], ["Для смачивающей жидкости мениск вогнутый, лапласово давление Δp = 2σ/R поднимает жидкость; R = r/cosθ.", "В равновесии ρgh = 2σcosθ/r, то есть h = 2σcosθ/(ρgr) — закон Жюрена.", "Наклон графика h(1/r) k = 2σcosθ/(ρg), откуда σ = kρg/(2cosθ). Для чистой воды и спирта θ ≈ 0, для ртути θ ≈ 140°."]],
+    formulas: [
+      { tex: "h=\\dfrac{2\\sigma\\cos\\theta}{\\rho g r}", note: ["Jyuren formulasi", "Jurin's law", "формула Жюрена"] },
+      { tex: "\\sigma=\\dfrac{k\\rho g}{2\\cos\\theta},\\qquad k=\\dfrac{\\Delta h}{\\Delta(1/r)}", note: ["grafik bo‘yicha", "from the graph", "по графику"] },
+    ],
+    procedure: [["Suyuqlikni tanlang.", "Har bir kapillyarni tanlab «Balandlikni o‘lchash» ni bosing (har biri 2 marta).", "h(1/r) grafigi va to‘g‘ri chiziq qiyaligidan σ ni toping.", "Natijani boshqa suyuqliklar bilan solishtiring."], ["Choose the liquid.", "Select each capillary and press Measure height (twice each).", "Find σ from the h(1/r) graph and the slope of the line.", "Compare the result with other liquids."], ["Выберите жидкость.", "Выбирая каждый капилляр, нажимайте «Измерить высоту» (по 2 раза).", "Найдите σ по графику h(1/r) и наклону прямой.", "Сравните результат с другими жидкостями."]],
+    questions: [["Ho‘llash va ho‘llamaslik nima? Chegaraviy burchak qanday aniqlanadi?", "Jyuren formulasini keltirib chiqaring.", "Nima uchun simob kapillyarda pasayadi?", "Kapillyar hodisalarning tabiat va texnikadagi misollarini keltiring."], ["What are wetting and non-wetting? How is the contact angle defined?", "Derive Jurin's law.", "Why does mercury fall in a capillary?", "Give examples of capillary phenomena in nature and technology."], ["Что такое смачивание и несмачивание? Как определяется краевой угол?", "Выведите формулу Жюрена.", "Почему ртуть в капилляре опускается?", "Приведите примеры капиллярных явлений в природе и технике."]],
+    safety: ["Simob bug‘lari zaharli: simobli idish faqat yopiq holda ishlatiladi; virtual laboratoriyada xavfsiz kuzating.", "Mercury vapour is poisonous: a mercury dish is only used covered; in the virtual lab you can observe it safely.", "Пары ртути ядовиты: сосуд с ртутью используется только закрытым; в виртуальной лаборатории наблюдайте безопасно."],
+  });
+  M.SIMS.L08 = function (ctx) {
+    const T = ctx.T;
+    const LQ = { water: { name: L3(["suv", "water", "вода"]), s: 72.8, rho: 998, th: 0, col: "rgba(110,170,240,.6)" }, ethanol: { name: L3(["etil spirti", "ethanol", "этиловый спирт"]), s: 22.3, rho: 789, th: 0, col: "rgba(180,210,245,.65)" }, soap: { name: L3(["sovunli suv", "soapy water", "мыльная вода"]), s: 31.5, rho: 1000, th: 0, col: "rgba(200,220,240,.65)" }, hg: { name: L3(["simob", "mercury", "ртуть"]), s: 487, rho: 13546, th: 140, col: "rgba(170,175,185,.95)" } };
+    const R = [0.25, 0.35, 0.5, 0.75, 1.0];
+    const st = { lq: "water", ri: 2 };
+    const S = ctx.canvas(800, 460);
+    const hOf = (k, r) => { const L = LQ[k]; return 2 * L.s * 1e-3 * Math.cos(L.th * Math.PI / 180) / (L.rho * 9.81 * r * 1e-3); };
+    ctx.select({ id: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]), value: st.lq, options: Object.keys(LQ).map((k) => ({ value: k, label: LQ[k].name })), onChange: (v) => { st.lq = v; upd(); } });
+    ctx.select({ id: "r", label: L3(["Kapillyar radiusi", "Capillary radius", "Радиус капилляра"]), value: "2", options: R.map((r, i) => ({ value: String(i), label: "r = " + ctx.fmt(r, 2) + " mm" })), onChange: (v) => { st.ri = +v; } });
+    ctx.buttons([{ label: L3(["Balandlikni o‘lchash", "Measure height", "Измерить высоту"]), primary: true, onClick: () => { const r = R[st.ri], h = hOf(st.lq, r) * 1e3; const hr = Math.round((h + ctx.gauss(0.25)) * 10) / 10; table.add({ key: st.lq, lq: T(LQ[st.lq].name), r, ir: 1 / r, h: hr }); } }]);
+    const roH = ctx.readout({ label: "h", unit: "mm", digits: 1 });
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]) }, { key: "r", label: "r", unit: "mm", digits: 2 }, { key: "ir", label: "1/r", unit: "mm⁻¹", digits: 2 }, { key: "h", label: "h", unit: "mm", digits: 1 }] });
+    ctx.onLang(() => table.rows.forEach((r) => { r.lq = T(LQ[r.key].name); }));
+    const chart = ctx.chart({ x: { label: "1/r", unit: "mm⁻¹" }, y: { label: "h", unit: "mm" }, fit: "line" });
+    function upd() { chart.set([{ label: LQ[st.lq].name, points: table.rows.filter((r) => r.key === st.lq).map((r) => [r.ir, r.h]) }]); }
+    table.onChange = upd;
+    ctx.results(() => {
+      const pts = table.rows.filter((r) => r.key === st.lq).map((r) => [r.ir, r.h]);
+      if (pts.length < 2) return [[L3(["Natija", "Result", "Результат"]), L3(["kamida 2 xil kapillyarni o‘lchang", "measure at least 2 capillaries", "измерьте хотя бы 2 капилляра"])]];
+      const f = ctx.linfit(pts), L = LQ[st.lq], k = f.k * 1e-6; // m·m
+      const s = k * L.rho * 9.81 / (2 * Math.cos(L.th * Math.PI / 180));
+      return [[L3(["Qiyalik k", "Slope k", "Наклон k"]), ctx.fmt(f.k, 2) + " mm²"], ["σ", ctx.fmt(s * 1e3, 1) + " mN/m", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), ctx.fmt(L.s, 1) + " mN/m"], ["R²", ctx.fmt(f.r2, 4)]];
+    });
+    ctx.loop(() => {
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      const L = LQ[st.lq], base = 330, sc = 4; // px/mm
+      g.fillStyle = L.col; g.fillRect(60, base, 480, 90); g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(58, base - 40); g.lineTo(58, 422); g.lineTo(542, 422); g.lineTo(542, base - 40); g.stroke();
+      R.forEach((r, i) => {
+        const x = 120 + i * 90, w = Math.max(3, r * 9), h = hOf(st.lq, r) * 1e3 * sc, top = 40;
+        g.fillStyle = "rgba(230,240,250,.5)"; g.fillRect(x - w - 3, top, 2 * w + 6, 360 - top);
+        const yl = base - h; g.fillStyle = L.col.replace(/[\d.]+\)$/, "1)"); g.fillRect(x - w, Math.min(yl, base), 2 * w, Math.abs(base - yl) + (h < 0 ? 0 : 0));
+        if (h < 0) { g.fillStyle = "rgba(230,240,250,.95)"; g.fillRect(x - w, base, 2 * w, -h); }
+        g.strokeStyle = C.ink; g.lineWidth = 1.2; g.strokeRect(x - w - 3, top, 2 * w + 6, 360 - top);
+        g.strokeStyle = L.th > 90 ? "#5d6470" : "#1d4f99"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(x - w, yl); g.quadraticCurveTo(x, yl + (L.th > 90 ? -w : w), x + w, yl); g.stroke();
+        if (i === st.ri) { line(g, [[x + w + 8, yl], [x + w + 30, yl]], C.bad, 1.5); line(g, [[x + w + 8, base], [x + w + 30, base]], C.bad, 1.5); D.arrow(g, x + w + 22, base, x + w + 22, yl, C.bad, 1.6); D.text(g, "▼", x, 30, { size: 14, color: C.bad, align: "center" }); }
+        D.text(g, ctx.fmt(r, 2), x, 446, { size: 12, align: "center", fam: "mono" });
+      });
+      D.text(g, "r, mm", 560, 446, { size: 12, color: C.muted });
+      const hh = hOf(st.lq, R[st.ri]) * 1e3; roH.set(hh);
+      D.text(g, "h = 2σcosθ / ρgr", 580, 80, { size: 15, weight: 700, fam: "mono", color: C.accent });
+      D.text(g, T(L.name), 580, 120, { size: 15, weight: 700 });
+      D.text(g, "h = " + ctx.fmt(hh, 1) + " mm", 580, 160, { size: 20, weight: 700, fam: "mono" });
+    });
+  };
+
+  /* ============ 9. Rebinder usuli ============ */
+  M.lab("L09", {
+    title: ["Sirt taranglikni pufakchadagi maksimal bosim (Rebinder) usuli bilan aniqlash", "Determining surface tension by the maximum bubble pressure (Rehbinder) method", "Определение поверхностного натяжения методом наибольшего давления в пузырьке (Ребиндера)"],
+    aim: ["Kapillyar uchida havo pufakchasini hosil qilish uchun kerakli maksimal bosimni o‘lchab, suyuqliklarning σ ini suvga nisbatan aniqlash.", "Measure the maximum pressure needed to form an air bubble at a capillary tip and determine σ of liquids relative to water.", "Измерив наибольшее давление образования пузырька воздуха на кончике капилляра, определить σ жидкостей относительно воды."],
+    virtual: ["Aspiratordan suv tomchilab tushadi, yopiq idishda bosim kamayadi va kapillyar uchida havo pufakchasi o‘sadi. Pufakcha uzilishi oldidagi manometr ko‘rsatkichi h_maks qayd qilinadi. Avval suv, so‘ng boshqa suyuqliklar uchun o‘lchang.", "Water drips out of an aspirator, the pressure in the sealed vessel drops and an air bubble grows at the capillary tip. The manometer reading h_max just before the bubble breaks away is recorded. Measure water first, then other liquids.", "Из аспиратора капает вода, давление в закрытом сосуде падает, и на кончике капилляра растёт пузырёк воздуха. Показание манометра h_макс перед отрывом пузырька записывается. Сначала измерьте воду, затем другие жидкости."],
+    equipment: [["Rebinder asbobi: kapillyarli probirka, aspirator", "Suvli mikromanometr", "Distillangan suv va tekshiriladigan suyuqliklar"], ["Rehbinder apparatus: test tube with capillary, aspirator", "Water micromanometer", "Distilled water and test liquids"], ["Прибор Ребиндера: пробирка с капилляром, аспиратор", "Водяной микроманометр", "Дистиллированная вода и исследуемые жидкости"]],
+    theory: [["Pufakcha o‘sganda uning radiusi kamayib boradi va kapillyar radiusi r ga teng bo‘lganda Laplas bosimi maksimal: Δp = 2σ/r.", "Kapillyar sirtga zo‘rg‘a tegib turgani uchun gidrostatik qo‘shimcha yo‘q, Δp = ρ_m g h_maks.", "Bir xil kapillyarda suv bilan solishtirib: σ = σ₀·h/h₀ — r ni bilish shart emas."], ["As the bubble grows its radius decreases, and when it equals the capillary radius r the Laplace pressure is maximum: Δp = 2σ/r.", "The capillary just touches the surface, so there is no hydrostatic addition: Δp = ρ_m g h_max.", "Comparing with water in the same capillary: σ = σ₀·h/h₀, so r need not be known."], ["При росте пузырька его радиус уменьшается и при равенстве радиусу капилляра r лапласово давление максимально: Δp = 2σ/r.", "Капилляр лишь касается поверхности, поэтому гидростатической добавки нет: Δp = ρм g h_макс.", "Сравнивая с водой в том же капилляре: σ = σ₀·h/h₀ — знать r не нужно."]],
+    formulas: [
+      { tex: "\\Delta p=\\dfrac{2\\sigma}{r}=\\rho_m g h_{max}", note: ["Laplas bosimi", "Laplace pressure", "давление Лапласа"] },
+      { tex: "\\sigma=\\sigma_0\\,\\dfrac{h}{h_0}", note: ["suvga nisbatan", "relative to water", "относительно воды"] },
+    ],
+    procedure: [["Suvni tanlab «Jo‘mrakni ochish» ni bosing.", "Bir nechta pufakcha uzilishini kuzating; h_maks avtomatik yoziladi (≥ 3 marta).", "Boshqa suyuqlikni tanlab takrorlang.", "σ ni suvga nisbatan hisoblang."], ["Choose water and press Open tap.", "Watch several bubbles break away; h_max is logged automatically (≥ 3 times).", "Choose another liquid and repeat.", "Calculate σ relative to water."], ["Выберите воду и нажмите «Открыть кран».", "Наблюдайте отрыв нескольких пузырьков; h_макс записывается автоматически (≥ 3 раз).", "Выберите другую жидкость и повторите.", "Вычислите σ относительно воды."]],
+    questions: [["Nima uchun bosim aynan r_pufak = r da maksimal?", "Pufakchalar juda tez hosil bo‘lsa natija qanday o‘zgaradi?", "Kapillyar suyuqlikka chuqur botirilsa qanday tuzatish kerak?", "Sirt-faol moddalar σ ga qanday ta’sir qiladi?"], ["Why is the pressure maximal exactly when r_bubble = r?", "How does the result change if bubbles form too fast?", "What correction is needed if the capillary is dipped deep into the liquid?", "How do surfactants affect σ?"], ["Почему давление максимально именно при r_пуз = r?", "Как изменится результат при слишком быстром образовании пузырьков?", "Какая поправка нужна, если капилляр глубоко погружён?", "Как ПАВ влияют на σ?"]],
+    safety: ["Probirkani har bir suyuqlikdan keyin yaxshilab yuving: sovun izlari keyingi o‘lchashni buzadi.", "Rinse the tube well after each liquid: traces of soap spoil the next measurement.", "Тщательно промывайте пробирку после каждой жидкости: следы мыла портят следующее измерение."],
+  });
+  M.SIMS.L09 = function (ctx) {
+    const T = ctx.T;
+    const LQ = { water: { name: L3(["suv", "water", "вода"]), s: 72.8, col: "rgba(110,170,240,.55)" }, ethanol: { name: L3(["etil spirti", "ethanol", "этиловый спирт"]), s: 22.3, col: "rgba(190,215,245,.6)" }, acetone: { name: L3(["atseton", "acetone", "ацетон"]), s: 23.7, col: "rgba(215,230,250,.6)" }, soap: { name: L3(["sovunli suv", "soapy water", "мыльная вода"]), s: 31.5, col: "rgba(200,220,240,.65)" }, nacl: { name: L3(["osh tuzi eritmasi, 10 %", "salt solution, 10 %", "раствор NaCl, 10 %"]), s: 76.0, col: "rgba(120,175,235,.55)" } };
+    const r = 0.45e-3;
+    const st = { lq: "water", open: false, h: 0, rb: 0, n: 0 };
+    const S = ctx.canvas(800, 460);
+    const hmax = () => 2 * LQ[st.lq].s * 1e-3 / (r * 1000 * 9.81) * 100; // cm
+    ctx.select({ id: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]), value: st.lq, options: Object.keys(LQ).map((k) => ({ value: k, label: LQ[k].name })), onChange: (v) => { st.lq = v; st.h = 0; } });
+    ctx.buttons([{ label: L3(["Jo‘mrakni ochish / yopish", "Open / close tap", "Открыть / закрыть кран"]), primary: true, onClick: () => { st.open = !st.open; } }]);
+    const roH = ctx.readout({ label: L3(["Manometr h", "Manometer h", "Манометр h"]), unit: "cm", digits: 2 });
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]) }, { key: "h", label: "h_max", unit: "cm", digits: 2 }] });
+    ctx.onLang(() => table.rows.forEach((x) => { x.lq = T(LQ[x.key].name); }));
+    ctx.results(() => {
+      const w = table.rows.filter((x) => x.key === "water").map((x) => x.h);
+      if (!w.length) return [[L3(["Natija", "Result", "Результат"]), L3(["avval suv uchun h₀ ni o‘lchang", "measure h₀ for water first", "сначала измерьте h₀ для воды"])]];
+      const h0 = ctx.mean(w), out = [[L3(["h₀ (suv)", "h₀ (water)", "h₀ (вода)"]), ctx.fmt(h0, 2) + " cm"]];
+      Object.keys(LQ).filter((k) => k !== "water").forEach((k) => { const hs = table.rows.filter((x) => x.key === k).map((x) => x.h); if (hs.length) out.push([T(LQ[k].name), "σ = " + ctx.fmt(72.8 * ctx.mean(hs) / h0, 1) + " mN/m  (" + T(L3(["jadval", "table", "табл."])) + " " + ctx.fmt(LQ[k].s, 1) + ")", true]); });
+      return out;
+    });
+    let drip = 0;
+    ctx.loop((dt) => {
+      const Hm = hmax();
+      if (st.open) {
+        st.h += dt * Hm / 2.2; drip += dt;
+        st.rb = Math.min(1, st.h / Hm);
+        if (st.h >= Hm) { table.add({ key: st.lq, lq: T(LQ[st.lq].name), h: Math.round((Hm * (1 + ctx.gauss(0.006))) * 100) / 100 }); st.h = Hm * 0.35; st.rb = 0; st.n++; }
+      } else st.h = Math.max(0, st.h - dt * 0.5);
+      roH.set(st.h);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      // probirka
+      const px = 220; g.fillStyle = LQ[st.lq].col; g.fillRect(px - 40, 250, 80, 150); g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.moveTo(px - 40, 120); g.lineTo(px - 40, 400); g.arc(px, 400, 40, Math.PI, 0, true); g.lineTo(px + 40, 120); g.stroke();
+      g.fillStyle = C.metal; g.fillRect(px - 46, 108, 92, 14);
+      line(g, [[px - 3, 60], [px - 3, 250]], C.ink, 1.2); line(g, [[px + 3, 60], [px + 3, 250]], C.ink, 1.2);
+      if (st.rb > 0) { const rr = 3 + st.rb * 9; g.strokeStyle = "rgba(255,255,255,.95)"; g.lineWidth = 1.5; g.beginPath(); g.arc(px, 250 + rr - 2, rr, 0, TAU); g.stroke(); }
+      for (let k = 0; k < Math.min(st.n, 6); k++) { const yy = 250 - ((drip * 60 + k * 23) % 120) + 120; if (yy < 250 && yy > 256 - 120) { g.strokeStyle = "rgba(255,255,255,.8)"; g.beginPath(); g.arc(px + 10 * Math.sin(yy / 9 + k), yy + 20, 4, 0, TAU); g.stroke(); } }
+      line(g, [[px + 40, 140], [330, 140], [330, 90], [480, 90]], C.ink, 2);
+      // aspirator
+      g.fillStyle = "rgba(70,140,230,.35)"; g.fillRect(380, 180, 120, 180); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(380, 160, 120, 200);
+      line(g, [[330, 140], [330, 170], [400, 170]], C.ink, 2);
+      line(g, [[500, 340], [530, 340]], C.ink, 3); g.fillStyle = st.open ? C.good : C.metal; g.fillRect(528, 332, 12, 16);
+      if (st.open) { const yy = 352 + (drip * 120) % 70; g.fillStyle = "rgba(70,140,230,.9)"; g.beginPath(); g.arc(536, yy, 3, 0, TAU); g.fill(); }
+      M.manometer(g, C, D, 640, 230, st.h, 25, "h, cm");
+      line(g, [[480, 90], [608, 90], [608, 72], [622, 72]], C.ink, 2);
+      D.text(g, T(LQ[st.lq].name), 100, 440, { size: 14, weight: 700 });
+      D.text(g, "σ = σ₀·h / h₀", 560, 430, { size: 15, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+
+  /* ============ 10. Bug‘lanish solishtirma issiqligi ============ */
+  M.lab("L10", {
+    title: ["Suvning bug‘lanish solishtirma issiqligini aniqlash", "Determining the specific latent heat of vaporisation of water", "Определение удельной теплоты парообразования воды"],
+    aim: ["Bug‘ni kalorimetrdagi suvga kiritib, issiqlik balansi tenglamasi orqali r ni aniqlash.", "Pass steam into water in a calorimeter and determine r from the heat-balance equation.", "Пропуская пар в воду калориметра, определить r по уравнению теплового баланса."],
+    virtual: ["Qaynatgichdan chiqayotgan bug‘ quritgich orqali kalorimetrdagi suvga kiradi va kondensatsiyalanadi. Tarozi kalorimetr massasini, termometr suv haroratini ko‘rsatadi. Bug‘ni ochib, harorat ≈ 20 K ko‘tarilganda yoping.", "Steam from a boiler passes through a water trap into the calorimeter water and condenses. A balance shows the calorimeter mass and a thermometer the water temperature. Turn the steam on and turn it off when the temperature has risen by ≈ 20 K.", "Пар из кипятильника через пароосушитель поступает в воду калориметра и конденсируется. Весы показывают массу калориметра, термометр — температуру воды. Включите пар и выключите, когда температура поднимется на ≈ 20 К."],
+    equipment: [["Bug‘ hosil qilgich va quritgich", "Alyumin kalorimetr (m_k = 45 g)", "Elektron tarozi (0,1 g)", "Termometr"], ["Steam generator and water trap", "Aluminium calorimeter (m_c = 45 g)", "Electronic balance (0.1 g)", "Thermometer"], ["Парообразователь и пароосушитель", "Алюминиевый калориметр (m_к = 45 г)", "Электронные весы (0,1 г)", "Термометр"]],
+    theory: [["m_b massali bug‘ kondensatsiyalanib r·m_b, so‘ng hosil bo‘lgan suv 100 °C dan θ gacha sovib c_s m_b(100 − θ) issiqlik beradi.", "Bu issiqlikni kalorimetr va undagi suv oladi: (c_s m_s + c_k m_k)(θ − t₁).", "Demak r = [(c_s m_s + c_k m_k)(θ − t₁) − c_s m_b(100 − θ)]/m_b. Jadval qiymati r = 2,26 MJ/kg."], ["Steam of mass m_s releases r·m_s on condensing, then the condensed water cools from 100 °C to θ and gives c_w m_s(100 − θ).", "The calorimeter and its water absorb (c_w m_w + c_c m_c)(θ − t₁).", "So r = [(c_w m_w + c_c m_c)(θ − t₁) − c_w m_s(100 − θ)]/m_s. Table value r = 2.26 MJ/kg."], ["Пар массой m_п при конденсации отдаёт r·m_п, затем образовавшаяся вода остывает от 100 °C до θ и отдаёт c_в m_п(100 − θ).", "Калориметр и вода в нём получают (c_в m_в + c_к m_к)(θ − t₁).", "Значит r = [(c_в m_в + c_к m_к)(θ − t₁) − c_в m_п(100 − θ)]/m_п. Табличное значение r = 2,26 МДж/кг."]],
+    formulas: [
+      { tex: "r=\\dfrac{(c_s m_s+c_k m_k)(\\theta-t_1)-c_s m_b(100^\\circ\\!-\\theta)}{m_b}", note: ["issiqlik balansi", "heat balance", "тепловой баланс"] },
+    ],
+    procedure: [["Kalorimetrga suv quying (massasini tanlang) va boshlang‘ich harorat t₁ ni yozing.", "«Bug‘ni ochish» ni bosing; harorat ≈ 20 K ko‘tarilgach «Bug‘ni yopish» ni bosing.", "Harorat barqarorlashgach θ va m_b avtomatik yoziladi.", "Tajribani 3 marta takrorlang."], ["Pour water into the calorimeter (choose its mass) and note the initial temperature t₁.", "Press Steam on; when the temperature has risen by ≈ 20 K press Steam off.", "When the temperature settles θ and m_s are logged automatically.", "Repeat 3 times."], ["Налейте воду в калориметр (выберите массу) и запишите начальную температуру t₁.", "Нажмите «Включить пар»; когда температура поднимется на ≈ 20 К, нажмите «Выключить пар».", "После установления температуры θ и m_п записываются автоматически.", "Повторите опыт 3 раза."]],
+    questions: [["Nima uchun bug‘ quritgichdan o‘tkaziladi?", "Bug‘lanish issiqligi molekulyar nuqtai nazardan nimaga sarflanadi?", "Issiqlik yo‘qotishlari natijani qaysi tomonga siljitadi?", "Nima uchun bug‘dan kuyish qaynoq suvdan kuyishdan xavfliroq?"], ["Why is the steam passed through a water trap?", "From the molecular point of view, what is the heat of vaporisation spent on?", "In which direction do heat losses shift the result?", "Why is a scald from steam worse than one from boiling water?"], ["Зачем пар пропускают через пароосушитель?", "На что с молекулярной точки зрения расходуется теплота парообразования?", "В какую сторону теплопотери смещают результат?", "Почему ожог паром опаснее ожога кипятком?"]],
+    safety: ["Bug‘ va qaynoq suv kuydiradi: bug‘ trubkasini qo‘l bilan ushlamang, qaynatgich yonida ehtiyot bo‘ling.", "Steam and boiling water scald: do not touch the steam tube and take care near the boiler.", "Пар и кипяток обжигают: не берите паровую трубку руками, будьте осторожны у кипятильника."],
+  });
+  M.SIMS.L10 = function (ctx) {
+    const T = ctx.T, cw = 4186, cAl = 900, mk = 0.045, rTrue = 2.256e6, mdot = 0.25e-3; // kg/s
+    const st = { mw: 0.15, t1: 18, t: 18, ms: 0, steam: false, phase: "idle", wait: 0, loss: 0 };
+    const S = ctx.canvas(800, 460);
+    ctx.select({ id: "mw", label: L3(["Kalorimetrdagi suv", "Water in calorimeter", "Вода в калориметре"]), value: "150", options: ["120", "150", "200"].map((v) => ({ value: v, label: v + " g" })), onChange: (v) => { st.mw = +v / 1000; reset(); } });
+    ctx.buttons([{ label: L3(["Bug‘ni ochish", "Steam on", "Включить пар"]), primary: true, onClick: () => { if (st.phase === "done") reset(); st.steam = true; st.phase = "steam"; } }, { label: L3(["Bug‘ni yopish", "Steam off", "Выключить пар"]), onClick: () => { if (st.steam) { st.steam = false; st.phase = "settle"; st.wait = 0; } } }, { label: L3(["Yangi tajriba", "New run", "Новый опыт"]), onClick: reset }]);
+    const roT = ctx.readout({ label: L3(["Termometr", "Thermometer", "Термометр"]), unit: "°C", digits: 1 });
+    const roM = ctx.readout({ label: L3(["Tarozi", "Balance", "Весы"]), unit: "g", digits: 1 });
+    function reset() { st.t1 = 17 + Math.round(ctx.gauss(0.8) * 10) / 10 + 1; st.t = st.t1; st.ms = 0; st.steam = false; st.phase = "idle"; st.loss = 0; }
+    reset();
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "mw", label: "m_s", unit: "g", digits: 0 }, { key: "t1", label: "t₁", unit: "°C", digits: 1 }, { key: "th", label: "θ", unit: "°C", digits: 1 }, { key: "mb", label: "m_b", unit: "g", digits: 1 }, { key: "r", label: "r", unit: "MJ/kg", digits: 3 }] });
+    ctx.results(() => {
+      if (!table.rows.length) return [[L3(["Natija", "Result", "Результат"]), "—"]];
+      const rs = table.rows.map((x) => x.r), m = ctx.mean(rs);
+      return [[L3(["r (o‘rtacha)", "r (mean)", "r (среднее)"]), ctx.fmt(m, 3) + " MJ/kg", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), "2,256 MJ/kg"], [L3(["Nisbiy farq", "Relative difference", "Относительное отличие"]), ctx.fmt((m / 2.256 - 1) * 100, 1) + " %"]];
+    });
+    ctx.loop((dt) => {
+      const sp = 3, C0 = cw * st.mw + cAl * mk;
+      if (st.steam) { const dm = mdot * dt * sp; st.ms += dm; const Cn = C0 + cw * st.ms; st.t += (dm * (rTrue + cw * (100 - st.t))) / Cn; }
+      // atrofga issiqlik yo‘qotish
+      st.t -= 0.15 * (st.t - 22) * dt * sp / (C0 + cw * st.ms);
+      if (st.phase === "settle") { st.wait += dt * sp; if (st.wait > 12) { const th = Math.round(st.t * 10) / 10, mb = Math.round(st.ms * 1e4) / 10; const r = ((cw * st.mw + cAl * mk) * (th - st.t1) - cw * mb / 1000 * (100 - th)) / (mb / 1000); table.add({ mw: st.mw * 1000, t1: st.t1, th, mb, r: r / 1e6 }); st.phase = "done"; } }
+      roT.set(st.t); roM.set((mk + st.mw + st.ms) * 1000);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      // qaynatgich
+      g.fillStyle = C.metal; D.rrect(g, 60, 220, 120, 170, 14); g.fill(); g.fillStyle = "rgba(70,140,230,.45)"; g.fillRect(70, 280, 100, 100);
+      g.fillStyle = "#e8743b"; for (let k = 0; k < 5; k++) { g.beginPath(); g.moveTo(80 + k * 20, 410); g.lineTo(90 + k * 20, 392 - 6 * Math.sin(Date.now() / 120 + k)); g.lineTo(100 + k * 20, 410); g.fill(); }
+      line(g, [[120, 220], [120, 150], [300, 150], [300, 250]], C.ink, 4);
+      g.fillStyle = st.steam ? C.good : C.bad; g.fillRect(200, 142, 16, 16);
+      // kalorimetr tarozida
+      g.fillStyle = C.surface; g.fillRect(250, 230, 120, 150); g.strokeStyle = C.ink; g.lineWidth = 2.5; g.strokeRect(250, 230, 120, 150);
+      g.fillStyle = "rgba(70,140,230,.45)"; g.fillRect(256, 380 - (90 + st.ms * 400), 108, 90 + st.ms * 400);
+      if (st.steam) for (let k = 0; k < 6; k++) { const yy = 360 - ((Date.now() / 6 + k * 30) % 90); g.strokeStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc(300 + 6 * Math.sin(yy / 7), yy, 3, 0, TAU); g.stroke(); }
+      line(g, [[345, 200], [345, 360]], C.bad, 3);
+      g.fillStyle = C.ink; D.rrect(g, 225, 382, 170, 40, 6); g.fill(); D.text(g, ctx.fmt((mk + st.mw + st.ms) * 1000, 1) + " g", 310, 409, { size: 16, align: "center", fam: "mono", color: "#7fe0a0", weight: 700 });
+      D.text(g, ctx.fmt(st.t, 1) + " °C", 470, 110, { size: 28, weight: 700, fam: "mono" });
+      D.text(g, "t₁ = " + ctx.fmt(st.t1, 1) + " °C,  Δt = " + ctx.fmt(st.t - st.t1, 1) + " K", 470, 145, { size: 14, color: C.muted });
+      D.text(g, "m_b = " + ctx.fmt(st.ms * 1000, 1) + " g", 470, 175, { size: 14, color: C.muted });
+      D.text(g, "r·m_b + c m_b(100 − θ) = C(θ − t₁)", 430, 430, { size: 13, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+})(window.MOL);
+
+/* ==== Lab11_15.js ==== */
+/* Molekulyar fizika — laboratoriya ishlari 11–15 */
+(function (M) {
+  const L3 = M.L3, TAU = Math.PI * 2, line = M.labLine, cw = 4186;
+  /* kalorimetr rasmi: ichki va tashqi idish, suv, termometr, aralashtirgich */
+  const calor = (g, C, D, x, y, w, h, fill, tC) => {
+    g.fillStyle = C.dark ? "#2a3346" : "#d8dee8"; D.rrect(g, x - 14, y - 14, w + 28, h + 22, 8); g.fill();
+    g.strokeStyle = C.ink; g.lineWidth = 1.5; g.beginPath(); D.rrect(g, x - 14, y - 14, w + 28, h + 22, 8); g.stroke();
+    g.fillStyle = C.surface; g.fillRect(x, y, w, h); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(x, y, w, h);
+    g.fillStyle = "rgba(70,140,230,.42)"; g.fillRect(x + 3, y + h * (1 - fill), w - 6, h * fill - 3);
+    const tx = x + w - 22; g.fillStyle = C.surface; g.fillRect(tx - 4, y - 70, 8, h + 40); g.strokeStyle = C.ink; g.lineWidth = 1; g.strokeRect(tx - 4, y - 70, 8, h + 40);
+    const ty = y + h - 30 - Math.max(0, Math.min(100, tC)) / 100 * (h + 10); g.fillStyle = C.bad; g.fillRect(tx - 1.5, ty, 3, y + h - 30 - ty); g.beginPath(); g.arc(tx, y + h - 28, 6, 0, TAU); g.fill();
+    line(g, [[x + 20, y - 40], [x + 20, y + h - 18], [x + 50, y + h - 18]], C.metal, 3);
+  };
+  M.calor = calor;
+
+  /* ============ 11. Qattiq jismlar solishtirma issiqlik sig‘imi va entropiya ============ */
+  M.lab("L11", {
+    title: ["Qattiq jismlarning solishtirma issiqlik sig‘imini aniqlash va issiqlik almashinuvida entropiya o‘zgarishini hisoblash", "Determining the specific heat of solids and calculating the entropy change in heat exchange", "Определение удельной теплоёмкости твёрдых тел и расчёт изменения энтропии при теплообмене"],
+    aim: ["Aralashtirish usuli bilan metallarning c sini o‘lchash, Dyulong–Pti qonunini tekshirish va qaytmas issiqlik almashinuvida ΔS > 0 ekanini ko‘rsatish.", "Measure c of metals by the method of mixtures, check the Dulong–Petit law and show that ΔS > 0 in irreversible heat exchange.", "Измерить c металлов методом смешения, проверить закон Дюлонга–Пти и показать, что при необратимом теплообмене ΔS > 0."],
+    virtual: ["Metall namuna qaynayotgan suvda 100 °C gacha isitilgan. Uni kalorimetrdagi suvga tushiring: harorat ko‘tarilib, umumiy θ ga yetadi. Barqaror harorat avtomatik yoziladi.", "A metal sample has been heated to 100 °C in boiling water. Drop it into the calorimeter water: the temperature rises to a common value θ. The steady temperature is logged automatically.", "Металлический образец нагрет до 100 °C в кипящей воде. Опустите его в воду калориметра: температура поднимется до общего значения θ. Установившаяся температура записывается автоматически."],
+    equipment: [["Metall namunalar (Al, Cu, po‘lat, latun, Pb)", "Qaynatgich", "Alyumin kalorimetr (m_k = 45 g), aralashtirgich", "Termometr (0,1 °C), tarozi"], ["Metal samples (Al, Cu, steel, brass, Pb)", "Boiler", "Aluminium calorimeter (m_c = 45 g), stirrer", "Thermometer (0.1 °C), balance"], ["Металлические образцы (Al, Cu, сталь, латунь, Pb)", "Кипятильник", "Алюминиевый калориметр (m_к = 45 г), мешалка", "Термометр (0,1 °C), весы"]],
+    theory: [["Issiqlik balansi: c·m(t₂ − θ) = (c_s m_s + c_k m_k)(θ − t₁), bundan c = (c_s m_s + c_k m_k)(θ − t₁)/[m(t₂ − θ)].", "Dyulong–Pti qonuni: xona haroratida ko‘pchilik qattiq jismlarning molyar issiqlik sig‘imi C_μ = cM ≈ 3R ≈ 25 J/(mol·K).", "Entropiya o‘zgarishi: issiq jism uchun ΔS₁ = mc·ln(Θ/T₂) < 0, sovuq suv va kalorimetr uchun ΔS₂ = (c_s m_s + c_k m_k)·ln(Θ/T₁) > 0. Jami ΔS = ΔS₁ + ΔS₂ > 0 — jarayon qaytmas."], ["Heat balance: c·m(t₂ − θ) = (c_w m_w + c_c m_c)(θ − t₁), so c = (c_w m_w + c_c m_c)(θ − t₁)/[m(t₂ − θ)].", "Dulong–Petit law: at room temperature the molar heat capacity of most solids is C_μ = cM ≈ 3R ≈ 25 J/(mol·K).", "Entropy change: for the hot body ΔS₁ = mc·ln(Θ/T₂) < 0, for the cold water and calorimeter ΔS₂ = (c_w m_w + c_c m_c)·ln(Θ/T₁) > 0. In total ΔS = ΔS₁ + ΔS₂ > 0: the process is irreversible."], ["Тепловой баланс: c·m(t₂ − θ) = (c_в m_в + c_к m_к)(θ − t₁), откуда c = (c_в m_в + c_к m_к)(θ − t₁)/[m(t₂ − θ)].", "Закон Дюлонга–Пти: при комнатной температуре молярная теплоёмкость большинства твёрдых тел C_μ = cM ≈ 3R ≈ 25 Дж/(моль·К).", "Изменение энтропии: для горячего тела ΔS₁ = mc·ln(Θ/T₂) < 0, для холодной воды и калориметра ΔS₂ = (c_в m_в + c_к m_к)·ln(Θ/T₁) > 0. Всего ΔS = ΔS₁ + ΔS₂ > 0 — процесс необратим."]],
+    formulas: [
+      { tex: "c=\\dfrac{(c_s m_s+c_k m_k)(\\theta-t_1)}{m(t_2-\\theta)}", note: ["solishtirma issiqlik sig‘imi", "specific heat", "удельная теплоёмкость"] },
+      { tex: "\\Delta S=mc\\ln\\dfrac{\\Theta}{T_2}+(c_s m_s+c_k m_k)\\ln\\dfrac{\\Theta}{T_1}>0", note: ["entropiya o‘zgarishi", "entropy change", "изменение энтропии"] },
+    ],
+    procedure: [["Metall va uning massasini tanlang.", "«Namunani tushirish» ni bosing va termometrni kuzating.", "θ barqarorlashgach natija jadvalga yoziladi; «Yangi tajriba» bilan qaytaring.", "Har bir metall uchun c, C_μ va ΔS ni toping."], ["Choose the metal and its mass.", "Press Drop sample and watch the thermometer.", "When θ settles the result is logged; repeat with New run.", "Find c, C_μ and ΔS for each metal."], ["Выберите металл и его массу.", "Нажмите «Опустить образец» и следите за термометром.", "После установления θ результат записывается; повторите кнопкой «Новый опыт».", "Найдите c, C_μ и ΔS для каждого металла."]],
+    questions: [["Issiqlik balansi tenglamasini yozing.", "Dyulong–Pti qonunining molekulyar-kinetik izohi qanday?", "Nima uchun past haroratlarda bu qonun buziladi?", "Nima uchun issiqlik almashinuvida jami entropiya ortadi?"], ["Write the heat-balance equation.", "What is the molecular-kinetic explanation of the Dulong–Petit law?", "Why does the law fail at low temperatures?", "Why does the total entropy increase in heat exchange?"], ["Запишите уравнение теплового баланса.", "Каково молекулярно-кинетическое объяснение закона Дюлонга–Пти?", "Почему закон нарушается при низких температурах?", "Почему при теплообмене суммарная энтропия возрастает?"]],
+    safety: ["Qaynoq namunani faqat ip yoki qisqich bilan ushlang.", "Handle the hot sample only by its thread or with tongs.", "Горячий образец держите только за нить или щипцами."],
+  });
+  M.SIMS.L11 = function (ctx) {
+    const T = ctx.T, cAl = 900, mk = 0.045, mw = 0.15;
+    const MET = { al: { name: L3(["alyuminiy", "aluminium", "алюминий"]), c: 900, M: 0.02698, col: "#c9ced6" }, cu: { name: L3(["mis", "copper", "медь"]), c: 385, M: 0.06355, col: "#c47a4a" }, fe: { name: L3(["po‘lat", "steel", "сталь"]), c: 460, M: 0.05585, col: "#7d848e" }, br: { name: L3(["latun", "brass", "латунь"]), c: 380, M: 0.0645, col: "#c9a94a" }, pb: { name: L3(["qo‘rg‘oshin", "lead", "свинец"]), c: 130, M: 0.2072, col: "#5d6470" } };
+    const st = { met: "al", m: 0.1, t1: 20, t: 20, th: 20, phase: "idle", y: 0, wait: 0 };
+    const S = ctx.canvas(800, 460);
+    const Ck = cw * mw + cAl * mk;
+    ctx.select({ id: "met", label: L3(["Metall", "Metal", "Металл"]), value: st.met, options: Object.keys(MET).map((k) => ({ value: k, label: MET[k].name })), onChange: (v) => { st.met = v; reset(); } });
+    ctx.slider({ id: "m", label: L3(["Namuna massasi", "Sample mass", "Масса образца"]), min: 50, max: 250, step: 10, value: 100, unit: "g", digits: 0, onInput: (v) => { st.m = v / 1000; reset(); } });
+    ctx.buttons([{ label: L3(["Namunani tushirish", "Drop sample", "Опустить образец"]), primary: true, onClick: () => { if (st.phase !== "idle") reset(); st.phase = "drop"; } }, { label: L3(["Yangi tajriba", "New run", "Новый опыт"]), onClick: reset }]);
+    const roT = ctx.readout({ label: L3(["Termometr", "Thermometer", "Термометр"]), unit: "°C", digits: 1 });
+    function reset() { st.t1 = Math.round((19 + 2 * Math.random()) * 10) / 10; st.t = st.t1; st.phase = "idle"; st.y = 0; st.wait = 0; const mc = st.m * MET[st.met].c; st.th = (mc * 99.6 + Ck * st.t1) / (mc + Ck); }
+    reset();
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "met", label: L3(["Metall", "Metal", "Металл"]) }, { key: "m", label: "m", unit: "g", digits: 0 }, { key: "t1", label: "t₁", unit: "°C", digits: 1 }, { key: "th", label: "θ", unit: "°C", digits: 1 }, { key: "c", label: "c", unit: "J/(kg·K)", digits: 0 }, { key: "dS", label: "ΔS", unit: "J/K", digits: 2 }] });
+    ctx.onLang(() => table.rows.forEach((r) => { r.met = T(MET[r.key].name); }));
+    ctx.results(() => {
+      const rows = table.rows.filter((r) => r.key === st.met);
+      if (!rows.length) return [[L3(["Natija", "Result", "Результат"]), "—"]];
+      const c = ctx.mean(rows.map((r) => r.c)), last = rows[rows.length - 1];
+      return [[L3(["c (o‘rtacha)", "c (mean)", "c (среднее)"]), ctx.fmt(c, 0) + " J/(kg·K)", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), MET[st.met].c + " J/(kg·K)"], [L3(["Molyar issiqlik sig‘imi cM", "Molar heat capacity cM", "Молярная теплоёмкость cM"]), ctx.fmt(c * MET[st.met].M, 1) + " J/(mol·K)  (3R = " + ctx.fmt(24.94, 1) + ")"], ["ΔS₁ (" + T(L3(["metall", "metal", "металл"])) + ")", ctx.fmt(last.dS1, 3) + " J/K"], ["ΔS₂ (" + T(L3(["suv + kalorimetr", "water + calorimeter", "вода + калориметр"])) + ")", "+" + ctx.fmt(last.dS2, 3) + " J/K"], ["ΔS = ΔS₁ + ΔS₂", "+" + ctx.fmt(last.dS, 3) + " J/K > 0", true]];
+    });
+    ctx.loop((dt) => {
+      if (st.phase === "drop") { st.y += dt * 1.6; if (st.y >= 1) { st.y = 1; st.phase = "mix"; st.wait = 0; } }
+      if (st.phase === "mix") { st.wait += dt; st.t += (st.th - 0.12 - st.t) * (1 - Math.exp(-dt / 1.4)); if (st.wait > 7) { const th = Math.round(st.t * 10) / 10, met = MET[st.met]; const c = Ck * (th - st.t1) / (st.m * (100 - th)); const dS1 = st.m * c * Math.log((th + 273.15) / 373.15), dS2 = Ck * Math.log((th + 273.15) / (st.t1 + 273.15)); table.add({ key: st.met, met: T(met.name), m: st.m * 1000, t1: st.t1, th, c, dS: dS1 + dS2, dS1, dS2 }); st.phase = "done"; } }
+      roT.set(st.t);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      // qaynatgich
+      g.fillStyle = C.metal; D.rrect(g, 50, 260, 140, 130, 12); g.fill(); g.fillStyle = "rgba(70,140,230,.5)"; g.fillRect(58, 290, 124, 92);
+      for (let k = 0; k < 6; k++) { const yy = 380 - ((Date.now() / 8 + k * 17) % 90); g.strokeStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc(70 + k * 20, yy, 3, 0, TAU); g.stroke(); }
+      g.fillStyle = "#e8743b"; for (let k = 0; k < 6; k++) { g.beginPath(); g.moveTo(62 + k * 21, 420); g.lineTo(72 + k * 21, 398 - 6 * Math.sin(Date.now() / 110 + k)); g.lineTo(82 + k * 21, 420); g.fill(); }
+      D.text(g, "100 °C", 120, 250, { size: 13, align: "center", color: C.muted });
+      // namuna traektoriyasi
+      const sx = st.phase === "idle" ? 120 : 120 + (420 - 120) * Math.min(1, st.y * 1.4), sy = st.phase === "idle" ? 330 : (st.y < 0.7 ? 330 - Math.sin(st.y / 0.7 * Math.PI) * 180 : 330 + (st.y - 0.7) / 0.3 * 40);
+      const side = 18 + 10 * Math.cbrt(st.m / 0.1);
+      calor(g, C, D, 340, 250, 160, 150, 0.7, st.t);
+      line(g, [[sx, sy - side / 2], [sx, 40]], C.muted, 1);
+      g.fillStyle = MET[st.met].col; g.fillRect(sx - side / 2, sy - side / 2, side, side); g.strokeStyle = C.ink; g.lineWidth = 1; g.strokeRect(sx - side / 2, sy - side / 2, side, side);
+      D.text(g, ctx.fmt(st.t, 1) + " °C", 560, 110, { size: 28, weight: 700, fam: "mono" });
+      D.text(g, T(MET[st.met].name) + ", m = " + Math.round(st.m * 1000) + " g", 560, 145, { size: 14, color: C.muted });
+      D.text(g, "m_s = 150 g, t₁ = " + ctx.fmt(st.t1, 1) + " °C", 560, 170, { size: 14, color: C.muted });
+      D.text(g, "cm(t₂ − θ) = C(θ − t₁)", 540, 430, { size: 14, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+
+  /* ============ 12. Muzning erish solishtirma issiqligi ============ */
+  M.lab("L12", {
+    title: ["Muzning erish solishtirma issiqligini aniqlash", "Determining the specific latent heat of fusion of ice", "Определение удельной теплоты плавления льда"],
+    aim: ["Muzni iliq suvda eritib, issiqlik balansidan λ ni aniqlash va erishdagi entropiya o‘zgarishini hisoblash.", "Melt ice in warm water, determine λ from the heat balance and calculate the entropy change on melting.", "Растопив лёд в тёплой воде, определить λ из теплового баланса и рассчитать изменение энтропии при плавлении."],
+    virtual: ["Kalorimetrda iliq suv bor. 0 °C li quruq muz bo‘lagini tashlang: muz erib, harorat θ gacha tushadi. Muz massasi tarozi ko‘rsatkichi farqidan topiladi.", "The calorimeter holds warm water. Drop in a dry piece of ice at 0 °C: the ice melts and the temperature falls to θ. The ice mass is found from the change in the balance reading.", "В калориметре тёплая вода. Бросьте сухой кусок льда при 0 °C: лёд тает, и температура падает до θ. Масса льда находится по изменению показаний весов."],
+    equipment: [["Kalorimetr (m_k = 45 g, alyumin)", "Tayyor muz bo‘laklari (0 °C), filtr qog‘oz", "Elektron tarozi, termometr"], ["Calorimeter (m_c = 45 g, aluminium)", "Pieces of melting ice (0 °C), filter paper", "Electronic balance, thermometer"], ["Калориметр (m_к = 45 г, алюминий)", "Кусочки тающего льда (0 °C), фильтровальная бумага", "Электронные весы, термометр"]],
+    theory: [["Suv va kalorimetr beradigan issiqlik (c_s m_s + c_k m_k)(t₁ − θ) muzni eritishga λm va hosil bo‘lgan suvni 0 °C dan θ gacha isitishga c_s m θ sarflanadi.", "Demak λ = [(c_s m_s + c_k m_k)(t₁ − θ) − c_s m θ]/m. Jadval qiymati λ = 334 kJ/kg.", "Erishda entropiya ΔS = λm/T₀ ga ortadi (T₀ = 273 K): kristall panjara tartibi yo‘qoladi."], ["The heat given by the water and calorimeter (c_w m_w + c_c m_c)(t₁ − θ) goes into melting the ice, λm, and warming the melt water from 0 °C to θ, c_w m θ.", "So λ = [(c_w m_w + c_c m_c)(t₁ − θ) − c_w m θ]/m. Table value λ = 334 kJ/kg.", "On melting the entropy rises by ΔS = λm/T₀ (T₀ = 273 K): the order of the crystal lattice is lost."], ["Теплота, отданная водой и калориметром (c_в m_в + c_к m_к)(t₁ − θ), идёт на плавление льда λm и нагрев талой воды от 0 °C до θ: c_в m θ.", "Значит λ = [(c_в m_в + c_к m_к)(t₁ − θ) − c_в m θ]/m. Табличное значение λ = 334 кДж/кг.", "При плавлении энтропия возрастает на ΔS = λm/T₀ (T₀ = 273 К): теряется порядок кристаллической решётки."]],
+    formulas: [
+      { tex: "\\lambda=\\dfrac{(c_s m_s+c_k m_k)(t_1-\\theta)-c_s m\\,\\theta}{m}", note: ["issiqlik balansi", "heat balance", "тепловой баланс"] },
+      { tex: "\\Delta S=\\dfrac{\\lambda m}{T_0}", note: ["erishda entropiya ortishi", "entropy increase on melting", "рост энтропии при плавлении"] },
+    ],
+    procedure: [["Suv massasini tanlang; boshlang‘ich harorat t₁ ko‘rsatiladi.", "«Muzni tashlash» ni bosing va aralashtiring.", "Muz to‘liq erib, harorat barqarorlashgach natija yoziladi.", "Tajribani 3 marta takrorlang."], ["Choose the water mass; the initial temperature t₁ is shown.", "Press Drop ice and stir.", "When the ice has melted and the temperature settles, the result is logged.", "Repeat 3 times."], ["Выберите массу воды; показывается начальная температура t₁.", "Нажмите «Бросить лёд» и перемешивайте.", "Когда лёд растает и температура установится, результат запишется.", "Повторите опыт 3 раза."]],
+    questions: [["Nima uchun muzni filtr qog‘oz bilan quritish kerak?", "Erish jarayonida harorat nima uchun o‘zgarmaydi?", "Boshlang‘ich harorat xona haroratidan qancha yuqori bo‘lishi maqsadga muvofiq?", "Erish va qotishda entropiya qanday o‘zgaradi?"], ["Why must the ice be dried with filter paper?", "Why does the temperature stay constant during melting?", "How far above room temperature should the initial temperature be?", "How does entropy change on melting and on freezing?"], ["Зачем лёд обсушивают фильтровальной бумагой?", "Почему при плавлении температура не меняется?", "Насколько начальная температура должна превышать комнатную?", "Как меняется энтропия при плавлении и отвердевании?"]],
+    safety: ["Kalorimetrni stolning chetiga qo‘ymang; to‘kilgan suvni darhol arting.", "Do not place the calorimeter at the table's edge; wipe up spills at once.", "Не ставьте калориметр на край стола; пролитую воду сразу вытирайте."],
+  });
+  M.SIMS.L12 = function (ctx) {
+    const T = ctx.T, cAl = 900, mk = 0.045, lam = 334e3;
+    const st = { mw: 0.2, t1: 36, t: 36, mi: 0.03, left: 0, phase: "idle", wait: 0, y: 0 };
+    const S = ctx.canvas(800, 460);
+    ctx.select({ id: "mw", label: L3(["Kalorimetrdagi suv", "Water in calorimeter", "Вода в калориметре"]), value: "200", options: ["150", "200", "250"].map((v) => ({ value: v, label: v + " g" })), onChange: (v) => { st.mw = +v / 1000; reset(); } });
+    ctx.buttons([{ label: L3(["Muzni tashlash", "Drop ice", "Бросить лёд"]), primary: true, onClick: () => { if (st.phase !== "idle") reset(); st.phase = "drop"; } }, { label: L3(["Yangi tajriba", "New run", "Новый опыт"]), onClick: reset }]);
+    const roT = ctx.readout({ label: L3(["Termometr", "Thermometer", "Термометр"]), unit: "°C", digits: 1 });
+    const roM = ctx.readout({ label: L3(["Tarozi", "Balance", "Весы"]), unit: "g", digits: 1 });
+    function reset() { st.t1 = Math.round((34 + 4 * Math.random()) * 10) / 10; st.t = st.t1; st.mi = Math.round((22 + 14 * Math.random()) * 10) / 10 / 1000; st.left = st.mi; st.phase = "idle"; st.wait = 0; st.y = 0; }
+    reset();
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "mw", label: "m_s", unit: "g", digits: 0 }, { key: "t1", label: "t₁", unit: "°C", digits: 1 }, { key: "m", label: "m", unit: "g", digits: 1 }, { key: "th", label: "θ", unit: "°C", digits: 1 }, { key: "l", label: "λ", unit: "kJ/kg", digits: 0 }] });
+    ctx.results(() => {
+      if (!table.rows.length) return [[L3(["Natija", "Result", "Результат"]), "—"]];
+      const l = ctx.mean(table.rows.map((r) => r.l)), last = table.rows[table.rows.length - 1];
+      return [[L3(["λ (o‘rtacha)", "λ (mean)", "λ (среднее)"]), ctx.fmt(l, 0) + " kJ/kg", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), "334 kJ/kg"], [L3(["Erishdagi ΔS (oxirgi tajriba)", "ΔS on melting (last run)", "ΔS при плавлении (последний опыт)"]), ctx.fmt(l * 1e3 * last.m / 1000 / 273.15, 1) + " J/K"]];
+    });
+    ctx.loop((dt) => {
+      const Ck = cw * st.mw + cAl * mk;
+      if (st.phase === "drop") { st.y += dt * 2; if (st.y >= 1) { st.y = 1; st.phase = "melt"; } }
+      if (st.phase === "melt") {
+        const sp = 4, rate = Math.min(st.left, 0.0025 * Math.max(0.3, st.t / 30) * dt * sp * (0.25 + Math.cbrt(st.left / 0.03)));
+        st.left -= rate; const melted = st.mi - st.left;
+        st.t -= rate * (lam + cw * st.t) / (Ck + cw * melted);
+        if (st.left <= 1e-6) { st.left = 0; st.phase = "mix"; st.wait = 0; }
+        st.t += 0.1 * (22 - st.t) * dt * sp / (Ck + cw * st.mi);
+      }
+      if (st.phase === "mix") {
+        st.wait += dt; if (st.wait > 2) { const th = Math.round(st.t * 10) / 10, m = Math.round(st.mi * 1e4) / 10; const l = ((cw * st.mw + cAl * mk) * (st.t1 - th) - cw * m / 1000 * th) / (m / 1000); table.add({ mw: st.mw * 1000, t1: st.t1, m, th, l: l / 1000 }); st.phase = "done"; }
+      }
+      roT.set(st.t); roM.set((mk + st.mw + (st.phase === "idle" ? 0 : st.mi)) * 1000);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      calor(g, C, D, 300, 220, 180, 170, 0.7 + 0.15 * (st.mi - st.left) / 0.03 * (st.phase === "idle" ? 0 : 1) * 0.3, st.t);
+      // muz
+      if (st.left > 0) { const side = 34 * Math.cbrt(st.left / 0.03); const x = st.phase === "idle" ? 150 : 150 + (370 - 150) * st.y, y = st.phase === "idle" ? 200 : (st.phase === "drop" ? 200 - Math.sin(st.y * Math.PI) * 90 + st.y * 80 : 290); g.fillStyle = "rgba(225,240,255,.95)"; g.strokeStyle = "#8fb3d9"; g.lineWidth = 1.5; g.save(); g.translate(x, y); g.rotate(0.25); g.fillRect(-side / 2, -side / 2, side, side); g.strokeRect(-side / 2, -side / 2, side, side); g.restore(); }
+      if (st.phase === "idle") { g.fillStyle = C.surface; g.fillRect(100, 222, 100, 10); D.text(g, "0 °C", 150, 255, { size: 13, align: "center", color: C.muted }); }
+      g.fillStyle = C.ink; D.rrect(g, 290, 400, 200, 34, 6); g.fill(); D.text(g, ctx.fmt((mk + st.mw + (st.phase === "idle" ? 0 : st.mi)) * 1000, 1) + " g", 390, 423, { size: 15, align: "center", fam: "mono", color: "#7fe0a0", weight: 700 });
+      D.text(g, ctx.fmt(st.t, 1) + " °C", 560, 110, { size: 28, weight: 700, fam: "mono" });
+      D.text(g, "t₁ = " + ctx.fmt(st.t1, 1) + " °C", 560, 145, { size: 14, color: C.muted });
+      D.text(g, "λm + c m θ = C(t₁ − θ)", 540, 380, { size: 14, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+
+  /* ============ 13. Chiziqli kengayish ============ */
+  M.lab("L13", {
+    title: ["Qattiq jismlarning chiziqli issiqlik kengayish koeffitsiyentini aniqlash", "Determining the coefficient of linear thermal expansion of solids", "Определение коэффициента линейного теплового расширения твёрдых тел"],
+    aim: ["Metall sterjen uzayishini harorat funksiyasi sifatida o‘lchab, α ni aniqlash.", "Measure the elongation of a metal rod as a function of temperature and determine α.", "Измерив удлинение металлического стержня в зависимости от температуры, определить α."],
+    virtual: ["Uzunligi l₀ = 600 mm bo‘lgan quvursimon sterjen ichidan termostat suvi oqadi. Bir uchi mahkamlangan, ikkinchisiga indikator soat (0,01 mm) tiralgan. Termostat haroratini o‘rnating, sterjen harorati barqarorlashgach «Yozish» ni bosing.", "Thermostat water flows through a tubular rod of length l₀ = 600 mm. One end is fixed and a dial indicator (0.01 mm) rests on the other. Set the thermostat temperature and press Record when the rod temperature settles.", "Через трубчатый стержень длиной l₀ = 600 мм протекает вода термостата. Один конец закреплён, ко второму упирается индикатор часового типа (0,01 мм). Установите температуру термостата и, когда температура стержня установится, нажмите «Записать»."],
+    equipment: [["Quvursimon sterjenlar (Cu, Al, po‘lat, latun), l₀ = 600 mm", "Termostat", "Indikator soat (0,01 mm)", "Termometr"], ["Tubular rods (Cu, Al, steel, brass), l₀ = 600 mm", "Thermostat", "Dial indicator (0.01 mm)", "Thermometer"], ["Трубчатые стержни (Cu, Al, сталь, латунь), l₀ = 600 мм", "Термостат", "Индикатор часового типа (0,01 мм)", "Термометр"]],
+    theory: [["Atomlarning o‘zaro ta’sir potensiali nosimmetrik (ango‘armonik): harorat ortganda tebranish amplitudasi oshib, o‘rtacha masofa kattalashadi.", "Kichik harorat oraliqlarida Δl = αl₀Δt, ya’ni α = Δl/(l₀Δt).", "Δl(Δt) grafigining qiyaligi k = αl₀. Hajmiy kengayish koeffitsiyenti izotrop jismlar uchun β ≈ 3α."], ["The interatomic potential is asymmetric (anharmonic): as temperature rises the oscillation amplitude grows and the mean spacing increases.", "For small temperature ranges Δl = αl₀Δt, so α = Δl/(l₀Δt).", "The slope of Δl against Δt is k = αl₀. For isotropic bodies the volume expansion coefficient β ≈ 3α."], ["Потенциал взаимодействия атомов несимметричен (ангармоничен): с ростом температуры амплитуда колебаний растёт, и среднее расстояние увеличивается.", "В небольших интервалах температур Δl = αl₀Δt, то есть α = Δl/(l₀Δt).", "Наклон графика Δl(Δt) k = αl₀. Для изотропных тел коэффициент объёмного расширения β ≈ 3α."]],
+    formulas: [
+      { tex: "\\alpha=\\dfrac{\\Delta l}{l_0\\,\\Delta t}=\\dfrac{k}{l_0}", note: ["ishchi formula", "working formula", "рабочая формула"] },
+      { tex: "\\beta\\approx3\\alpha", note: ["hajmiy kengayish", "volume expansion", "объёмное расширение"] },
+    ],
+    procedure: [["Sterjenni tanlang. Boshlang‘ich holatda (20 °C) «Yozish» ni bosing.", "Termostatni 30, 40, … 80 °C ga o‘rnatib, har safar barqarorlashgach yozing.", "Δl(Δt) grafigi qiyaligidan α ni toping.", "Turli metallarni solishtiring."], ["Choose the rod. Press Record in the initial state (20 °C).", "Set the thermostat to 30, 40, … 80 °C and record each time once it has settled.", "Find α from the slope of the Δl(Δt) graph.", "Compare different metals."], ["Выберите стержень. В начальном состоянии (20 °C) нажмите «Записать».", "Устанавливая термостат на 30, 40, … 80 °C, каждый раз записывайте после установления.", "Найдите α по наклону графика Δl(Δt).", "Сравните разные металлы."]],
+    questions: [["Issiqlik kengayishining molekulyar sababi nima?", "Garmonik potensialda kengayish bo‘ladimi?", "Relslar orasida nima uchun tirqish qoldiriladi?", "β ≈ 3α ni isbotlang."], ["What is the molecular cause of thermal expansion?", "Would there be expansion in a harmonic potential?", "Why are gaps left between rails?", "Prove that β ≈ 3α."], ["Какова молекулярная причина теплового расширения?", "Было бы расширение в гармоническом потенциале?", "Зачем между рельсами оставляют зазоры?", "Докажите, что β ≈ 3α."]],
+    safety: ["Termostat suvi 80 °C gacha qiziydi: shlanglar ulanishini tekshiring, issiq sterjenga tegmang.", "The thermostat water reaches 80 °C: check the hose connections and do not touch the hot rod.", "Вода термостата нагревается до 80 °C: проверьте соединения шлангов, не касайтесь горячего стержня."],
+  });
+  M.SIMS.L13 = function (ctx) {
+    const T = ctx.T, l0 = 600;
+    const ROD = { cu: { name: L3(["mis", "copper", "медь"]), a: 16.8e-6, col: "#c47a4a" }, al: { name: L3(["alyuminiy", "aluminium", "алюминий"]), a: 23.1e-6, col: "#c9ced6" }, fe: { name: L3(["po‘lat", "steel", "сталь"]), a: 12.0e-6, col: "#7d848e" }, br: { name: L3(["latun", "brass", "латунь"]), a: 19.0e-6, col: "#c9a94a" } };
+    const st = { rod: "cu", set: 20, bath: 20, tr: 20 };
+    const S = ctx.canvas(800, 460);
+    const dl = () => ROD[st.rod].a * l0 * (st.tr - 20) * (1 + 0.0006 * (st.tr - 20));
+    ctx.select({ id: "rod", label: L3(["Sterjen", "Rod", "Стержень"]), value: st.rod, options: Object.keys(ROD).map((k) => ({ value: k, label: ROD[k].name })), onChange: (v) => { st.rod = v; st.set = st.bath = st.tr = 20; sl.set(20); upd(); } });
+    const sl = ctx.slider({ id: "set", label: L3(["Termostat", "Thermostat", "Термостат"]), min: 20, max: 80, step: 5, value: 20, unit: "°C", digits: 0, onInput: (v) => { st.set = v; } });
+    ctx.buttons([{ label: L3(["Yozish", "Record", "Записать"]), primary: true, onClick: () => { const t = Math.round(st.tr * 10) / 10, d = Math.round((dl() + ctx.gauss(0.004)) * 100) / 100; table.add({ key: st.rod, rod: T(ROD[st.rod].name), t, dt: Math.round((t - 20) * 10) / 10, dl: d }); } }]);
+    const roT = ctx.readout({ label: L3(["Sterjen harorati", "Rod temperature", "Температура стержня"]), unit: "°C", digits: 1 });
+    const roD = ctx.readout({ label: "Δl", unit: "mm", digits: 2 });
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "rod", label: L3(["Sterjen", "Rod", "Стержень"]) }, { key: "t", label: "t", unit: "°C", digits: 1 }, { key: "dt", label: "Δt", unit: "K", digits: 1 }, { key: "dl", label: "Δl", unit: "mm", digits: 2 }] });
+    ctx.onLang(() => table.rows.forEach((r) => { r.rod = T(ROD[r.key].name); }));
+    const chart = ctx.chart({ x: { label: "Δt", unit: "K" }, y: { label: "Δl", unit: "mm" }, fit: "line", xmin: 0, xmax: 60 });
+    function upd() { chart.set([{ label: ROD[st.rod].name, points: table.rows.filter((r) => r.key === st.rod).map((r) => [r.dt, r.dl]) }]); }
+    table.onChange = upd;
+    ctx.results(() => {
+      const pts = table.rows.filter((r) => r.key === st.rod).map((r) => [r.dt, r.dl]);
+      if (pts.length < 3) return [[L3(["Natija", "Result", "Результат"]), L3(["kamida 3 nuqta oling", "take at least 3 points", "снимите хотя бы 3 точки"])]];
+      const f = ctx.linfit(pts);
+      return [[L3(["Qiyalik k", "Slope k", "Наклон k"]), ctx.fmt(f.k * 1000, 2) + " µm/K"], ["α = k / l₀", ctx.fmt(f.k / l0 * 1e6, 1) + "·10⁻⁶ K⁻¹", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), ctx.fmt(ROD[st.rod].a * 1e6, 1) + "·10⁻⁶ K⁻¹"], ["R²", ctx.fmt(f.r2, 4)]];
+    });
+    ctx.loop((dt) => {
+      const sp = 4; st.bath += (st.set - st.bath) * (1 - Math.exp(-dt * sp / 12)); st.tr += (st.bath - st.tr) * (1 - Math.exp(-dt * sp / 6));
+      roT.set(st.tr); roD.set(dl());
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      const y = 230, x0 = 80, len = 480 + dl() * 40;
+      g.fillStyle = C.metal; g.fillRect(50, y - 60, 30, 120);
+      const grd = g.createLinearGradient(0, y - 12, 0, y + 12); grd.addColorStop(0, ROD[st.rod].col); grd.addColorStop(0.5, "#ffffff"); grd.addColorStop(1, ROD[st.rod].col);
+      g.fillStyle = grd; g.fillRect(x0, y - 12, len, 24); g.strokeStyle = C.ink; g.lineWidth = 1; g.strokeRect(x0, y - 12, len, 24);
+      const hot = (st.tr - 20) / 60; g.fillStyle = `rgba(230,90,30,${0.35 * hot})`; g.fillRect(x0, y - 12, len, 24);
+      line(g, [[x0 + 30, y + 12], [x0 + 30, y + 80], [x0 - 40, y + 80]], "#3c7dd9", 4); line(g, [[x0 + len - 30, y + 12], [x0 + len - 30, y + 80], [x0 + len + 10, y + 80]], "#3c7dd9", 4);
+      // indikator soat
+      const cx = 660, cy = y, R = 56; line(g, [[x0 + len, y], [cx - R, y]], C.ink, 3);
+      g.fillStyle = C.surface; g.beginPath(); g.arc(cx, cy, R, 0, TAU); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 3; g.stroke();
+      for (let k = 0; k < 100; k += 2) { const a = -Math.PI / 2 + k / 100 * TAU; line(g, [[cx + (R - 4) * Math.cos(a), cy + (R - 4) * Math.sin(a)], [cx + (R - (k % 10 ? 9 : 15)) * Math.cos(a), cy + (R - (k % 10 ? 9 : 15)) * Math.sin(a)]], C.ink, 1); }
+      const a = -Math.PI / 2 + (dl() % 1) * TAU; D.arrow(g, cx, cy, cx + (R - 12) * Math.cos(a), cy + (R - 12) * Math.sin(a), C.bad, 2.2);
+      D.text(g, ctx.fmt(dl(), 2) + " mm", cx, cy + R + 26, { size: 17, align: "center", weight: 700, fam: "mono" });
+      // termostat
+      g.fillStyle = C.surface; D.rrect(g, 80, 360, 170, 70, 8); g.fill(); g.strokeStyle = C.ink; g.lineWidth = 1.5; g.beginPath(); D.rrect(g, 80, 360, 170, 70, 8); g.stroke();
+      D.text(g, T(L3(["Termostat", "Thermostat", "Термостат"])), 165, 382, { size: 13, align: "center", color: C.muted });
+      D.text(g, ctx.fmt(st.bath, 1) + " °C", 165, 414, { size: 20, align: "center", weight: 700, fam: "mono" });
+      D.text(g, "l₀ = 600 mm, " + T(ROD[st.rod].name), 300, 140, { size: 14, weight: 700 });
+      D.text(g, "α = Δl / (l₀Δt)", 470, 420, { size: 15, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+
+  /* ============ 14. Suyuqlikning hajmiy kengayishi ============ */
+  M.lab("L14", {
+    title: ["Suyuqlikning hajmiy kengayish koeffitsiyentini dilatometr yordamida aniqlash", "Determining the volume expansion coefficient of a liquid with a dilatometer", "Определение коэффициента объёмного расширения жидкости дилатометром"],
+    aim: ["Dilatometr kapillyaridagi sath ko‘tarilishini o‘lchab, β ni aniqlash va suvning anomal kengayishini kuzatish.", "Measure the rise of the level in the dilatometer capillary, determine β and observe the anomalous expansion of water.", "Измеряя подъём уровня в капилляре дилатометра, определить β и пронаблюдать аномальное расширение воды."],
+    virtual: ["Hajmi V₀ = 20 cm³ bo‘lgan shisha kolba ingichka kapillyar bilan tugaydi (kesimi S = 7,0 mm²). Kolba suv hammomida. Hammom haroratini o‘zgartirib, kapillyardagi sath h ni yozing (20 °C da h = 0).", "A glass bulb of volume V₀ = 20 cm³ ends in a narrow capillary (cross-section S = 7.0 mm²). The bulb sits in a water bath. Change the bath temperature and record the level h in the capillary (h = 0 at 20 °C).", "Стеклянная колба объёмом V₀ = 20 см³ заканчивается узким капилляром (сечение S = 7,0 мм²). Колба в водяной бане. Меняя температуру бани, записывайте уровень h в капилляре (h = 0 при 20 °C)."],
+    equipment: [["Dilatometr: V₀ = 20 cm³, S = 7,0 mm²", "Termostatlangan suv hammomi (2–60 °C)", "Millimetrli shkala, termometr"], ["Dilatometer: V₀ = 20 cm³, S = 7.0 mm²", "Thermostatted water bath (2–60 °C)", "Millimetre scale, thermometer"], ["Дилатометр: V₀ = 20 см³, S = 7,0 мм²", "Термостатированная водяная баня (2–60 °C)", "Миллиметровая шкала, термометр"]],
+    theory: [["Suyuqlik hajmi V = V₀(1 + βΔt). Idish ham kengayadi, shuning uchun kapillyarda faqat ko‘rinma o‘zgarish ΔV_k = Sh kuzatiladi: β_k = Sh/(V₀Δt).", "Haqiqiy koeffitsiyent β = β_k + 3α_shisha, oddiy shisha uchun 3α ≈ 2,5·10⁻⁵ K⁻¹.", "Suv anomal: 0 dan 4 °C gacha isitilganda u qisqaradi, 4 °C da zichligi maksimal. Buni vodorod bog‘lari hosil qilgan ochiq tuzilma bilan izohlash mumkin."], ["Liquid volume V = V₀(1 + βΔt). The vessel also expands, so the capillary shows only the apparent change ΔV_a = Sh: β_a = Sh/(V₀Δt).", "The true coefficient β = β_a + 3α_glass; for ordinary glass 3α ≈ 2.5·10⁻⁵ K⁻¹.", "Water is anomalous: heated from 0 to 4 °C it contracts, and its density is greatest at 4 °C. This is explained by the open structure formed by hydrogen bonds."], ["Объём жидкости V = V₀(1 + βΔt). Сосуд тоже расширяется, поэтому в капилляре видно лишь кажущееся изменение ΔV_к = Sh: β_к = Sh/(V₀Δt).", "Истинный коэффициент β = β_к + 3α_стекла; для обычного стекла 3α ≈ 2,5·10⁻⁵ К⁻¹.", "Вода аномальна: при нагревании от 0 до 4 °C она сжимается, её плотность максимальна при 4 °C. Это объясняется ажурной структурой, образованной водородными связями."]],
+    formulas: [
+      { tex: "\\beta=\\dfrac{S\\,\\Delta h}{V_0\\,\\Delta t}+3\\alpha_{sh}", note: ["ishchi formula", "working formula", "рабочая формула"] },
+    ],
+    procedure: [["Suyuqlikni tanlang.", "Hammom haroratini 20 °C dan boshlab 5 K qadam bilan o‘zgartiring; barqarorlashgach «Yozish».", "h(t) grafigidan β ni toping.", "Suv uchun 2–10 °C oralig‘ida batafsil o‘lchab, anomaliyani ko‘ring."], ["Choose the liquid.", "Change the bath temperature in 5 K steps from 20 °C; press Record once settled.", "Find β from the h(t) graph.", "For water, measure in detail between 2 and 10 °C to see the anomaly."], ["Выберите жидкость.", "Меняйте температуру бани с шагом 5 К от 20 °C; после установления — «Записать».", "Найдите β по графику h(t).", "Для воды подробно измерьте интервал 2–10 °C и увидьте аномалию."]],
+    questions: [["Nima uchun idishning kengayishini hisobga olish kerak?", "Suv anomaliyasining tabiatdagi ahamiyati nimada?", "Nima uchun suyuqliklarda β qattiq jismlarnikidan katta?", "β haroratga bog‘liqmi?"], ["Why must the expansion of the vessel be taken into account?", "What is the importance of water's anomaly in nature?", "Why is β larger for liquids than for solids?", "Does β depend on temperature?"], ["Почему нужно учитывать расширение сосуда?", "Каково значение аномалии воды в природе?", "Почему у жидкостей β больше, чем у твёрдых тел?", "Зависит ли β от температуры?"]],
+    safety: ["Dilatometr kapillyari mo‘rt — ehtiyotkorlik bilan ishlang.", "The dilatometer capillary is fragile: handle it with care.", "Капилляр дилатометра хрупкий — обращайтесь осторожно."],
+  });
+  M.SIMS.L14 = function (ctx) {
+    const T = ctx.T, V0 = 20, Smm = 7.0, a3 = 2.5e-5;
+    const rhoW = (t) => 1000 * (1 - (t + 288.9414) / (508929.2 * (t + 68.12963)) * (t - 3.9863) ** 2);
+    const LQ = { water: { name: L3(["suv", "water", "вода"]), v: (t) => rhoW(20) / rhoW(t), col: "rgba(110,170,240,.6)" }, eth: { name: L3(["etil spirti", "ethanol", "этиловый спирт"]), v: (t) => 1 + 1.04e-3 * (t - 20) + 1.6e-6 * (t - 20) ** 2, col: "rgba(190,215,245,.65)" }, gly: { name: L3(["glitserin", "glycerol", "глицерин"]), v: (t) => 1 + 5.0e-4 * (t - 20), col: "rgba(240,230,170,.7)" }, oil: { name: L3(["kungaboqar yog‘i", "sunflower oil", "подсолнечное масло"]), v: (t) => 1 + 7.2e-4 * (t - 20), col: "rgba(240,200,110,.6)" } };
+    const st = { lq: "water", set: 20, bath: 20 };
+    const S = ctx.canvas(800, 460);
+    const hOf = (t) => (V0 * (LQ[st.lq].v(t) - 1) - V0 * a3 * (t - 20)) * 1000 / Smm; // mm
+    ctx.select({ id: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]), value: st.lq, options: Object.keys(LQ).map((k) => ({ value: k, label: LQ[k].name })), onChange: (v) => { st.lq = v; st.set = st.bath = 20; sl.set(20); upd(); } });
+    const sl = ctx.slider({ id: "set", label: L3(["Hammom harorati", "Bath temperature", "Температура бани"]), min: 2, max: 60, step: 1, value: 20, unit: "°C", digits: 0, onInput: (v) => { st.set = v; } });
+    ctx.buttons([{ label: L3(["Yozish", "Record", "Записать"]), primary: true, onClick: () => { const t = Math.round(st.bath * 10) / 10; table.add({ key: st.lq, lq: T(LQ[st.lq].name), t, h: Math.round((hOf(st.bath) + ctx.gauss(0.15)) * 10) / 10 }); } }]);
+    const roT = ctx.readout({ label: L3(["Termometr", "Thermometer", "Термометр"]), unit: "°C", digits: 1 });
+    const roH = ctx.readout({ label: "h", unit: "mm", digits: 1 });
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "lq", label: L3(["Suyuqlik", "Liquid", "Жидкость"]) }, { key: "t", label: "t", unit: "°C", digits: 1 }, { key: "h", label: "h", unit: "mm", digits: 1 }] });
+    ctx.onLang(() => table.rows.forEach((r) => { r.lq = T(LQ[r.key].name); }));
+    const chart = ctx.chart({ x: { label: "t", unit: "°C" }, y: { label: "h", unit: "mm" }, fit: "none", xmin: 0, xmax: 60 });
+    function upd() { chart.set([{ label: LQ[st.lq].name, points: table.rows.filter((r) => r.key === st.lq).map((r) => [r.t, r.h]).sort((a, b) => a[0] - b[0]) }]); }
+    table.onChange = upd;
+    ctx.results(() => {
+      const pts = table.rows.filter((r) => r.key === st.lq && r.t >= 15).map((r) => [r.t, r.h]);
+      if (pts.length < 2) return [[L3(["Natija", "Result", "Результат"]), L3(["15 °C dan yuqorida kamida 2 nuqta oling", "take at least 2 points above 15 °C", "снимите хотя бы 2 точки выше 15 °C"])]];
+      const f = ctx.linfit(pts), ba = f.k * Smm / 1000 / V0, tm = ctx.mean(pts.map((p) => p[0]));
+      const ref = st.lq === "water" ? (LQ.water.v(tm + 0.5) - LQ.water.v(tm - 0.5)) / LQ.water.v(tm) : (LQ[st.lq].v(tm + 0.5) - LQ[st.lq].v(tm - 0.5)) / LQ[st.lq].v(tm);
+      const out = [[L3(["Ko‘rinma β_k", "Apparent β_a", "Кажущийся β_к"]), ctx.fmt(ba * 1e4, 2) + "·10⁻⁴ K⁻¹"], ["β = β_k + 3α", ctx.fmt((ba + a3) * 1e4, 2) + "·10⁻⁴ K⁻¹  (t̄ ≈ " + ctx.fmt(tm, 0) + " °C)", true], [L3(["Jadval qiymati", "Reference value", "Табличное значение"]), ctx.fmt(ref * 1e4, 2) + "·10⁻⁴ K⁻¹"]];
+      if (st.lq === "water") { const lo = table.rows.filter((r) => r.key === "water" && r.t < 10); if (lo.length >= 2) { const mn = lo.reduce((a, b) => (b.h < a.h ? b : a)); out.push([L3(["Eng past sath (suv)", "Lowest level (water)", "Наинизший уровень (вода)"]), "t ≈ " + ctx.fmt(mn.t, 0) + " °C"]); } }
+      return out;
+    });
+    ctx.loop((dt) => {
+      st.bath += (st.set - st.bath) * (1 - Math.exp(-dt * 4 / 10));
+      const h = hOf(st.bath); roT.set(st.bath); roH.set(h);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      // hammom
+      const cold = st.bath < 15 ? (15 - st.bath) / 13 : 0, warm = st.bath > 25 ? (st.bath - 25) / 35 : 0;
+      g.fillStyle = `rgba(${120 + 100 * warm},${170 - 40 * warm + 30 * cold},${230 - 80 * warm},.35)`; g.fillRect(120, 250, 260, 170); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(120, 230, 260, 190);
+      // kolba
+      g.fillStyle = LQ[st.lq].col; g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(250, 340, 58, 0, TAU); g.fill(); g.stroke();
+      const baseY = 200, sc = 2.2; // 20 °C sathi
+      g.fillStyle = C.surface; g.fillRect(244, 30, 12, 254); g.strokeRect(244, 30, 12, 254);
+      const yl = baseY - h * sc; g.fillStyle = LQ[st.lq].col.replace(/[\d.]+\)$/, "1)"); g.fillRect(246, Math.max(32, yl), 8, 284 - Math.max(32, yl));
+      g.fillStyle = C.surface; g.fillRect(272, 30, 40, 254); g.strokeStyle = C.muted; g.lineWidth = 1; g.strokeRect(272, 30, 40, 254);
+      for (let k = -30; k <= 75; k += 5) { const yy = baseY - k * sc; if (yy < 32 || yy > 282) continue; line(g, [[272, yy], [k % 10 ? 280 : 286, yy]], C.ink, 1); if (k % 20 === 0) D.text(g, String(k), 290, yy + 4, { size: 10, fam: "mono" }); }
+      line(g, [[236, yl], [270, yl]], C.bad, 1.5);
+      D.text(g, "h, mm", 272, 22, { size: 11, color: C.muted });
+      D.text(g, ctx.fmt(st.bath, 1) + " °C", 470, 110, { size: 28, weight: 700, fam: "mono" });
+      D.text(g, "h = " + ctx.fmt(h, 1) + " mm", 470, 150, { size: 18, weight: 700, fam: "mono" });
+      D.text(g, T(LQ[st.lq].name) + ",  V₀ = 20 cm³,  S = 7 mm²", 470, 185, { size: 13, color: C.muted });
+      D.text(g, "β = SΔh / (V₀Δt) + 3α", 470, 420, { size: 15, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+
+  /* ============ 15. Gaz bosimining haroratga bog‘liqligi ============ */
+  M.lab("L15", {
+    title: ["O‘zgarmas hajmda gaz bosimining haroratga bog‘liqligini o‘rganish (Sharl qonuni). Absolyut nolni aniqlash", "Pressure of a gas versus temperature at constant volume (Charles's/Gay-Lussac's law). Finding absolute zero", "Зависимость давления газа от температуры при постоянном объёме (закон Шарля). Определение абсолютного нуля"],
+    aim: ["Izoxorik jarayonda p(t) chiziqli ekanini tekshirish, bosimning termik koeffitsiyentini va absolyut nol haroratini ekstrapolyatsiya bilan topish.", "Check that p(t) is linear in an isochoric process, find the pressure coefficient and the temperature of absolute zero by extrapolation.", "Проверить линейность p(t) в изохорном процессе, найти термический коэффициент давления и температуру абсолютного нуля экстраполяцией."],
+    virtual: ["Havo to‘ldirilgan metall shar suv hammomiga botirilgan va raqamli manometrga ulangan (absolyut bosim). Hammomni muzli suvdan qaynashgacha isiting, har bir barqaror haroratda bosimni yozing.", "A metal sphere filled with air is immersed in a water bath and connected to a digital gauge (absolute pressure). Heat the bath from ice water to boiling and record the pressure at each steady temperature.", "Металлический шар с воздухом погружён в водяную баню и соединён с цифровым манометром (абсолютное давление). Нагревайте баню от ледяной воды до кипения и записывайте давление при каждой установившейся температуре."],
+    equipment: [["Havoli metall shar (V ≈ 0,5 L)", "Raqamli absolyut manometr (0,1 kPa)", "Isitgichli suv hammomi, muz", "Termometr"], ["Metal sphere with air (V ≈ 0.5 L)", "Digital absolute pressure gauge (0.1 kPa)", "Water bath with heater, ice", "Thermometer"], ["Металлический шар с воздухом (V ≈ 0,5 л)", "Цифровой манометр абсолютного давления (0,1 кПа)", "Водяная баня с нагревателем, лёд", "Термометр"]],
+    theory: [["Ideal gaz uchun V = const da p = p₀(1 + γt), γ = 1/273,15 K⁻¹ — bosimning termik koeffitsiyenti.", "p(t) to‘g‘ri chizig‘i p = 0 ga ekstrapolyatsiya qilinsa t₀ = −1/γ ≈ −273 °C — absolyut nol. Shunda p ~ T.", "Kichik xatoliklar: manometr trubkasidagi «o‘lik» hajm xona haroratida qoladi va idish biroz kengayadi."], ["For an ideal gas at V = const, p = p₀(1 + γt), with γ = 1/273.15 K⁻¹ the pressure coefficient.", "Extrapolating the line p(t) to p = 0 gives t₀ = −1/γ ≈ −273 °C: absolute zero. Then p ~ T.", "Small errors: the 'dead' volume in the gauge tube stays at room temperature, and the vessel expands slightly."], ["Для идеального газа при V = const p = p₀(1 + γt), γ = 1/273,15 К⁻¹ — термический коэффициент давления.", "Экстраполяция прямой p(t) к p = 0 даёт t₀ = −1/γ ≈ −273 °C — абсолютный ноль. Тогда p ~ T.", "Малые погрешности: «мёртвый» объём трубки манометра остаётся при комнатной температуре, и сосуд немного расширяется."]],
+    formulas: [
+      { tex: "p=p_0(1+\\gamma t),\\qquad \\gamma=\\dfrac{k}{p_0}", note: ["Sharl qonuni", "Charles's law", "закон Шарля"] },
+      { tex: "t_0=-\\dfrac{b}{k}=-\\dfrac{1}{\\gamma}", note: ["absolyut nol (p = kt + b)", "absolute zero (p = kt + b)", "абсолютный ноль (p = kt + b)"] },
+    ],
+    procedure: [["Hammomni 0 °C (muzli suv) holatida boshlang va bosimni yozing.", "Haroratni 10–15 K qadam bilan 95 °C gacha oshirib, har safar barqarorlashgach yozing.", "p(t) grafigini chizing; chiziqni p = 0 gacha davom ettiring.", "γ va t₀ ni toping, nazariy qiymat bilan solishtiring."], ["Start the bath at 0 °C (ice water) and record the pressure.", "Raise the temperature to 95 °C in 10–15 K steps, recording each time once settled.", "Plot p(t) and extend the line down to p = 0.", "Find γ and t₀ and compare with theory."], ["Начните с бани при 0 °C (ледяная вода) и запишите давление.", "Повышайте температуру до 95 °C шагами 10–15 К, записывая каждый раз после установления.", "Постройте график p(t), продолжите прямую до p = 0.", "Найдите γ и t₀, сравните с теорией."]],
+    questions: [["Sharl qonunini molekulyar-kinetik nazariya asosida tushuntiring.", "Nima uchun ekstrapolyatsiya bilan topilgan t₀ absolyut nol bo‘ladi?", "Real gazda past haroratda qonun qanday buziladi?", "O‘lik hajm t₀ ni qaysi tomonga siljitadi?"], ["Explain Charles's law using molecular-kinetic theory.", "Why is the extrapolated t₀ absolute zero?", "How does the law fail for a real gas at low temperature?", "In which direction does the dead volume shift t₀?"], ["Объясните закон Шарля на основе молекулярно-кинетической теории.", "Почему найденная экстраполяцией t₀ — абсолютный ноль?", "Как нарушается закон для реального газа при низких температурах?", "В какую сторону мёртвый объём смещает t₀?"]],
+    safety: ["Qaynayotgan suv hammomiga qo‘l tiqmang, isitgichni suvsiz yoqmang.", "Do not put your hands into the boiling bath and never switch on the heater without water.", "Не опускайте руки в кипящую баню, не включайте нагреватель без воды."],
+  });
+  M.SIMS.L15 = function (ctx) {
+    const T = ctx.T, Vs = 0.5, Vd = 0.003, Troom = 295.15, n_R = 100.0 * (Vs / 273.15 + Vd / Troom); // p0 ≈ 100 kPa da 0 °C
+    const pOf = (t) => n_R / (Vs * (1 + 3.6e-5 * t) / (t + 273.15) + Vd / Troom);
+    const st = { set: 0, bath: 0 };
+    const S = ctx.canvas(800, 460);
+    ctx.slider({ id: "set", label: L3(["Hammom harorati", "Bath temperature", "Температура бани"]), min: 0, max: 95, step: 5, value: 0, unit: "°C", digits: 0, onInput: (v) => { st.set = v; } });
+    ctx.buttons([{ label: L3(["Yozish", "Record", "Записать"]), primary: true, onClick: () => { const t = Math.round(st.bath * 10) / 10; table.add({ t, p: Math.round((pOf(st.bath) + ctx.gauss(0.05)) * 10) / 10 }); } }]);
+    const roT = ctx.readout({ label: L3(["Termometr", "Thermometer", "Термометр"]), unit: "°C", digits: 1 });
+    const roP = ctx.readout({ label: L3(["Manometr", "Gauge", "Манометр"]), unit: "kPa", digits: 1 });
+    const table = ctx.table({ columns: [{ key: "#", label: "№" }, { key: "t", label: "t", unit: "°C", digits: 1 }, { key: "p", label: "p", unit: "kPa", digits: 1 }] });
+    const chart = ctx.chart({ x: { label: "t", unit: "°C" }, y: { label: "p", unit: "kPa" }, fit: "line", xmin: -300, xmax: 100, ymin: 0, ymax: 140 });
+    table.onChange = () => chart.set([{ label: L3(["o‘lchashlar", "measurements", "измерения"]), points: table.rows.map((r) => [r.t, r.p]) }]);
+    ctx.results(() => {
+      if (table.rows.length < 3) return [[L3(["Natija", "Result", "Результат"]), L3(["kamida 3 nuqta oling", "take at least 3 points", "снимите хотя бы 3 точки"])]];
+      const f = ctx.linfit(table.rows.map((r) => [r.t, r.p])), t0 = -f.b / f.k;
+      return [["k = Δp/Δt", ctx.fmt(f.k, 4) + " kPa/K"], ["p₀ (0 °C)", ctx.fmt(f.b, 1) + " kPa"], ["γ = k/p₀", ctx.fmt(f.k / f.b * 1e3, 3) + "·10⁻³ K⁻¹  (1/273.15 K = " + ctx.fmt(3.661, 3) + "·10⁻³)"], [L3(["Absolyut nol t₀", "Absolute zero t₀", "Абсолютный ноль t₀"]), ctx.fmt(t0, 0) + " °C", true], ["R²", ctx.fmt(f.r2, 5)]];
+    });
+    ctx.loop((dt) => {
+      st.bath += (st.set - st.bath) * (1 - Math.exp(-dt * 4 / 12));
+      const p = pOf(st.bath); roT.set(st.bath); roP.set(p);
+      const g = S.g, C = ctx.colors(), D = ctx.draw; S.clear(); D.labroom(g, S.W, S.H);
+      const warm = st.bath / 95;
+      g.fillStyle = `rgba(${110 + 120 * warm},${170 - 50 * warm},${235 - 120 * warm},.38)`; g.fillRect(100, 220, 280, 190); g.strokeStyle = C.ink; g.lineWidth = 2; g.strokeRect(100, 200, 280, 210);
+      if (st.bath < 3) for (let k = 0; k < 6; k++) { g.fillStyle = "rgba(235,245,255,.9)"; g.save(); g.translate(130 + k * 40, 232 + (k % 2) * 6); g.rotate(k); g.fillRect(-10, -10, 20, 20); g.restore(); }
+      if (st.bath > 90) for (let k = 0; k < 8; k++) { const yy = 400 - ((Date.now() / 7 + k * 23) % 170); g.strokeStyle = "rgba(255,255,255,.9)"; g.beginPath(); g.arc(120 + k * 32, yy, 3, 0, TAU); g.stroke(); }
+      g.fillStyle = "#d9dde3"; g.strokeStyle = C.ink; g.lineWidth = 2; g.beginPath(); g.arc(240, 320, 62, 0, TAU); g.fill(); g.stroke();
+      // molekulalar
+      const vsc = Math.sqrt((st.bath + 273.15) / 300);
+      for (let k = 0; k < 26; k++) { const a = k * 2.399 + Date.now() / 1000 * vsc * (1 + (k % 5) * 0.3), rr = 12 + (k * 37) % 44; g.fillStyle = C.accent; g.beginPath(); g.arc(240 + rr * Math.cos(a), 320 + rr * Math.sin(a * 1.3), 3, 0, TAU); g.fill(); }
+      line(g, [[240, 258], [240, 120], [520, 120], [520, 160]], C.ink, 3);
+      g.fillStyle = C.ink; D.rrect(g, 450, 160, 160, 80, 10); g.fill();
+      D.text(g, ctx.fmt(p, 1), 530, 210, { size: 28, align: "center", fam: "mono", color: "#7fe0a0", weight: 700 }); D.text(g, "kPa", 530, 232, { size: 12, align: "center", color: "#7fe0a0" });
+      D.text(g, ctx.fmt(st.bath, 1) + " °C", 450, 300, { size: 26, weight: 700, fam: "mono" });
+      D.text(g, "V = const", 450, 335, { size: 14, color: C.muted });
+      D.text(g, "p = p₀(1 + γt)", 450, 420, { size: 16, weight: 700, fam: "mono", color: C.accent });
+    });
+  };
+})(window.MOL);
+
 /* ==== P01_08.js ==== */
 /* Molekulyar fizika — amaliy mashg'ulotlar 1–8 */
 (function (M) {

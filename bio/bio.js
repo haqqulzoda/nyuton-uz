@@ -2049,16 +2049,18 @@ window.BIO = window.BIO || {};
     safety: { uz: "Shisha viskozimetr mo‘rt — uni termostatga ehtiyotkorlik bilan joylang. Suyuqlikni og‘iz bilan emas, faqat rezina nok bilan torting.", en: "The glass viscometer is fragile, so place it in the thermostat carefully. Draw liquid up only with the rubber bulb, never by mouth.", ru: "Стеклянный вискозиметр хрупок — устанавливайте его в термостат осторожно. Набирайте жидкость только резиновой грушей, а не ртом." },
   };
 
-  B.SIMS.L02 = function (ctx) {
+  const LIQ_BIO = {
+    water: { name: { uz: "distillangan suv", en: "distilled water", ru: "дистиллированная вода" }, eta20: 1.002e-3, rho: 998, b: 1990, col: "#9fc9f3" },
+    ethanol: { name: { uz: "etil spirti", en: "ethanol", ru: "этиловый спирт" }, eta20: 1.20e-3, rho: 789, b: 1600, col: "#d9ecff" },
+    gl25: { name: { uz: "glitserin, 25 %", en: "glycerol, 25 %", ru: "глицерин, 25 %" }, eta20: 2.10e-3, rho: 1060, b: 2300, col: "#e8f1d0" },
+    gl50: { name: { uz: "glitserin, 50 %", en: "glycerol, 50 %", ru: "глицерин, 50 %" }, eta20: 6.0e-3, rho: 1126, b: 2900, col: "#f3ecc4" },
+    plasma: { name: { uz: "qon plazmasi", en: "blood plasma", ru: "плазма крови" }, eta20: 1.85e-3, rho: 1027, b: 2000, col: "#f6e2a6" },
+    serum: { name: { uz: "qon zardobi (giperproteinemiya)", en: "blood serum (hyperproteinaemia)", ru: "сыворотка крови (гиперпротеинемия)" }, eta20: 2.6e-3, rho: 1032, b: 2050, col: "#f2d28a" },
+  };
+  /* viskozimetr sim — suyuqliklar ro‘yxati bilan (molekulyar fizika ham foydalanadi) */
+  B.makeVisc = (LIQ) => function (ctx) {
     const T = ctx.T;
-    const LIQ = {
-      water: { name: { uz: "distillangan suv", en: "distilled water", ru: "дистиллированная вода" }, eta20: 1.002e-3, rho: 998, b: 1990, col: "#9fc9f3" },
-      ethanol: { name: { uz: "etil spirti", en: "ethanol", ru: "этиловый спирт" }, eta20: 1.20e-3, rho: 789, b: 1600, col: "#d9ecff" },
-      gl25: { name: { uz: "glitserin, 25 %", en: "glycerol, 25 %", ru: "глицерин, 25 %" }, eta20: 2.10e-3, rho: 1060, b: 2300, col: "#e8f1d0" },
-      gl50: { name: { uz: "glitserin, 50 %", en: "glycerol, 50 %", ru: "глицерин, 50 %" }, eta20: 6.0e-3, rho: 1126, b: 2900, col: "#f3ecc4" },
-      plasma: { name: { uz: "qon plazmasi", en: "blood plasma", ru: "плазма крови" }, eta20: 1.85e-3, rho: 1027, b: 2000, col: "#f6e2a6" },
-      serum: { name: { uz: "qon zardobi (giperproteinemiya)", en: "blood serum (hyperproteinaemia)", ru: "сыворотка крови (гиперпротеинемия)" }, eta20: 2.6e-3, rho: 1032, b: 2050, col: "#f2d28a" },
-    };
+
     const etaT = (L, tc) => L.eta20 * Math.exp(L.b * (1 / (273.15 + tc) - 1 / 293.15));
     const K = 60 * 998 / 1.002e-3; // suv uchun 20 °C da t₀ = 60 s
     const st = { liq: "water", tc: 20, phase: "idle", y: 0, clock: 0, running: false, tShown: 0, speed: 8 };
@@ -2153,8 +2155,8 @@ window.BIO = window.BIO || {};
     }
     function line(g, pts, c, w, dash) { g.save(); g.strokeStyle = c; g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); pts.forEach((p, i) => i ? g.lineTo(p[0], p[1]) : g.moveTo(p[0], p[1])); g.stroke(); g.restore(); }
   };
+  B.SIMS.L02 = B.makeVisc(LIQ_BIO);
 })(window.BIO);
-
 /* ==== Lab03_04.js ==== */
 /* Biofizika — laboratoriya ishlari 3–4: tavsif va virtual qurilmalar */
 (function (B) {
