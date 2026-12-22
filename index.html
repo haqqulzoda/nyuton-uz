@@ -378,10 +378,9 @@ a.sec-card { text-decoration: none; }
 
 /* qahramon bloki: rangli sarlavha va raqamlar */
 .hero h1 { background: linear-gradient(90deg, var(--accent) 0%, #7a4ad8 45%, var(--signal) 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.hero-stats div:nth-child(1) b { color: #2348d0; } .hero-stats div:nth-child(2) b { color: #7a4ad8; } .hero-stats div:nth-child(3) b { color: #0f9b8e; }
-.hero-stats div:nth-child(4) b { color: #e06a1b; } .hero-stats div:nth-child(5) b { color: #d23f78; }
-:root[data-theme="dark"] .hero-stats b { filter: brightness(1.45); }
-@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-stats b { filter: brightness(1.45); } }
+.hero-stats b, .hero-stats span { color: #2348d0; }
+:root[data-theme="dark"] .hero-stats b, :root[data-theme="dark"] .hero-stats span { color: #7f9bff; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .hero-stats b, :root:not([data-theme="light"]) .hero-stats span { color: #7f9bff; } }
 .hero-fig { border: 0; background: linear-gradient(135deg, #7ec8f2, #c7ecd0); padding: 6px; }
 .module[class*=" m"] .module-head { flex-wrap: wrap; row-gap: 6px; }
 
@@ -406,6 +405,10 @@ a.sec-card { text-decoration: none; }
 .slide-text ul { list-style: none; padding-left: 0; font-size: 17px; gap: 10px; }
 .slide-text li { position: relative; padding-left: 26px; line-height: 1.45; }
 .slide-text li::before { content: "\2731"; position: absolute; left: 2px; top: 1px; color: var(--sl-star); font-size: 15px; }
+.eqs { list-style: none; counter-reset: eq; padding: 0; margin: 2px 0 0; display: grid; gap: 8px; }
+.eqs li { counter-increment: eq; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3px; position: relative; padding-right: 34px; }
+.eqs li::after { content: "(" counter(eq) ")"; position: absolute; right: 2px; top: 50%; transform: translateY(-50%); font-size: 13px; opacity: .65; color: var(--sl-ink); }
+.eq-note { font-size: 13.5px; line-height: 1.4; color: var(--sl-ink); opacity: .85; padding-left: 4px; }
 .slide .formula {
   color: #2b2113; border: 1px solid #cdb88c; border-radius: 6px 22px 6px 22px; padding: 16px 20px;
   background: radial-gradient(ellipse at 20% 30%, rgba(255,255,255,.55), transparent 60%), radial-gradient(ellipse at 80% 80%, rgba(170,140,90,.18), transparent 55%), linear-gradient(180deg, #f6eedb, #ece0c4);
@@ -24080,7 +24083,10 @@ window.SIMS["L15"] = function (ctx) {
       if (P.i === 0) stext.appendChild(h("div", { class: "slide-topic" }, h("span", { text: APP.lang === "en" ? "Topic:" : APP.lang === "ru" ? "Тема:" : "Mavzu:" }), T(L.title)));
       stext.appendChild(h("h2", { text: T(s.title) }));
       const ul = h("ul"); (T(s.points) || []).forEach((p) => ul.appendChild(h("li", { text: p }))); stext.appendChild(ul);
-      if (s.formula) { const f = h("div", { class: "formula" }); stext.appendChild(f); tex(f, s.formula, true); }
+      if (s.eqs && s.eqs.length) {
+        const box = h("ol", { class: "eqs" }); stext.appendChild(box);
+        s.eqs.forEach((q) => { const li = h("li"); const f = h("div", { class: "formula" }); li.appendChild(f); tex(f, q.tex, true); if (q.note) li.appendChild(h("div", { class: "eq-note", text: T(q.note) })); box.appendChild(li); });
+      } else if (s.formula) { const f = h("div", { class: "formula" }); stext.appendChild(f); tex(f, s.formula, true); }
       if (P.stopAnim) { P.stopAnim(); P.stopAnim = null; }
       sfig.innerHTML = "";
       if (s.anim && window.ANIMS && window.ANIMS[s.anim]) { slide.classList.remove("no-fig"); const cv = h("canvas"); sfig.appendChild(cv); P.stopAnim = runAnim(cv, s.anim, true); }
