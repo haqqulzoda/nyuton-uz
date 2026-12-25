@@ -541,8 +541,22 @@ window.MathJax = {
 };
 </script>
 <script src="/vendor/mathjax/tex-svg.js" async onerror="var x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';x.async=true;document.head.appendChild(x)"></script>
-<script src="/i18n/ru.js"></script>
-<script src="/i18n/ru_tpl.js"></script>
+<script>window.NYUTON_VER="20261225145711";
+(function(){ /* yangi versiya chiqsa sahifani o'zi yangilaydi */
+  var busy=false;
+  function check(){ if(busy) return; busy=true;
+    fetch('/version.json?t='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.json():null}).then(function(j){
+      busy=false; if(!j||!j.v||j.v===window.NYUTON_VER) return;
+      try{ if(sessionStorage.getItem('nyuton-reloaded')===j.v) return; sessionStorage.setItem('nyuton-reloaded',j.v);}catch(e){}
+      location.reload();
+    }).catch(function(){busy=false;});
+  }
+  document.addEventListener('visibilitychange',function(){ if(document.visibilityState==='visible') check(); });
+  window.addEventListener('focus',check); setInterval(check,10*60*1000); setTimeout(check,3000);
+})();
+</script>
+<script src="/i18n/ru.js?v=20261225145711"></script>
+<script src="/i18n/ru_tpl.js?v=20261225145711"></script>
 <script>/* ==== core.js ==== */
 /* Mexanika — umumiy yadro: til, mavzu ranglari, raqam formati, virtual laboratoriya konteksti (LabCtx) */
 (function () {
@@ -24298,8 +24312,8 @@ window.SIMS["L15"] = function (ctx) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
-<script src="/bio/bio.js"></script>
-<script src="/mol/mol.js"></script>
-<script src="/mech/deep.js"></script>
+<script src="/bio/bio.js?v=20261225145711"></script>
+<script src="/mol/mol.js?v=20261225145711"></script>
+<script src="/mech/deep.js?v=20261225145711"></script>
 
 </html>
