@@ -541,7 +541,7 @@ window.MathJax = {
 };
 </script>
 <script src="/vendor/mathjax/tex-svg.js" async onerror="var x=document.createElement('script');x.src='https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-svg.js';x.async=true;document.head.appendChild(x)"></script>
-<script>window.NYUTON_VER="20261225145711";
+<script>window.NYUTON_VER="20261230191615";
 (function(){ /* yangi versiya chiqsa sahifani o'zi yangilaydi */
   var busy=false;
   function check(){ if(busy) return; busy=true;
@@ -555,8 +555,8 @@ window.MathJax = {
   window.addEventListener('focus',check); setInterval(check,10*60*1000); setTimeout(check,3000);
 })();
 </script>
-<script src="/i18n/ru.js?v=20261225145711"></script>
-<script src="/i18n/ru_tpl.js?v=20261225145711"></script>
+<script src="/i18n/ru.js?v=20261230191615"></script>
+<script src="/i18n/ru_tpl.js?v=20261230191615"></script>
 <script>/* ==== core.js ==== */
 /* Mexanika — umumiy yadro: til, mavzu ranglari, raqam formati, virtual laboratoriya konteksti (LabCtx) */
 (function () {
@@ -23629,6 +23629,7 @@ window.SIMS["L15"] = function (ctx) {
   const GEN = [
     { key: "bio", slug: "biofizika", pre: "bio-", g: "BIO", heroAnim: "bioHero" },
     { key: "mol", slug: "molekulyar", pre: "mol-", g: "MOL", heroAnim: "molHero" },
+    { key: "el", slug: "elektr", pre: "el-", g: "ELM", heroAnim: "elHero" },
   ];
   const SECS = {
     mex: { key: "mex", slug: "mexanika", pre: "", title: () => S.secMex, mods: () => MODULES, lec: () => window.LECTURES || {}, lab: () => window.LABINFO || {}, sims: () => window.SIMS || {}, gloss: () => GLOSS, audio: true, heroAnim: "projectile", n: [30, 15, 15] },
@@ -24312,8 +24313,9 @@ window.SIMS["L15"] = function (ctx) {
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", boot); else boot();
 })();
 </script>
-<script src="/bio/bio.js?v=20261225145711"></script>
-<script src="/mol/mol.js?v=20261225145711"></script>
-<script src="/mech/deep.js?v=20261225145711"></script>
+<script src="/bio/bio.js?v=20261230191615"></script>
+<script src="/mol/mol.js?v=20261230191615"></script>
+<script src="/mech/deep.js?v=20261230191615"></script>
+<script src="/el/el.js?v=20261230191615"></script>
 
 </html>
